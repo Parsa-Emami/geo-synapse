@@ -1,0 +1,313 @@
+# SPDX-License-Identifier: MIT
+"""Run after building web/. Check the static Pages app without a backend or network."""
+import json
+import os
+import sys
+import tempfile
+import threading
+from contextlib import contextmanager
+from functools import cache, partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+DIST = ROOT / "web" / "dist"
+REPORT = DIST / "data" / "comparison.json"
+
+
+class StaticHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def serve():
+    if not (DIST / "index.html").is_file():
+        raise RuntimeError("Build the Pages site first with npm run build in web/")
+    with tempfile.TemporaryDirectory(prefix="geo-atlas-") as tmp:
+        (Path(tmp) / "geo-synapse").symlink_to(DIST, target_is_directory=True)
+        handler = partial(StaticHandler, directory=tmp)
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                yield f"http://127.0.0.1:{server.server_port}/geo-synapse/"
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+def check_width(page):
+    page.evaluate("document.fonts.ready")
+    width = page.evaluate("document.documentElement.scrollWidth")
+    viewport = page.viewport_size["width"]
+    assert width <= viewport, (page.url, width, viewport)
+
+
+def check_map(page, atlas):
+    expect(page.locator("html")).to_have_attribute("dir", "rtl")
+    expect(page.locator(".choices button")).to_have_count(3)
+    for index, scenario in enumerate(atlas["scenarios"]):
+        option = page.locator(".choices button").nth(index)
+        option.click()
+        expect(option).to_have_attribute("aria-pressed", "true")
+        count = str(len(scenario["samples"])).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+        expect(page.locator(".metrics .pair strong").first).to_have_text(count)
+    switches = page.get_by_role("switch")
+    expect(switches).to_have_count(4)
+    for switch in switches.all():
+        for state in ("false", "true"):
+            switch.click()
+            expect(switch).to_have_attribute("aria-checked", state)
+    for label in ("2D", "3D"):
+        button = page.get_by_role("button", name=label, exact=True)
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+    page.locator(".station-tag").click()
+    gates = page.locator(".gate-list > button")
+    expect(gates).to_have_count(len(atlas["gates"]))
+    gates.first.click()
+    expect(page.locator(".pick-card a")).to_have_attribute(
+        "href", "https://www.openstreetmap.org/node/" + atlas["gates"][0]["id"])
+    page.keyboard.press("Escape")
+    expect(page.locator(".pick-card")).to_have_count(0)
+    page.locator(".map-overlay").press("Enter")
+    points = page.locator(".point-list select")
+    samples = atlas["scenarios"][-1]["samples"]
+    expect(points.locator("option")).to_have_count(len(samples)+1)
+    points.select_option(samples[-1]["id"])
+    expect(page.locator(".pick-card bdi")).to_have_text(samples[-1]["id"])
+    page.keyboard.press("Escape")
+
+
+def check_controls(page):
+    def button(text):
+        return page.get_by_role("button", name=text, exact=True)
+
+    button("بازنشانی نقشه").click()
+    coordinates = page.locator(".coord")
+    initial = coordinates.inner_text()
+    page.locator(".map-overlay").press("ArrowRight")
+    expect(coordinates).not_to_have_text(initial)
+    page.locator(".map-overlay").press("Home")
+    expect(coordinates).to_have_text(initial)
+    scale = page.locator(".scale")
+    style = scale.get_attribute("style")
+    button("بزرگ‌نمایی").click()
+    expect(scale).not_to_have_attribute("style", style)
+    button("کوچک‌نمایی").click()
+    compass = page.locator(".compass svg")
+    orientation = compass.get_attribute("style")
+    button("چرخش نقشه").click()
+    expect(compass).not_to_have_attribute("style", orientation)
+    button("تمام‌صفحه").click()
+    expect(page.locator(".map-area.full")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator(".map-area.full")).to_have_count(0)
+
+
+def check_download(page, atlas):
+    page.locator(".download-wrap button").click()
+    with page.expect_download() as downloaded:
+        page.locator('.menu a[download][href$=".zip"]').click()
+    assert downloaded.value.suggested_filename == "GeoSynapse-GIS.zip"
+    with ZipFile(downloaded.value.path()) as archive:
+        assert archive.testzip() is None
+        assert len(json.loads(archive.read("entrances.geojson"))["features"]) == len(atlas["gates"])
+        assert len(json.loads(archive.read("targets.geojson"))["features"]) == len(atlas["scenarios"][-1]["samples"])
+        assert archive.read("fieldwork.csv") == (DIST / "data" / "fieldwork.csv").read_bytes()
+        for scenario in atlas["scenarios"]:
+            assert json.loads(archive.read(f"walk-{scenario['radius_m']}m.geojson"))["features"]
+
+
+def check_compare(page):
+    page.locator('nav a[href="#comparison"]').click()
+    rows = page.locator(".indicator")
+    expect(rows).to_have_count(11)
+    check_width(page)
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    controls = page.locator(".config select")
+    expect(controls).to_have_count(4)
+    values = [select.input_value() for select in controls.all()]
+    scores_a = rows.locator("b.A").all_text_contents()
+    scores_b = rows.locator("b.B").all_text_contents()
+    page.locator(".swap").click()
+    assert [select.input_value() for select in controls.all()] == values[2:] + values[:2]
+    expect(rows.locator("b.A")).to_have_text(scores_b)
+    expect(rows.locator("b.B")).to_have_text(scores_a)
+    for index in (0, 2):
+        controls.nth(index).select_option(report["models"][0])
+        controls.nth(index + 1).select_option("BASE")
+    expect(page.get_by_role("status")).to_be_visible()
+    expect(rows).to_have_count(0)
+    controls.nth(3).select_option("EXPERT")
+    expect(rows).to_have_count(11)
+    rows.last.click()
+    expect(rows.last).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".detail h2")).to_have_text(rows.last.locator("span").first.inner_text())
+    expect(page.locator(".panels .panel")).to_have_count(0)
+    upload = page.locator("input[type=file]")
+    upload.set_input_files(REPORT)
+    expect(page.locator(".clear-report")).to_be_visible()
+    check_width(page)
+    upload.set_input_files({"name": "invalid.json", "mimeType": "application/json", "buffer": b'{"schema":"bad"}'})
+    expect(page.get_by_role("alert")).to_be_visible()
+    expect(rows).to_have_count(11)
+    page.locator(".clear-report").click()
+    expect(page.get_by_role("alert")).to_have_count(0)
+    expect(page.locator(".clear-report")).to_have_count(0)
+
+
+@cache
+def synthetic_report():
+    # Importing the shared fixture also imports the dashboard app. Isolate its default store.
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, DATA_DIR=tmp):
+        from test_model_comparison import FIRST, SECOND, fixture
+        from app.services.model_comparison import compare
+
+    third = "test/browser:v1"
+    batch = fixture(n=7, models=(FIRST, SECOND, third))
+    batch["scores"][FIRST]["view0"]["BASE"]["overall_quality"] = None
+    del batch["scores"][third]["view1"]["BASE"]
+    batch["scores"][third]["view2"]["BASE"]["overall_quality"] = 3
+    # Five shared reference clusters for experts, four for citizens.
+    citizen = batch["groups"]["CITIZEN"]["overall_quality"]
+    del citizen["human_median_scores"]["view2"]
+    citizen["reference_images"] = 6
+    batch["panel_status"]["groups"]["CITIZEN"]["reference_images"]["overall_quality"] = 6
+    return json.dumps(compare("validation", [batch]), allow_nan=False).encode()
+
+
+def check_human_panels(page):
+    page.locator("input[type=file]").set_input_files({
+        "name": "synthetic.json", "mimeType": "application/json", "buffer": synthetic_report()})
+    expect(page.locator(".panel h3")).to_have_text(["کارشناسان", "شهروندان"])
+    model = page.get_by_label("مدل B", exact=True)
+    expect(model.locator("option")).to_have_count(3)
+    model.select_option("model-3")
+    page.locator(".indicator").last.click()
+    expect(page.locator(".detail .kicker")).to_have_text("۵ عکس مشترک از ۵ خوشهٔ مکانی")
+    expect(page.locator(".panel > span:first-of-type")).to_have_text([
+        "۵ عکس مشترک از ۵ خوشه", "۴ عکس مشترک از ۴ خوشه"])
+    check_width(page)
+    # Locale-specific minus signs and direction marks come from the browser's ICU.
+    neg2, neg18, neg14 = page.evaluate("[-2, -1.8, -1.4].map(n => n.toLocaleString('fa-IR'))")
+    a = ["۶ نمره", "۱ غیرقابل قضاوت", "۰ بدون پاسخ معتبر"]
+    b = ["۶ نمره", "۰ غیرقابل قضاوت", "۱ بدون پاسخ معتبر"]
+    for reverse in (False, True):
+        if reverse:
+            page.locator(".swap").click()
+        delta, citizen = (neg18, "۲") if reverse else ("۱٫۸", neg2)
+        low, high = (neg2, neg14) if reverse else ("۱٫۴", "۲")
+        expect(page.locator(".detail strong")).to_have_text([delta, "۱٫۸"])
+        expect(page.locator(".coverage span")).to_have_text(b + a if reverse else a + b)
+        expect(page.locator(".panel > div")).to_have_text([
+            ("A ۱٫۸ · B ۰" if reverse else "A ۰ · B ۱٫۸") + " · B − A = " + delta,
+            ("A ۱ · B ۳" if reverse else "A ۳ · B ۱") + " · B − A = " + citizen])
+        expect(page.locator(".panel > span:last-child")).to_have_text([
+            f"بازهٔ ۹۵٪ از {low} تا {high}", "کمتر از پنج خوشه برای بازهٔ اطمینان"])
+    page.locator(".clear-report").click()
+    expect(page.locator(".panel")).to_have_count(0)
+
+
+def check_research(page):
+    page.locator('nav a[href="#research"]').click()
+    rows = page.locator(".stops tbody tr")
+    expect(rows).to_have_count(10)
+    check_width(page)
+    page.get_by_role("button", name="مترو", exact=True).click()
+    expect(rows).to_have_count(5)
+    search = page.get_by_role("searchbox")
+    search.fill("دكترشريعتي")  # Arabic kaf/yeh and no space.
+    expect(rows).to_have_count(1)
+    expect(rows.first).to_contain_text("دکتر شریعتی")
+    page.get_by_role("button", name="BRT").click()
+    expect(rows).to_have_count(0)
+    expect(page.get_by_role("status")).to_be_visible()
+    search.clear()
+    expect(rows).to_have_count(5)
+
+
+def exercise(browser, base, mobile):
+    viewport = {"width": 390, "height": 844} if mobile else {"width": 1440, "height": 960}
+    page = browser.new_page(viewport=viewport, is_mobile=mobile, has_touch=mobile, service_workers="block")
+    errors = []
+
+    def local_only(route):
+        if route.request.url.startswith(base) and route.request.method == "GET":
+            return route.continue_()
+        errors.append(f"Unexpected request {route.request.method} {route.request.url}")
+        route.abort()
+
+    page.route("**/*", local_only)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    if mobile:
+        page.add_init_script("""const original = HTMLCanvasElement.prototype.getContext;
+            HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+                return type.includes('webgl') ? null : original.call(this, type, ...args);
+            };""")
+    page.goto(base)
+    if mobile:
+        terrain = page.locator('canvas[data-engine="canvas"]')
+        expect(terrain).to_be_visible()
+        assert terrain.evaluate("c => !!c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]")
+    else:
+        terrain = page.locator('canvas[data-engine="three"] + canvas.terrain')
+        expect(terrain).to_be_visible(timeout=15000)
+        assert terrain.evaluate("""c => {
+            const gl = c.getContext('webgl2');
+            return gl && !gl.isContextLost() && gl.drawingBufferWidth > 100 && gl.drawingBufferHeight > 100;
+        }""")
+    check_width(page)
+    atlas = json.loads((DIST / "data" / "atlas.json").read_text(encoding="utf-8"))
+    check_map(page, atlas)
+    if not mobile:
+        check_controls(page)
+        check_download(page, atlas)
+    check_compare(page)
+    check_human_panels(page)
+    check_research(page)
+    page.close()
+    assert not errors, errors
+
+
+def check_release():
+    expected = {"index.html", "notices.txt", "city.json", "brand.svg",
+                "data/atlas.json", "data/names.json", "data/comparison.json",
+                "data/fieldwork.csv", "data/GeoSynapse-GIS.zip"}
+    files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
+    assert expected <= files
+    for name in files - expected:
+        item = Path(name)
+        assert item.parent == Path("assets") and item.suffix in {".js", ".css", ".woff2"}, name
+    assert not any(p.is_symlink() for p in DIST.rglob("*"))
+    assert json.loads(REPORT.read_bytes())["technical_only"] is True
+    notices = (DIST / "notices.txt").read_text(encoding="utf-8")
+    for term in ("GeoSynapse research tools", "OpenStreetMap contributors", "three ", "vazirmatn", "lucide-react"):
+        assert term in notices
+
+
+def main():
+    check_release()
+    with serve() as base, sync_playwright() as playwright:
+        edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+        browser = playwright.chromium.launch(
+            executable_path=os.getenv("CHROMIUM_PATH") or (str(edge) if edge.exists() else None),
+            headless=True, args=["--enable-unsafe-swiftshader"])
+        try:
+            exercise(browser, base, mobile=False)
+            exercise(browser, base, mobile=True)
+        finally:
+            browser.close()
+    print("Pages smoke passed (WebGL2 desktop, Canvas mobile, local assets only)")
+
+
+if __name__ == "__main__":
+    main()

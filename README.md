@@ -1,5 +1,9 @@
 # GeoSynapse
 
+[نقشهٔ تعاملی تهران](https://parsa-emami.github.io/geo-synapse/) · [مقایسهٔ مدل‌های بینایی](https://parsa-emami.github.io/geo-synapse/#comparison) · [داده‌های باز](https://parsa-emami.github.io/geo-synapse/#research) · [ساخت سایت](web/README.md)
+
+در نسخهٔ عمومی GitHub Pages مسیرهای پیاده و ۱۱۲ هدف پیشنهادی برداشت را در اطلس دوبعدی یا سه‌بعدی ببینید. می‌توانید گزارش عددی را در مرورگر مقایسه کنید. ثبت عکس و اجرای مدل در برنامهٔ محلی انجام می‌شود. کد پایه از [Mahyar-Zakeri/geo-synapse](https://github.com/Mahyar-Zakeri/geo-synapse) است.
+
 GeoSynapse is a Persian-language research dashboard for evaluating pedestrian conditions around Tehran transit stations using reviewed field photographs or Google Street View. It records sampling geometry, imagery provenance, image review, paired vision-model outputs, and independent human ratings.
 
 The default study is **Valiasr Metro (Teatr-e Shahr)** at Valiasr and Enghelab. Its map center is `35.7012551, 51.4052694` and its displayed radius is 100 m. Meydan-e Valiasr Metro appears as a separate station in the transit layer. [Valiasr Metro station](https://www.openstreetmap.org/node/5162910432)
@@ -11,6 +15,7 @@ The default study is **Valiasr Metro (Teatr-e Shahr)** at Valiasr and Enghelab. 
 | هدف | راهنما |
 |---|---|
 | ثابت نگه‌داشتن عکس‌ها و سنجش تکرارپذیری دو مدل | [اجرای محلی و مقایسهٔ تکرارها](docs/RETEST.md) |
+| مقایسهٔ دو یا چند مدل روی نماهای یکسان و سنجش توافق با هر گروه انسانی | [گزارش جفتی و افزودن مدل](docs/MODEL_COMPARISON.md) |
 | استخراج نشانه‌های فارسی، ساخت ماسک محلی و سنجش سبزینگی | [شواهد متن و تصویر](docs/VISUAL_EVIDENCE.md) |
 | آماده‌سازی شبکه از OSM و اندازه‌گیری طول مسیر مشاهده‌شده | [تحلیل مسیر و خروجی QGIS](docs/NETWORK.md) |
 | آزمون با دادهٔ ساختگی و مشارکت عمومی | [راهنمای مشارکت](CONTRIBUTING.md) |
