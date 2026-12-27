@@ -1,0 +1,133 @@
+{
+  "schema": "public-green-v1",
+  "model": "srom5/pp-mobileseg-base-ade20k-onnx@3d2263fef56e6e9ad46292c76df5bde354ff9261",
+  "model_sha256": "7ce5e6dd5ca4496bab5b995dc14b6c5218d48f75c0abbb5c90093473614c033f",
+  "runtime": {
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "device": "CPU"
+  },
+  "vegetation_ids": [
+    4,
+    9,
+    17,
+    66,
+    72
+  ],
+  "images": [
+    {
+      "id": "commons-83261390",
+      "sha256": "12acf89e49df40e6810b2eada062303761c47221810208778ae8c7063f308bbb",
+      "width": 4032,
+      "height": 3024,
+      "green_pixels": 1377502,
+      "classes": {
+        "tree": 1307806,
+        "grass": 0,
+        "plant": 69696,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-132609944",
+      "sha256": "2def05a3e4c48a87b69d01fe2424415206d8ee3f2fb46361d5211f0610ef7645",
+      "width": 3000,
+      "height": 4000,
+      "green_pixels": 0,
+      "classes": {
+        "tree": 0,
+        "grass": 0,
+        "plant": 0,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-147225934",
+      "sha256": "d59fdc1683fce1b51472fa57d1ca929a89d813b1c3d1b267e99b00b9de255459",
+      "width": 4608,
+      "height": 3456,
+      "green_pixels": 1780638,
+      "classes": {
+        "tree": 1497519,
+        "grass": 0,
+        "plant": 283119,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-88772390",
+      "sha256": "fa3869b582dd37ea0a5e0c1532a793b6baab7636fcf58e372c437593b7786be6",
+      "width": 776,
+      "height": 460,
+      "green_pixels": 96,
+      "classes": {
+        "tree": 0,
+        "grass": 0,
+        "plant": 96,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-60216280",
+      "sha256": "31db4c00b50c89a81e2207b28d9ebe352a948bdf0173d7795ac0d8f5c439b5ef",
+      "width": 3840,
+      "height": 2160,
+      "green_pixels": 661913,
+      "classes": {
+        "tree": 616334,
+        "grass": 0,
+        "plant": 45579,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-56570164",
+      "sha256": "43890e4c7c369afb4f7423afb791986e0f5723d141626ab56bfd4c8c9cdfb1bc",
+      "width": 2560,
+      "height": 1920,
+      "green_pixels": 1614129,
+      "classes": {
+        "tree": 1588212,
+        "grass": 0,
+        "plant": 25917,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-88801830",
+      "sha256": "b4803cbeef6f30a99beb7ead0c148a6a327ee64c2cac73586af3b31166de3981",
+      "width": 800,
+      "height": 484,
+      "green_pixels": 5185,
+      "classes": {
+        "tree": 5185,
+        "grass": 0,
+        "plant": 0,
+        "flower": 0,
+        "palm": 0
+      }
+    },
+    {
+      "id": "commons-60045374",
+      "sha256": "51d9c02eac761900c5b8699e0ac0723eac5fea8bb8fd5c41ba8bca7304326c42",
+      "width": 3264,
+      "height": 2448,
+      "green_pixels": 24730,
+      "classes": {
+        "tree": 22263,
+        "grass": 1836,
+        "plant": 0,
+        "flower": 631,
+        "palm": 0
+      }
+    }
+  ]
+}
