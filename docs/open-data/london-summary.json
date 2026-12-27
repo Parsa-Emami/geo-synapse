@@ -1,0 +1,70 @@
+{
+  "schema": "london-context-v1",
+  "source": "london",
+  "doi": "10.5281/zenodo.18619780",
+  "license": "CC-BY-SA-4.0",
+  "ratings_sha256": "87a0bce13b949e3ad924bfc66d1525f29a2015beb368d9e3692ce253cbf81871",
+  "scale": [
+    1,
+    5
+  ],
+  "respondents": 1440,
+  "photo_count": 495,
+  "ratings": 86400,
+  "pairs": 21600,
+  "photos_per_respondent": 15,
+  "respondents_per_photo_range": [
+    27,
+    64
+  ],
+  "items": {
+    "enjoyment": {
+      "n": 21600,
+      "counts": [
+        2167,
+        6425,
+        6143,
+        5929,
+        936
+      ],
+      "mean": 2.8630555555555555,
+      "median": 3.0
+    },
+    "aesthetics": {
+      "n": 21600,
+      "counts": [
+        3571,
+        8407,
+        5235,
+        3662,
+        725
+      ],
+      "mean": 2.5168055555555555,
+      "median": 2.0
+    },
+    "safety": {
+      "n": 21600,
+      "counts": [
+        938,
+        4155,
+        5881,
+        8928,
+        1698
+      ],
+      "mean": 3.2913425925925925,
+      "median": 3.0
+    },
+    "vibrancy": {
+      "n": 21600,
+      "counts": [
+        2817,
+        7366,
+        5597,
+        4990,
+        830
+      ],
+      "mean": 2.7060185185185186,
+      "median": 3.0
+    }
+  }
+}
