@@ -24,10 +24,12 @@ import {
   type Indicator,
 } from './report'
 
+import ProbeDetails, { type Probe } from './ProbeDetails'
 type Choice = [string, Level]
 type Props = {
   names: Record<Key, string>
   demo: Report
+  probe: Probe
   uploaded: Report | null
   upload: (report: Report | null) => void
 }
@@ -63,7 +65,7 @@ function Coverage({ id, item }: { id: string; item: Condition }) {
     </div>
   )
 }
-export default function Compare({ names, demo, uploaded, upload }: Props) {
+export default function Compare({ names, demo, uploaded, upload, probe }: Props) {
   const r = uploaded ?? demo
   const [[a, b], choose] = useState(() => defaults(r))
   const [key, select] = useState<Key>(KEYS[0])
@@ -320,6 +322,7 @@ export default function Compare({ names, demo, uploaded, upload }: Props) {
                 <ArrowUpLeft size={16} />
               </a>
             </section>
+            {!uploaded && <ProbeDetails a={a} b={b} probe={probe} indicator={key} label={names[key]} />}
           </aside>
         </div>
       )}

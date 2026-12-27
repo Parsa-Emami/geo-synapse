@@ -8,7 +8,7 @@ import math
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from app.services.teatr_audit import documents, field_sheet, SHA256
 from app.services.stop_audit import audit
-from app.services.model_comparison import compare
+from app.services.model_comparison import compare, KEYS
 from app.prompts.rubrics import INDICES_METADATA
 from scripts.strip_stops import COLUMNS, strip
 
@@ -54,6 +54,29 @@ def gis_archive(output, files, html, result):
             # Avoid including local filesystem timestamps and permissions.
             archive.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
     (output / 'fieldwork.csv').write_bytes(sheet)
+
+
+def public_views(reports):
+    """Allow only numeric public view scores and recognized review flags onto the site."""
+    audit = {}
+    for report in reports:
+        model = f"qwen3-vl:{report['size']}-instruct"
+        rows = []
+        for cell in report['results']:
+            valid = cell['protocol_valid']
+            flags = cell.get('quality_checks', {}).get('flags', [])
+            if not isinstance(flags, list) or any(
+                f not in ('uniform_all_indices', 'repeated_reason', 'check_language') for f in flags
+            ):
+                raise ValueError('Unexpected response flags.')
+            tokens = cell['tokens']['completion_tokens']
+            if type(tokens) is not int or not 0 <= tokens <= 2600:
+                raise ValueError('Invalid token count.')
+            rows.append(dict(view=cell['view'], level=cell['level'], valid=valid, tokens=tokens,
+                             flags=flags if valid else [],
+                             scores={k: cell['scores'][k] for k in KEYS} if valid else None))
+        audit[model] = rows
+    return audit
 
 
 def build(output):
@@ -107,6 +130,7 @@ def build(output):
     reports = [json.loads(f.read_bytes()) for f in sources]
     comparison = compare('commons', reports)
     (output/'comparison.json').write_bytes(compact(comparison))
+    (output/'public-views.json').write_bytes(compact(public_views(reports)))
     names = {k:m['name_fa'] for k,m in INDICES_METADATA.items()}
     names['overall_quality'] = 'کیفیت کلی'
     (output/'names.json').write_bytes(compact(names))
