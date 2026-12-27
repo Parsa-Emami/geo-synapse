@@ -1424,3 +1424,51 @@ select[dir='ltr'] {
     transition: none !important;
   }
 }
+
+.photo-row,
+.photo-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 9px;
+  text-align: center;
+  align-items: start;
+  font-size: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.photo-head {
+  font-size: 12px;
+  color: var(--soft);
+}
+.photo-row small,
+.photo-row .flag {
+  display: block;
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.photo-row .flag {
+  color: #ffce8c;
+}
+.photo-row a,
+.photo-head span {
+  text-align: right;
+}
+.photo-row b {
+  font-weight: 700;
+  font-size: 15px;
+}
+.photo-detail > small,
+.photo-detail p {
+  color: var(--soft);
+  font-size: 12px;
+}
+.photo-detail p {
+  margin: 13px 0 5px;
+}
+.photo-detail a {
+  color: var(--mint);
+}
+.photo-detail a:hover {
+  text-decoration: underline;
+}

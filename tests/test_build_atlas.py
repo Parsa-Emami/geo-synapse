@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from app.services.stop_audit import audit
 from app.services.teatr_audit import documents, field_sheet
-from scripts.build_atlas import OPEN, build
+from scripts.build_atlas import OPEN, build, public_views
 
 
 class AtlasBuildTests(unittest.TestCase):
@@ -19,6 +19,43 @@ class AtlasBuildTests(unittest.TestCase):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.output = self.root / 'export'
         self.zip = self.output / 'GeoSynapse-GIS.zip'
+
+    def test_both_models_are_bound_to_reviewed_inputs(self):
+        local = copytree(OPEN, self.root / 'measurements')
+        large = local / 'commons-8b.json'
+        with patch('scripts.build_atlas.OPEN', local):
+            build(self.output)
+            report = json.loads((self.output / 'comparison.json').read_bytes())
+            self.assertEqual(report['models'], ['qwen3-vl:2b-instruct', 'qwen3-vl:8b-instruct'])
+            self.assertEqual(len(report['indicators']), 11)
+            for item in report['indicators'].values():
+                self.assertEqual(len(item['pairs']), 15)
+                self.assertTrue(all(not row['panels'] for row in item['pairs']))
+            overall = report['indicators']['overall_quality']
+            self.assertEqual([c['judgeable'] for c in overall['conditions']], [1, 0, 0, 2, 1, 0])
+            for key in ('overall_quality', 'crossing_conditions'):
+                pairs = report['indicators'][key]['pairs']
+                diagonal = [p for p in pairs if p['left'][0] != p['right'][0] and p['left'][1] == p['right'][1]]
+                self.assertEqual([p['image_count'] for p in diagonal],
+                                 [1, 0, 0] if key == 'overall_quality' else [0, 0, 1])
+            large.write_bytes(large.read_bytes() + b' ')
+            with self.assertRaisesRegex(ValueError, 'measurements changed'):
+                build(self.output)
+            large.unlink()
+            with self.assertRaises(FileNotFoundError):
+                build(self.output)
+
+    def test_public_probe_projection_retains_scores_without_free_text(self):
+        original = json.loads((OPEN / 'commons-2b.json').read_bytes())
+        original['results'][0]['reason'] = 'do not copy'
+        rows = public_views([original])['qwen3-vl:2b-instruct']
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]['scores']['overall_quality'], 4)
+        self.assertEqual(rows[0]['flags'], ['uniform_all_indices', 'repeated_reason'])
+        self.assertNotIn('do not copy', json.dumps(rows))
+        original['results'][0]['quality_checks']['flags'] = ['do not copy']
+        with self.assertRaisesRegex(ValueError, 'flags'):
+            public_views([original])
 
     def test_offline_map_and_gis_summary_match_the_original_audit(self):
         build(self.output)

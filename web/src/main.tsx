@@ -35,7 +35,8 @@ import { MapScene } from './MapScene'
 import { parseReport, type Report, type Key } from './report'
 import Compare from './Compare'
 import './styles.css'
-type Data = { atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
+import type { Probe } from './ProbeDetails'
+type Data = { probe: Probe; atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
 type Tab = 'atlas' | 'comparison' | 'research'
 const tabs = [
   ['atlas', 'نقشهٔ تعاملی', MapIcon],
@@ -449,15 +450,27 @@ function App({ data }: { data: Data }) {
       ) : tab === 'research' ? (
         <Research data={data} />
       ) : (
-        <Compare names={data.names} demo={data.report} uploaded={uploaded} upload={upload} />
+        <Compare
+          probe={data.probe}
+          names={data.names}
+          demo={data.report}
+          uploaded={uploaded}
+          upload={upload}
+        />
       )}
     </>
   )
 }
 const root = createRoot(document.getElementById('root')!)
-Promise.all([get('data/atlas.json'), get('city.json'), get('data/comparison.json'), get('data/names.json')])
-  .then(([atlas, city, report, names]) => {
-    root.render(<App data={{ atlas, city, report: parseReport(JSON.stringify(report)), names }} />)
+Promise.all([
+  get('data/atlas.json'),
+  get('city.json'),
+  get('data/comparison.json'),
+  get('data/names.json'),
+  get('data/public-views.json'),
+])
+  .then(([atlas, city, report, names, probe]) => {
+    root.render(<App data={{ atlas, city, report: parseReport(JSON.stringify(report)), names, probe }} />)
   })
   .catch(() =>
     root.render(

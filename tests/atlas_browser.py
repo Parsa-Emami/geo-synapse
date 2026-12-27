@@ -134,7 +134,17 @@ def check_compare(page):
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     controls = page.locator(".config select")
     expect(controls).to_have_count(4)
+    expect(page.locator(".photo-row")).to_have_count(2)
+    expect(page.locator(".photo-row a")).to_have_count(2)
+    raw = json.loads((DIST / "data/public-views.json").read_bytes())
     values = [select.input_value() for select in controls.all()]
+    for col, side in enumerate(("A", "B")):
+        cells = raw[values[2 * col]]
+        for i in (1, 2):
+            entry = next(e for e in cells if e["view"] == i and e["level"] == values[2 * col + 1])
+            value = (entry["scores"] or {}).get("effective_sidewalk_width")
+            text = str(value).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if value else "—"
+            expect(page.locator(".photo-row ." + side + " b").nth(i - 1)).to_have_text(text)
     scores_a = rows.locator("b.A").all_text_contents()
     scores_b = rows.locator("b.B").all_text_contents()
     page.locator(".swap").click()
@@ -187,6 +197,7 @@ def synthetic_report():
 def check_human_panels(page):
     page.locator("input[type=file]").set_input_files({
         "name": "synthetic.json", "mimeType": "application/json", "buffer": synthetic_report()})
+    expect(page.locator(".photo-row")).to_have_count(0)
     expect(page.locator(".panel h3")).to_have_text(["کارشناسان", "شهروندان"])
     model = page.get_by_label("مدل B", exact=True)
     expect(model.locator("option")).to_have_count(3)
@@ -253,6 +264,8 @@ def exercise(browser, base, mobile):
             HTMLCanvasElement.prototype.getContext = function(type, ...args) {
                 return type.includes('webgl') ? null : original.call(this, type, ...args);
             };""")
+    page.add_init_script("""window.policyErrors = [];
+        document.addEventListener('securitypolicyviolation', e => window.policyErrors.push(e.violatedDirective));""")
     page.goto(base)
     if mobile:
         terrain = page.locator('canvas[data-engine="canvas"]')
@@ -274,13 +287,14 @@ def exercise(browser, base, mobile):
     check_compare(page)
     check_human_panels(page)
     check_research(page)
+    assert not page.evaluate("window.policyErrors")
     page.close()
     assert not errors, errors
 
 
 def check_release():
     expected = {"index.html", "notices.txt", "city.json", "brand.svg",
-                "data/atlas.json", "data/names.json", "data/comparison.json",
+                "data/atlas.json", "data/names.json", "data/comparison.json", "data/public-views.json",
                 "data/fieldwork.csv", "data/GeoSynapse-GIS.zip"}
     files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
     assert expected <= files
