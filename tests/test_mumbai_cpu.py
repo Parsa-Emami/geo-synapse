@@ -42,6 +42,20 @@ class MumbaiTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 job.photos(json.dumps(rows), 0)
 
+    def test_public_cdn_keeps_original_bytes_and_digests(self):
+        for shard in range(8):
+            items = job.photos(self.manifest, shard)
+            cdn = job.published_assets(items)
+            for i, item in items.items():
+                self.assertTrue(cdn[i].url.startswith('https://' + job.ASSET_HOST + '/'))
+                self.assertNotIn('?', cdn[i].url)
+                self.assertEqual((cdn[i].filename, cdn[i].sha256, cdn[i].size),
+                                 (item.filename, item.sha256, item.size))
+        path = self.work / 'unknown.json'
+        path.write_text('[]')
+        with patch.object(job, 'ASSETS', path), self.assertRaisesRegex(ValueError, 'Unreviewed'):
+            job.published_assets(self.items)
+
     def test_fixed_prompt_one_to_seven_and_no_filename_or_human_reference(self):
         request = job.request(b'photo')
         self.assertEqual(request['max_tokens'], 130)
