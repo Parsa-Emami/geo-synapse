@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mumbai-${{ github.event_name }}
-  cancel-in-progress: false
-
 jobs:
   plan:
     if: github.repository == 'Parsa-Emami/geo-synapse' && github.ref == 'refs/heads/main'
@@ -30,6 +26,9 @@ jobs:
         run: python3 -m scripts.mumbai_jobs >> "$GITHUB_OUTPUT"
   probe:
     needs: plan
+    concurrency:
+      group: mumbai-${{ matrix.size }}-${{ matrix.shard }}
+      cancel-in-progress: false
     if: github.repository == 'Parsa-Emami/geo-synapse' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
