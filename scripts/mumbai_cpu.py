@@ -22,9 +22,11 @@ from scripts.open_pair import OUTPUT_DIR, MAX_BYTES, image_bytes, model_files
 
 
 MANIFEST = resources.ROOT / 'docs/open-data/mumbai-inputs.json'
+ASSETS = MANIFEST.with_name('mumbai-assets.json')
+ASSET_SHA256 = 'f4a09c53422d9e956a6bc284b4b9b374fce3dcdd014fb8359ff7806f0bbedfd6'
+ASSET_HOST = 'prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com'
 SHARDS = 8
-HOSTS = frozenset({'data.mendeley.com',
-                   'prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com'})
+HOSTS = frozenset({ASSET_HOST})
 URL = re.compile(r'https://data\.mendeley\.com/public-files/datasets/3hrb6gsgyn/files/'
                  r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}/file_downloaded')
 KEYS = ('safe', 'lively', 'beautiful', 'wealthy', 'depressing', 'boring')
@@ -68,6 +70,19 @@ def photos(manifest, shard):
         if i % SHARDS == shard:
             result[i] = resources.Source(row['url'], f'{i}.jpg', row['bytes'], row['sha256'])
     return result
+
+
+def published_assets(items):
+    """Resolve the reviewed public file redirects without a second request to the catalog."""
+    raw = ASSETS.read_bytes().replace(b'\r\n', b'\n')
+    if sha(raw) != ASSET_SHA256:
+        raise ValueError('Unreviewed public asset list.')
+    assets = json.loads(raw)
+    if (len(assets) != 200 or len(set(assets)) != 200
+            or not all(re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}', a) for a in assets)):
+        raise ValueError('Expected 200 unique public file identifiers.')
+    return {i: resources.Source(f'https://{ASSET_HOST}/{assets[i]}', item.filename, item.size, item.sha256)
+            for i, item in items.items()}
 
 
 def protocol(server, size, shard, manifest):
@@ -200,7 +215,7 @@ def run(size, shard):
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise RuntimeError('Linux x86-64 CPU required.')
     manifest = MANIFEST.read_bytes()
-    items = photos(manifest, shard)
+    items = published_assets(photos(manifest, shard))
     model, vision = model_files(size)
     output = OUTPUT_DIR/f'mumbai-{shard}-{size}.json'
     OUTPUT_DIR.mkdir(exist_ok=True)

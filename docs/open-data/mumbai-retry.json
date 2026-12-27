@@ -1,0 +1,9 @@
+{
+  "retry_of": 52077283278,
+  "include": [
+    {"size": "8b", "shard": 2},
+    {"size": "8b", "shard": 4},
+    {"size": "8b", "shard": 6},
+    {"size": "2b", "shard": 1}
+  ]
+}
