@@ -1,0 +1,53 @@
+name: Mumbai blinded image evaluation
+
+on:
+  # Only a reviewed change to this exact input file triggers the public experiment.
+  push:
+    branches: [main]
+    paths: ['docs/open-data/mumbai-inputs.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mumbai-inputs
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.repository == 'Parsa-Emami/geo-synapse' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        size: [8b, 2b]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 225
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install CPU probe dependencies
+        run: |
+          python -m pip install --only-binary=:all: --no-cache-dir pydantic==2.14.4 requests==2.34.2 python-dotenv==1.2.5 jsonschema==4.26.0 pillow==13.0.0
+          python -m pip check
+      - name: Rate the public street images without loading human ratings
+        env:
+          SIZE: ${{ matrix.size }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m scripts.mumbai_cpu --size "$SIZE" --shard "$SHARD"
+      - name: Retain public numerical measurements
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mumbai-${{ matrix.shard }}-${{ matrix.size }}
+          path: artifacts/mumbai-*.json
+          if-no-files-found: error
+          retention-days: 14
