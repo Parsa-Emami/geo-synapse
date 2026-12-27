@@ -45,3 +45,9 @@ URBAN_EXPERT-*.csv
 *.gguf
 *.parquet
 *fieldwork*.csv
+
+# Web dependencies and generated Pages assets
+web/node_modules/
+web/dist/
+web/public/data/
+web/*.tsbuildinfo

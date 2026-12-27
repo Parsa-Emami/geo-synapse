@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Exercise public-only artifact assembly and resource limits without a live service."""
+from contextlib import redirect_stdout
 import hashlib
+from io import StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -139,3 +141,39 @@ class CommonsJobTests(unittest.TestCase):
         raw.unlink()
         with self.assertRaises(FileNotFoundError):
             job.publishable({}, self.work)
+
+    def test_ephemeral_run_cleans_sources_and_keeps_only_public_summary(self):
+        def replace_download(client, source, directory, deadline):
+            self.assertFalse(client.trust_env)
+            (directory/source.filename).write_text('TEST PRIVATE INPUT')
+
+        def replace_inference(args, **kwargs):
+            self.assertEqual(args[args.index('--size')+1], '8b')
+            self.assertEqual(set(kwargs['env']), {'PATH', 'HOME', 'PYTHON_DOTENV_DISABLED'})
+            self.assertTrue(kwargs['check'])
+            raw = Path(args[args.index('--output')+1])
+            raw.mkdir()
+            record = dict(choices=[dict(finish_reason='length', message=dict(content='TEST PRIVATE RESPONSE'))],
+                          usage=dict(prompt_tokens=1200, completion_tokens=2600))
+            for i in (1, 2):
+                for key in job.probe.PROMPTS:
+                    (raw/f'view{i}-{key}.json').write_text(json.dumps(record))
+
+        self.enterContext(redirect_stdout(StringIO()))
+        output = self.work/'public.json'
+        with patch.object(job, 'OUTPUT', output), \
+                patch.object(job.platform, 'system', return_value='Linux'), \
+                patch.object(job.platform, 'machine', return_value='x86_64'), \
+                patch.object(job, 'download', side_effect=replace_download), \
+                patch.object(job, 'unpack', return_value=self.work/'server'), \
+                patch.object(job, 'verify_protocol', return_value=dict(size='8b', technical_only=True)), \
+                patch.object(job.subprocess, 'run', side_effect=replace_inference) as runner:
+            job.main()
+            with self.assertRaises(FileExistsError):
+                job.main()
+            runner.assert_called_once()
+        self.assertEqual(list(self.work.iterdir()), [output])
+        self.assertNotIn('TEST PRIVATE', output.read_text())
+        result = json.loads(output.read_bytes())
+        self.assertEqual(len(result['results']), 6)
+        self.assertFalse(any(r['protocol_valid'] for r in result['results']))
