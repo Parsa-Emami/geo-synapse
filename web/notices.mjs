@@ -3,7 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const { dependencies } = JSON.parse(read('package.json'))
+const study = JSON.parse(read('public/data/study.json'))
 const notices = [
+  ...Object.values(study.attribution),
   read('../LICENSES/research-tools-MIT.txt').trim(),
   `GeoSynapse Atlas
 

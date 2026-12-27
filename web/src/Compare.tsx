@@ -310,6 +310,18 @@ export default function Compare({ names, demo, uploaded, upload, probe }: Props)
               )}
               {r.technical_only && (
                 <div>
+                  <div>
+                    <a className="out" href="#study/tehran">
+                      آزمایش تازه روی هشت عکس تهران
+                      <ArrowUpLeft size={16} />
+                    </a>
+                  </div>
+                  <div>
+                    <a className="out" href="#study">
+                      مقایسه با مرجع انسانی بمبئی
+                      <ArrowUpLeft size={16} />
+                    </a>
+                  </div>
                   <a className="out" href={docs + 'COMMONS_PROBE.md'} target="_blank" rel="noreferrer">
                     مشخصات عکس‌ها و پاسخ‌های مدل
                     <ArrowUpLeft size={16} />

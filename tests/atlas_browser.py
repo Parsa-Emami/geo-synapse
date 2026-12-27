@@ -227,6 +227,73 @@ def check_human_panels(page):
     expect(page.locator(".panel")).to_have_count(0)
 
 
+def check_study(page):
+    page.locator('nav a[href="#study"]').click()
+    tabs = page.locator('.study-switch button')
+    expect(tabs).to_have_count(4)
+    expect(page.locator('.study-facts strong')).to_have_count(4)
+    with page.expect_download() as saved:
+        page.locator('.study a[download][href$="study.json"]').click()
+    study = json.loads(saved.value.path().read_bytes())
+    assert study == json.loads((DIST / 'data/study.json').read_bytes())
+    assert study['schema'] == 'geo-synapse-study-v1'
+    expect(page.locator('.error-chart button')).to_have_count(6)
+    for i in range(6):
+        item = page.locator('.error-chart button').nth(i)
+        item.click()
+        expect(item).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('.study-detail h2')).to_have_text(item.locator('span').first.inner_text())
+    select = page.get_by_label('عکس بمبئی', exact=True)
+    expect(select.locator('option')).to_have_count(200)
+    select.select_option('199')
+    last = study['mumbai']['rows'][-1]
+    expect(page.locator('.study-bottom a.out').first).to_have_attribute('href', last['source_url'])
+    check_width(page)
+
+    tabs.nth(1).click()
+    assert page.url.endswith('#study/tehran')
+    page.reload()
+    expect(page.locator('.tehran-table tbody tr')).to_have_count(11)
+    expect(page.locator('.scene-scores tbody tr')).to_have_count(11)
+    configs = page.locator('.study-pickers select')
+    expect(configs).to_have_count(2)
+    t = study['tehran']
+    # Check every unordered pair, including comparisons within one model.
+    for a in range(6):
+        for b in range(a+1, 6):
+            configs.first.select_option(str(a))
+            configs.last.select_option(str(b))
+            expect(configs.first).to_have_value(str(a))
+            expect(configs.last).to_have_value(str(b))
+            actual = page.locator('.tehran-table tbody tr').evaluate_all(
+                "(rows) => rows.map(r => Array.from(r.cells).slice(1,4).map(c => c.textContent))")
+            def number(v):
+                return str(v).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+            def has_score(view, side, key):
+                cell = view['models'][t['sizes'][side//3]][t['levels'][side%3]]
+                return cell['protocol_valid'] and cell['scores'][key] is not None
+            for k, values in zip(t['indicators'], actual, strict=True):
+                valid = [{v['id'] for v in t['views'] if has_score(v, j, k)} for j in (a,b)]
+                assert values == [number(len(s)) for s in (*valid, valid[0] & valid[1])]
+    for i, view in enumerate(t['views']):
+        page.get_by_label('عکس تهران', exact=True).select_option(str(i))
+        expect(page.locator('.study .research-grid .sheet').last).to_contain_text(view['scene_fa'])
+        expect(page.locator('.study .research-grid .sheet').last.locator('a.out')).to_have_attribute('href', view['page'])
+    check_width(page)
+    tabs.nth(2).click()
+    assert page.url.endswith('#study/stops')
+    expect(page.locator('.study tbody tr')).to_have_count(10)
+    expect(page.locator('.study td.unknown')).to_have_count(8)
+    before = page.locator('.study tbody').inner_text()
+    page.locator('.study-levels button').first.click()
+    assert before != page.locator('.study tbody').inner_text()
+    check_width(page)
+    tabs.nth(3).click()
+    assert page.url.endswith('#study/london')
+    expect(page.locator('.london-table tbody tr')).to_have_count(4)
+    check_width(page)
+
+
 def check_research(page):
     page.locator('nav a[href="#research"]').click()
     rows = page.locator(".stops tbody tr")
@@ -286,6 +353,7 @@ def exercise(browser, base, mobile):
         check_download(page, atlas)
     check_compare(page)
     check_human_panels(page)
+    check_study(page)
     check_research(page)
     assert not page.evaluate("window.policyErrors")
     page.close()
@@ -295,7 +363,7 @@ def exercise(browser, base, mobile):
 def check_release():
     expected = {"index.html", "notices.txt", "city.json", "brand.svg",
                 "data/atlas.json", "data/names.json", "data/comparison.json", "data/public-views.json",
-                "data/fieldwork.csv", "data/GeoSynapse-GIS.zip"}
+                "data/fieldwork.csv", "data/GeoSynapse-GIS.zip", "data/study.json"}
     files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
     assert expected <= files
     for name in files - expected:
