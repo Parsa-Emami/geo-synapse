@@ -55,13 +55,13 @@ def require_space(directory, incoming):
         raise RuntimeError('Insufficient space for verified downloads and the 2 GiB reserve.')
 
 
-def download(client, source, directory, deadline):
+def download(client, source, directory, deadline, *, hosts=HOSTS):
     """Only fixed publishers and their observed HTTPS asset hosts. Never log signed URLs."""
     target = directory / source.filename
     url = source.url
     for _ in range(5):
         link = urlsplit(url)
-        if link.scheme != 'https' or link.netloc not in HOSTS:
+        if link.scheme != 'https' or link.netloc not in hosts:
             raise RuntimeError('Unexpected download host. Review the publisher redirect.')
         if monotonic() > deadline:
             raise TimeoutError('Download deadline reached.')
@@ -104,15 +104,24 @@ def unpack(directory):
     return directory / 'llama-b13728/llama-server'
 
 
-def verify_protocol(server):
+def verify_protocol(server, *, size='8b'):
     """Fail before the multi-GB downloads if prompts, schema or the binary drifted."""
     baseline = json.loads(REFERENCE.read_bytes())
     if probe.checksum(server) != baseline['server_sha256']:
         raise ValueError('Unexpected llama-server executable.')
-    current = json.loads(json.dumps(probe.protocol(server, '8b')))
+    current = json.loads(json.dumps(probe.protocol(server, size)))
     if any(current[k] != baseline.get(k) for k in current if k not in ('size', 'weight_digests', 'results')):
         raise ValueError('The protocol differs from the pinned 2B run.')
     return current
+
+
+def measurement(body):
+    result = probe.assess(body)
+    if result['finish'] not in ('stop', 'length'):
+        raise ValueError('Unknown finish reason.')
+    if not all(type(n) is int and 0 <= n <= 6144 for n in result['tokens'].values()):
+        raise ValueError('Invalid token counts.')
+    return result
 
 
 def publishable(protocol, private):
@@ -121,12 +130,7 @@ def publishable(protocol, private):
     for view in (1, 2):
         for level in probe.PROMPTS:
             body = json.loads((private / f'view{view}-{level}.json').read_bytes())
-            result = probe.assess(body)
-            if result['finish'] not in ('stop', 'length'):
-                raise ValueError('Unknown finish reason.')
-            if not all(type(n) is int and 0 <= n <= 6144 for n in result['tokens'].values()):
-                raise ValueError('Invalid token counts.')
-            rows.append(dict(view=view, level=level, **result))
+            rows.append(dict(view=view, level=level, **measurement(body)))
     baseline = json.loads(REFERENCE.read_bytes())
     credits = {k: baseline[k] for k in ('views_license', 'photographer', 'views_date', 'source_pages')}
     return dict(protocol, results=rows, runtime_archive_sha256=ARCHIVE.sha256,

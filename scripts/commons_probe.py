@@ -5,6 +5,7 @@ import base64
 from contextlib import contextmanager
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
@@ -70,14 +71,18 @@ def assess(body):
 
 
 @contextmanager
-def serve(binary, weights, projector, port):
+def serve(binary, weights, projector, port, *, private_home=None, options=OPTIONS):
     if not 1024 <= port <= 65535:
         raise ValueError('Choose an unprivileged port.')
     url = f'http://127.0.0.1:{port}'
+    process = {}
+    if private_home is not None:
+        process = dict(env={'PATH': os.defpath, 'HOME': str(private_home)},
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     with requests.Session() as client:
         client.trust_env = False
         with subprocess.Popen([str(binary.resolve()), '-m', str(weights.resolve()), '--mmproj',
-                               str(projector.resolve()), *OPTIONS, '--host', '127.0.0.1', '--port', str(port)]) as proc:
+                               str(projector.resolve()), *options, '--host', '127.0.0.1', '--port', str(port)], **process) as proc:
             try:
                 for _ in range(180):
                     if proc.poll() is not None:
