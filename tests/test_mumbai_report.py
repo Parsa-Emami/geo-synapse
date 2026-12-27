@@ -166,6 +166,20 @@ class MumbaiReportTests(unittest.TestCase):
         data['2b']['rows'][10]['status'] = 'invalid'
         self.assertEqual(report.timing(data), dict(shared=199, median_seconds={'2b': .2, '8b': .2}))
 
+    def test_bounds_include_every_integer_and_bootstrap_preserves_photo_pairs(self):
+        row = dict(reference={k: dict(median=3.5) for k in report.ATTRIBUTES},
+                   small=dict.fromkeys(report.ATTRIBUTES, 2), large=dict.fromkeys(report.ATTRIBUTES, 5))
+        full = report.sensitivity([row]*6)
+        self.assertEqual(full, dict(ci95=[0,0], full_delta_bounds=[0,0], missing_cells=0))
+        row['large']['safe'] = None
+        limited = report.sensitivity([row]*6)
+        self.assertIsNone(limited['ci95'])
+        self.assertEqual(limited['missing_cells'], 6)
+        self.assertEqual(limited['full_delta_bounds'], [-1/6, 2/6])
+        self.assertIsNone(row['large']['safe'])
+        row['reference']['safe']['median'] = None
+        self.assertIsNone(report.sensitivity([row]*6)['full_delta_bounds'])
+
     def test_nonoverlap_hides_macro_even_if_both_models_provided_ratings(self):
         outputs = deepcopy(self.compact)
         for size, offset in zip(report.SIZES, (0, 1)):

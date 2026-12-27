@@ -11,6 +11,7 @@ from app.services.stop_audit import audit
 from app.services.model_comparison import compare, KEYS
 from app.prompts.rubrics import INDICES_METADATA
 from scripts.strip_stops import COLUMNS, strip
+from scripts.study_data import study
 
 ROOT = Path(__file__).resolve().parents[1]
 OPEN = ROOT / 'docs/open-data'
@@ -148,6 +149,7 @@ def build(output):
     names = {k:m['name_fa'] for k,m in INDICES_METADATA.items()}
     names['overall_quality'] = 'کیفیت کلی'
     (output/'names.json').write_bytes(compact(names))
+    (output/'study.json').write_bytes(compact(study()))
     gis_archive(output, files, html, result)
 
 

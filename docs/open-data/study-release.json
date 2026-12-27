@@ -1,0 +1,229 @@
+{
+  "schema": "study-release-v1",
+  "files": {
+    "tehran-views": "52ecbe052496110796c7f1c918d337f03e9577c84034e5ba7759d4f331fd7eb3",
+    "tehran-green": "ce9b740b0acad15f6e0c4102039f742869541e6cbc35fcb4c899e84b7216e4cb",
+    "tehran-measurements": "800fbf914f01622b7a3c967aa86d2129cdc2aa2e321d0d0efc9c914635e9fb2b",
+    "paired-inputs": "d24145ab14220948d74cd89c7560ff964cc42c1a0e796f4e892e5f4fb4ab1f3b",
+    "coco-inputs": "3fe2a26362306b3cf63bb05d6472c8c4765f060f19d0c2f313518b6521d9461b",
+    "coco-green": "e40b20ceec8a8c6baf4ce14a4c200113ddd021648e9a29a10bfcac67fc5c8c04",
+    "mumbai-human": "1f2f2fbce39f8dae9d087e64db348f92faf3b6beb6ed54793853e09479f33b72",
+    "mumbai-inputs": "53e9f1abae273b51d7cef63f7e0389a75fa5c86667602ad5e730150df984b5ff",
+    "mumbai-2b": "faa21c03da9dcc8dd66a2dde061fc662a492702f1b586d98739f6332b5cad8bc",
+    "mumbai-8b": "339c2998399b88206d86a5f2593fe9984508be8cd1b27071efb07a76bbbdee32",
+    "london-summary": "29c251af0ddbe2d995b440f6ce8cf42cce4173c1d76d2d3393ded6915239a949"
+  },
+  "evidence": [
+    {
+      "run_id": 52076903597,
+      "commit": "3052fcfedb3ec7f0ee0e882c5e93e7b8d73bca86",
+      "artifacts": [
+        [
+          "probe-historical-0-2b",
+          17964926722,
+          "sha256:ce65ab5a19cf9623f5109170d33672493389522af90703ea0df9bd63a7ba8365"
+        ],
+        [
+          "probe-historical-0-8b",
+          17963963764,
+          "sha256:1c40eec6e3b28a33747053ed43e7843aedd9bb936ad7ad994656a6f680e6cda5"
+        ],
+        [
+          "probe-historical-1-2b",
+          17965270187,
+          "sha256:a68ccfa97aec65048501f89b712f1667cc14914844d8e48c1b5abc38da90b8a0"
+        ],
+        [
+          "probe-historical-1-8b",
+          17964361313,
+          "sha256:652c980d1691e623959c59b78b5b674b40d017d2b889a424729690d48b96637d"
+        ],
+        [
+          "probe-tehran-0-2b",
+          17963793570,
+          "sha256:868e8cfe2254060bc1ee9cfdf6480c5b70f3047be7d2694f361eafb56044925d"
+        ],
+        [
+          "probe-tehran-0-8b",
+          17963328172,
+          "sha256:7677379f98ec1c302f34ab2cd22c49c94a6d6bc35e2dcae4ac51b615fe178bd8"
+        ],
+        [
+          "probe-tehran-1-2b",
+          17964586105,
+          "sha256:9a760533c08453c4873df253011cea6c3f65a6a4f1e8ccb1aab64ef7dbb2def6"
+        ],
+        [
+          "probe-tehran-1-8b",
+          17964041597,
+          "sha256:b0db13d1d22b8bfeb3efdfb275aa8628c647505191231f62613da3c0e0006ded"
+        ],
+        [
+          "probe-tehran-2-2b",
+          17964411142,
+          "sha256:7b463b18dd76799b259c8b65531fc8b5bc4295abc3165d0b31e5989192400125"
+        ],
+        [
+          "probe-tehran-2-8b",
+          17963911625,
+          "sha256:2427c56c58504b7c9e8e7392b5f947519ea741f06c91a8e8562108143a9ec650"
+        ],
+        [
+          "probe-tehran-3-2b",
+          17963259220,
+          "sha256:8c4b503db01064b2f92342e002e0b43f13d77cc1d470078c28787820800efc3d"
+        ],
+        [
+          "probe-tehran-3-8b",
+          17964166203,
+          "sha256:59d09c2a8dbd84e81e89754ddab7b1afe5219a99928c827f8982642cad7f0869"
+        ],
+        [
+          "probe-tehran-4-2b",
+          17964771016,
+          "sha256:96d7ec0b2de14ea942b49af76eba09f5f174635b09c8c6c7273e8d7bee4d3a23"
+        ],
+        [
+          "probe-tehran-4-8b",
+          17963873251,
+          "sha256:945f37a4ea9fdcb270ce66f8560f30c2fa56b010e992d6dad44c9df7f3ec4f57"
+        ],
+        [
+          "probe-tehran-5-2b",
+          17963614708,
+          "sha256:beacc7a226f498ffeae5cb0d18b6d1d82300b0bf90930291846dc2b738ac7a10"
+        ],
+        [
+          "probe-tehran-5-8b",
+          17963398669,
+          "sha256:92119dbcb0e5f66cb01f6b40d356afa2f17f6cfeaf37d59ac92956d5244cab6d"
+        ],
+        [
+          "probe-tehran-6-2b",
+          17964412298,
+          "sha256:b26555d885917a38dc23224ff0d00df32ac7e0b6ebe25ea7d46812822b45b5bc"
+        ],
+        [
+          "probe-tehran-6-8b",
+          17964166266,
+          "sha256:2282efeb0d975775c3c15343360aae91db573cbbaa6c60cb67d1e5407a49f39d"
+        ],
+        [
+          "probe-tehran-7-2b",
+          17963968745,
+          "sha256:b0710ae6ccfa90e8f30e08fff41074a010396cb4d9ca98ac83c69de647d9de2c"
+        ],
+        [
+          "probe-tehran-7-8b",
+          17963527467,
+          "sha256:3e4069f5e162cfac387f8d9ee3b4f900e1afbfe63fd0f6a5962cc0f7ad45de7a"
+        ]
+      ]
+    },
+    {
+      "run_id": 52077283278,
+      "commit": "194de4b457b17395d9088e9b1d8f4487861db87a",
+      "artifacts": [
+        [
+          "mumbai-0-2b",
+          17963278301,
+          "sha256:e08d0175f225e0d7ddde77ceefcd2c8e56a55b73957256ac2ed955ef6970dc24"
+        ],
+        [
+          "mumbai-0-8b",
+          17964027093,
+          "sha256:051bf39e8a653ca3a014a9aaa7f9cdaaa7a83dbe74650305936ecf28d8744334"
+        ],
+        [
+          "mumbai-1-8b",
+          17963939460,
+          "sha256:f282e0ffcee1c2087832c217100533432056d0cd63e81389c2070d811c97f449"
+        ],
+        [
+          "mumbai-2-2b",
+          17963288081,
+          "sha256:412628734af1294b10b7ad7da58e20740d526aeb7abf8b45b8580c487231696f"
+        ],
+        [
+          "mumbai-3-8b",
+          17963254488,
+          "sha256:b4630acaf99b553a2bd0cc03206eb280470b61b604a0b74d679276520c4de562"
+        ],
+        [
+          "mumbai-4-2b",
+          17963868818,
+          "sha256:e0a6beeb40ed244c6841192f6d696ca33ef16d9ca2077abe423f3b4314d7939e"
+        ],
+        [
+          "mumbai-5-8b",
+          17964007020,
+          "sha256:721cc2813fd0db83f2fa0da9b15316214784c195b03a7674e88697e95ea76bb6"
+        ],
+        [
+          "mumbai-6-2b",
+          17964168797,
+          "sha256:792d35b8663d8937bb7ea976b5c4df8132a8981f8fa373b9bfda827178ec30e0"
+        ],
+        [
+          "mumbai-7-2b",
+          17964083586,
+          "sha256:ebca243a1e0d8f5c09fcbb4de2dd336d7f211a20799231066ae500b3438d73c6"
+        ],
+        [
+          "mumbai-7-8b",
+          17963967934,
+          "sha256:99909f812bff305e8ed0de4921fa2ae562adfeaa5ba128558cd56736dfe043ba"
+        ]
+      ]
+    },
+    {
+      "run_id": 52078524062,
+      "commit": "d0bdbfd84d75db812ae81358128c66e17ee635ff",
+      "artifacts": [
+        [
+          "mumbai-1-2b",
+          17965120614,
+          "sha256:101e4a99320cdf4ef59d47d400264b60f2ceb145808ba5579ed8179a4c1ab33a"
+        ],
+        [
+          "mumbai-2-8b",
+          17965087536,
+          "sha256:747b336d0d00c06601a654886f153263ed96b73c9f650c7f72b75f6556561893"
+        ],
+        [
+          "mumbai-4-8b",
+          17964763633,
+          "sha256:a8dc847a5faaab676eb60f425645103bb24316ce1bc66fb889956a6eed938766"
+        ],
+        [
+          "mumbai-6-8b",
+          17964687831,
+          "sha256:a5ebf104b5966ab1bf53cb69a652bb6cd6d6fca5656faaa3f8c232300134a324"
+        ]
+      ]
+    },
+    {
+      "run_id": 52080523363,
+      "commit": "02b64b5f298422d6c27c1b16f8c240bab14073d3",
+      "artifacts": [
+        [
+          "mumbai-3-2b",
+          17964233508,
+          "sha256:059dfefaed13b332c535445760cecc43b6fc2992a5a5997a732f8cda0648b5bd"
+        ],
+        [
+          "mumbai-5-2b",
+          17964477708,
+          "sha256:b84013ef1014898cf3edf514e6209f1cfe1bc75602f9f5ea4cc0abf4cc14ece8"
+        ]
+      ]
+    }
+  ],
+  "attribution": {
+    "Mumbai": "Verma, Jana & Ramamritham. Audio and Visual Perception Dataset v2. https://doi.org/10.17632/3hrb6gsgyn.2 . Photo-level aggregates and model evaluation. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "London": "Cámara-Menoyo, Novack & Tripp. Perceived walkability survey dataset 1.0.0 https://doi.org/10.5281/zenodo.18619780 . Response distributions and summary statistics. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "Tehran": "Wikimedia Commons. See each view for author, license and permalink. Historical images analyzed for technical evaluation only. No original files distributed.",
+    "Geometry": "Derived measurements © OpenStreetMap contributors https://www.openstreetmap.org/copyright ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/ and https://github.com/Parsa-Emami/geo-synapse/tree/main/docs/open-data/stops",
+    "Segmentation": "COCO panoptic val2017 annotation-derived metrics CC BY 4.0 https://cocodataset.org/#termsofuse . Image manifest and methods https://github.com/Parsa-Emami/geo-synapse/blob/main/docs/COCO_GREEN.md"
+  }
+}

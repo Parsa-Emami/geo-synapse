@@ -169,6 +169,38 @@ def timing(outputs):
         size: stats.median(pair[i] for pair in pairs) if pairs else None for i, size in enumerate(SIZES)})
 
 
+def sensitivity(rows):
+    """Exploratory diagnostics, retaining the preregistered complete-pair estimate."""
+    n = len(rows)
+    scores = np.full((n, len(ATTRIBUTES)), np.nan)
+    bounds = np.zeros((len(ATTRIBUTES), 2))
+    missing = 0
+    for i, row in enumerate(rows):
+        for j, key in enumerate(ATTRIBUTES):
+            ref = row['reference'][key]['median']
+            if ref is None:
+                return dict(ci95=None, full_delta_bounds=None, missing_cells=None)
+            a, b = ((row[m] or {}).get(key) for m in ('small', 'large'))
+            if a is not None and b is not None:
+                scores[i,j] = abs(b-ref) - abs(a-ref)
+                bounds[j] += scores[i,j]
+            else:
+                missing += 1
+                # Bound every unanswered score by the possible integer scale. Never fill the source table.
+                ea = [abs(x-ref) for x in (range(1,8) if a is None else [a])]
+                eb = [abs(x-ref) for x in (range(1,8) if b is None else [b])]
+                bounds[j] += [min(eb)-max(ea), max(eb)-min(ea)]
+    interval = None
+    if np.min(np.isfinite(scores).sum(axis=0)) >= 5:
+        # Resample photo ids once per draw across all attributes. Keep distinct denominators.
+        ids = np.random.default_rng(SEED).integers(0, n, size=(DRAWS,n))
+        sample = scores[ids]
+        if np.all(np.isfinite(sample).any(axis=1)):
+            means = np.nanmean(sample, axis=1).mean(axis=1)
+            interval = np.quantile(means, [.025,.975]).tolist()
+    return dict(ci95=interval, full_delta_bounds=(bounds.mean(axis=0)/n).tolist(), missing_cells=missing)
+
+
 def analyze(human, outputs):
     check(isinstance(human, dict) and human.get('attributes') == list(ATTRIBUTES)
           and human.get('scale') == [1, 7] and human.get('doi') == DOI
@@ -225,7 +257,8 @@ def analyze(human, outputs):
              else None for k in ('small_mae', 'large_mae', 'midpoint_mae', 'delta')}
     valid = {size: sum(row['status']=='ok' for row in outputs[size]['rows']) for size in SIZES}
     return dict(doi=DOI, attributes=list(ATTRIBUTES), audit=human['audit'], rows=rows, metrics=metrics, macro=macro,
-                valid=valid, timing=timing(outputs), bootstrap=dict(draws=DRAWS, seed=SEED, unit='image'))
+                valid=valid, timing=timing(outputs), sensitivity=sensitivity(rows),
+                bootstrap=dict(draws=DRAWS, seed=SEED, unit='image'))
 
 
 def summary():
