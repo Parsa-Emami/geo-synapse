@@ -56,6 +56,23 @@ def gis_archive(output, files, html, result):
     (output / 'fieldwork.csv').write_bytes(sheet)
 
 
+# Hashes pin the reviewed public releases. An incomplete run must never silently replace a model.
+MEASUREMENTS = {
+    '2b': '3e5d78ee5cf68c3135f026093d7e10a128d224e2ff967ceafcb68e90e73c4f38',
+    '8b': 'f05d15a725c93dce11b29cf2aa34f9f3d03f825da08c92dbdebd78924d6a11eb',
+}
+
+
+def measurements():
+    reports = []
+    for size, expected in MEASUREMENTS.items():
+        raw = (OPEN / f'commons-{size}.json').read_bytes().replace(b'\r\n', b'\n')
+        if sha256(raw).hexdigest() != expected:
+            raise ValueError('Public model measurements changed. Review the new run before publication.')
+        reports.append(json.loads(raw))
+    return reports
+
+
 def public_views(reports):
     """Allow only numeric public view scores and recognized review flags onto the site."""
     audit = {}
@@ -124,10 +141,7 @@ def build(output):
                      lat=float(selected[s['candidate_id']]['lat']), lon=float(selected[s['candidate_id']]['lon']))
                 for s in result['candidates']]
     (output/'atlas.json').write_bytes(compact(dict(scenarios=scenarios, gates=gates, stations=stations)))
-    sources = [OPEN/'commons-2b.json']
-    if (OPEN/'commons-8b.json').is_file():
-        sources.append(OPEN/'commons-8b.json')
-    reports = [json.loads(f.read_bytes()) for f in sources]
+    reports = measurements()
     comparison = compare('commons', reports)
     (output/'comparison.json').write_bytes(compact(comparison))
     (output/'public-views.json').write_bytes(compact(public_views(reports)))
