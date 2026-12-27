@@ -1,0 +1,67 @@
+name: Tehran public images and retest
+
+on:
+  # Only a reviewed change to this exact input file triggers the public experiment.
+  push:
+    branches: [main]
+    paths: ['docs/open-data/paired-inputs.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paired-inputs
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.repository == 'Parsa-Emami/geo-synapse' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        size: [8b, 2b]
+        photo:
+          - {source: tehran, index: 0}
+          - {source: tehran, index: 1}
+          - {source: tehran, index: 2}
+          - {source: tehran, index: 3}
+          - {source: tehran, index: 4}
+          - {source: tehran, index: 5}
+          - {source: tehran, index: 6}
+          - {source: tehran, index: 7}
+          - {source: historical, index: 0}
+          - {source: historical, index: 1}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 225
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install CPU probe dependencies
+        run: |
+          python -m pip install --only-binary=:all: --no-cache-dir pydantic==2.14.4 requests==2.34.2 python-dotenv==1.2.5 jsonschema==4.26.0 pillow==13.0.0
+          python -m pip check
+      - name: Run the three fixed prompts without study credentials
+        env:
+          SIZE: ${{ matrix.size }}
+          SOURCE: ${{ matrix.photo.source }}
+          INDEX: ${{ matrix.photo.index }}
+        run: |
+          args=(--size "$SIZE" --source "$SOURCE" --index "$INDEX")
+          if [[ "$SOURCE" == historical ]]; then args+=(--repeat); fi
+          python -m scripts.open_pair "${args[@]}"
+      - name: Retain public numerical measurements
+        if: success() || failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: probe-${{ matrix.photo.source }}-${{ matrix.photo.index }}-${{ matrix.size }}
+          path: artifacts/probe-*.json
+          if-no-files-found: error
+          retention-days: 14
