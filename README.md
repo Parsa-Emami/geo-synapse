@@ -1,8 +1,8 @@
 # GeoSynapse
 
-[نقشهٔ تعاملی تهران](https://parsa-emami.github.io/geo-synapse/) · [مقایسهٔ مدل‌های بینایی](https://parsa-emami.github.io/geo-synapse/#comparison) · [داده‌های باز](https://parsa-emami.github.io/geo-synapse/#research) · [ساخت سایت](web/README.md)
+[نقشهٔ تعاملی تهران](https://parsa-emami.github.io/geo-synapse/) · [نتایج پژوهش](https://parsa-emami.github.io/geo-synapse/#study) · [مقایسهٔ مدل‌های بینایی](https://parsa-emami.github.io/geo-synapse/#comparison) · [داده‌های باز](https://parsa-emami.github.io/geo-synapse/#research) · [ساخت سایت](web/README.md)
 
-در نسخهٔ عمومی GitHub Pages مسیرهای پیاده و ۱۱۲ هدف پیشنهادی برداشت را در اطلس دوبعدی یا سه‌بعدی ببینید. می‌توانید گزارش عددی را در مرورگر مقایسه کنید. ثبت عکس و اجرای مدل در برنامهٔ محلی انجام می‌شود. کد پایه از [Mahyar-Zakeri/geo-synapse](https://github.com/Mahyar-Zakeri/geo-synapse) است.
+در نسخهٔ عمومی GitHub Pages مسیرهای پیاده و ۱۱۲ هدف پیشنهادی برداشت را در اطلس دوبعدی یا سه‌بعدی ببینید. می‌توانید گزارش عددی را در مرورگر مقایسه کنید. برای داده‌های خصوصی، ثبت عکس و اجرای مدل در برنامهٔ محلی انجام می‌شود. [آزمون‌های عمومی](docs/OPEN_RESULTS.md) با ورودی‌های دارای مجوز، بدون ارسال رأی انسان به مدل اجرا شده‌اند. کد پایه از [Mahyar-Zakeri/geo-synapse](https://github.com/Mahyar-Zakeri/geo-synapse) است.
 
 GeoSynapse is a Persian-language research dashboard for evaluating pedestrian conditions around Tehran transit stations using reviewed field photographs or Google Street View. It records sampling geometry, imagery provenance, image review, paired vision-model outputs, and independent human ratings.
 
@@ -32,11 +32,11 @@ python -m app.services.network_service docs/examples/network.json --output artif
 
 | مرحله | خروجی قابل بررسی | پیش‌نیاز نتیجهٔ پژوهشی |
 |---|---|---|
-| P0 | [هشت ورودی تئاتر شهر و ۱۱۲ هدف بازدید](docs/open-data/README.md)، [تعریف پیشنهادی تجهیزات روشنایی](docs/LIGHTING.md) | تأیید اتصال‌ها، تعیین فرضیه و بازیابی ۴۴ نمای مجاز قبلی یا تثبیت نمونهٔ تازه |
-| P1 | [۱۲ پاسخ واقعی Qwen3-VL در اندازه‌های ۲B و ۸B روی دو عکس تاریخی](docs/COMMONS_PROBE.md)، اجرای محلی دو اندازهٔ مدل در سه سطح راهنمایی | اجرای هر دو اندازه روی نمونهٔ پژوهش، کنترل دستی دلایل و تکرار آزمایش |
-| P2 | [سنجش سبزینگی و کنترل ماسک](docs/MASK_VALIDATION.md)، [فرم مستقل و شمارش پاسخ‌ها](docs/HUMAN_PANELS.md) | ماسک مرجع شهری و سه پاسخ مستقل از کارشناسان و سه پاسخ از شهروندان برای هر نما |
-| P3 | [انتخاب پنج مترو و پنج BRT](docs/STATION_PLAN.md)، [بررسی تک‌تک ایستگاه‌ها روی OSM](docs/STOP_AUDIT.md) | بررسی میدانی نامزدها، کفایت نمونه و گردآوری عکس‌های جداگانهٔ [مطالعهٔ اصلی](docs/MAIN_PHASE.md) |
-| P4 | [نقشهٔ مسیرها و گزارش پوشش](docs/WALK_REPORT.md)، [حساسیت الگوی مکانی](docs/SPATIAL_SENSITIVITY.md) | کیفیت، اولویت بازدید و خوشه‌ها پس از تأیید شبکه و تأمین دادهٔ کافی قابل تفسیرند. |
+| P0 | [۸ نمای تاریخی تهران و بررسی ۱۳ مورد کنارگذاشته‌شده](docs/TEHRAN_VIEWS.md)، [۸ ورودی و ۱۱۲ هدف بازدید](docs/open-data/README.md) | تأیید میدانی شبکه و دامنهٔ هر قاب، بازیابی ۴۴ نمای قبلی یا تثبیت نمونهٔ تازه و تصمیم دربارهٔ [روشنایی](docs/LIGHTING.md) |
+| P1 | [دو اندازهٔ Qwen3-VL با سه پرسش فارسی و بازآزمایی](docs/TEHRAN_PROTOCOL.md)، [مقایسهٔ خطا با مرجع انسانی بمبئی](docs/OPEN_RESULTS.md) | بازبینی استدلال‌ها و تکرار روی نمونهٔ مستقل و نمایندهٔ تهران |
+| P2 | [آزمون شهری پوشش گیاهی روی ۳۷ عکس COCO](docs/COCO_GREEN.md)، [نظر انسان دربارهٔ ۲۰۰ عکس بمبئی](docs/MUMBAI_SOURCES.md) و [پیمایش جداگانهٔ لندن](docs/LONDON_CONTEXT.md) | ماسک دستی و [سه نظر کارشناسی و سه نظر شهروندی](docs/HUMAN_PANELS.md) برای هر عکس اعتبارسنجی مستقل تهران |
+| P3 | [پنج مترو و پنج BRT](docs/STATION_PLAN.md)، [برش‌های شبکه و دو مبدأ متصل](docs/STATION_PROFILES.md) | بررسی محل‌ها، کفایت نمونه و برداشت جداگانه برای [مطالعهٔ اصلی](docs/MAIN_PHASE.md) |
+| P4 | [پوشش مسیر و شکاف داده](docs/WALK_REPORT.md)، [تحلیل حساسیت](docs/SPATIAL_SENSITIVITY.md) و [انتشار عمومی نتایج](https://parsa-emami.github.io/geo-synapse/#study) | پیوند امتیاز معتبر با قطعهٔ تأییدشده پیش از تفسیر کیفیت، اولویت و خوشه‌های مکانی |
 
 ### دو محاسبهٔ آفلاین با دادهٔ واقعی
 
