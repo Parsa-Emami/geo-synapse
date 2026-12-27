@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   BookOpenText,
   Box,
+  ChartColumn,
   ChevronDown,
   CircleDot,
   Database,
@@ -35,16 +36,18 @@ import { MapScene } from './MapScene'
 import { parseReport, type Report, type Key } from './report'
 import Compare from './Compare'
 import './styles.css'
+import Study from './Study'
 import type { Probe } from './ProbeDetails'
 type Data = { probe: Probe; atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
-type Tab = 'atlas' | 'comparison' | 'research'
+type Tab = 'study' | 'atlas' | 'comparison' | 'research'
 const tabs = [
   ['atlas', 'نقشهٔ تعاملی', MapIcon],
+  ['study', 'نتایج پژوهش', ChartColumn],
   ['comparison', 'مقایسهٔ مدل‌ها', GitCompareArrows],
   ['research', 'داده‌ها و روش', Database],
 ] as const
 function getTab(): Tab {
-  return tabs.find((t) => '#' + t[0] === location.hash)?.[0] ?? 'atlas'
+  return tabs.find((t) => '#' + t[0] === location.hash.split('/')[0])?.[0] ?? 'atlas'
 }
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -73,6 +76,7 @@ function Github() {
 const downloads = [
   ['GeoSynapse-GIS.zip', 'لایه‌های نقشه و ایستگاه‌ها', 'ZIP', Layers3],
   ['fieldwork.csv', 'برگهٔ خالی برداشت میدانی', 'CSV', FileSpreadsheet],
+  ['study.json', 'نتایج پژوهش و مرجع انسانی', 'JSON', FileJson],
   ['comparison.json', 'گزارش مقایسهٔ عمومی', 'JSON', FileJson],
 ] as const
 function Downloads({ close }: { close?: () => void }) {
@@ -279,9 +283,9 @@ function Atlas({ data }: { data: Data }) {
             </button>
           ))}
         </div>
-        <a className="next" href="#comparison">
-          <GitCompareArrows size={18} />
-          مقایسهٔ مدل‌های بینایی
+        <a className="next" href="#study">
+          <ChartColumn size={18} />
+          نتایج ارزیابی مدل‌ها
           <ArrowLeft size={17} />
         </a>
       </section>
@@ -383,6 +387,11 @@ function Research({ data }: { data: Data }) {
             </tbody>
           </table>
           {!list.length && <p role="status">ایستگاهی با این نام و نوع پیدا نشد.</p>}
+          <div>
+            <a className="out" href="#study/stops">
+              طول مسیرهای متصل در ۱۰ برش ایستگاهی <ArrowUpLeft size={16} />
+            </a>
+          </div>
           <External href={docs + 'STOP_AUDIT.md'}>جزئیات تطبیق ایستگاه‌ها</External>
         </section>
         <aside>
@@ -447,6 +456,8 @@ function App({ data }: { data: Data }) {
       <Header tab={tab} />
       {tab === 'atlas' ? (
         <Atlas data={data} />
+      ) : tab === 'study' ? (
+        <Study names={data.names} />
       ) : tab === 'research' ? (
         <Research data={data} />
       ) : (

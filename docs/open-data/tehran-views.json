@@ -1,0 +1,370 @@
+{
+  "schema": "tehran-commons-screen-v1",
+  "observed_on": "2026-12-27",
+  "technical_only": true,
+  "radius_m": 300,
+  "search": [
+    {
+      "station": "teatr",
+      "hits": 122,
+      "within_100m": 23
+    },
+    {
+      "station": "brt-6e7454a476ec3fef",
+      "hits": 8,
+      "within_100m": 0
+    },
+    {
+      "station": "brt-818519d277c93c65",
+      "hits": 0,
+      "within_100m": 0
+    },
+    {
+      "station": "brt-9b60e33f68cb0114",
+      "hits": 1,
+      "within_100m": 1
+    },
+    {
+      "station": "brt-acfb10ab27087d51",
+      "hits": 8,
+      "within_100m": 1
+    },
+    {
+      "station": "brt-dcfbc4439436e371",
+      "hits": 0,
+      "within_100m": 0
+    },
+    {
+      "station": "metro-0cfa739755c16068",
+      "hits": 4,
+      "within_100m": 0
+    },
+    {
+      "station": "metro-1fe717ee2f9dc3f3",
+      "hits": 1,
+      "within_100m": 0
+    },
+    {
+      "station": "metro-63d4c1ec90a89b2f",
+      "hits": 0,
+      "within_100m": 0
+    },
+    {
+      "station": "metro-c6e46f6898049f0e",
+      "hits": 53,
+      "within_100m": 0
+    },
+    {
+      "station": "metro-f3167aa56c75676f",
+      "hits": 262,
+      "within_100m": 10
+    }
+  ],
+  "usable": [
+    {
+      "id": "commons-83261390",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/City_Theater_of_Tehran_2019_2.jpg",
+      "bytes": 3378718,
+      "sha256": "12acf89e49df40e6810b2eada062303761c47221810208778ae8c7063f308bbb",
+      "source": "tehran",
+      "license": "CC BY-SA 4.0",
+      "credit": "GTVM92",
+      "lat": 35.700906,
+      "lon": 51.405361,
+      "date": "2019-10-13",
+      "station": "teatr",
+      "distance_m": 39.7,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=995882016",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 4032,
+      "height": 3024,
+      "gps_in_original": true,
+      "scene_fa": "پهنهٔ سنگ‌فرش، گلدان‌ها و مسیر روبه‌روی تئاتر شهر"
+    },
+    {
+      "id": "commons-132609944",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Meydan-e_Azadi_Metro_Station_1.jpg",
+      "bytes": 4007697,
+      "sha256": "2def05a3e4c48a87b69d01fe2424415206d8ee3f2fb46361d5211f0610ef7645",
+      "source": "tehran",
+      "license": "CC BY-SA 4.0",
+      "credit": "Kasir",
+      "lat": 35.700664,
+      "lon": 51.333106,
+      "date": "2023-05-30",
+      "station": "brt-acfb10ab27087d51",
+      "distance_m": 119.5,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1088481475",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 3000,
+      "height": 4000,
+      "gps_in_original": true,
+      "scene_fa": "سطح پیاده و ورودی متروی میدان آزادی در نزدیکی پایانهٔ اتوبوس"
+    },
+    {
+      "id": "commons-147225934",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Abatsash_road.jpg",
+      "bytes": 5726134,
+      "sha256": "d59fdc1683fce1b51472fa57d1ca929a89d813b1c3d1b267e99b00b9de255459",
+      "source": "tehran",
+      "license": "CC0",
+      "credit": "مانفی",
+      "lat": 35.75005,
+      "lon": 51.425545,
+      "date": "2024-04-05",
+      "station": "metro-0cfa739755c16068",
+      "distance_m": 225.8,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1004277400",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 4608,
+      "height": 3456,
+      "gps_in_original": true,
+      "scene_fa": "نوار پیاده کنار نرده و سواره‌رو در مجاورت بوستان آب و آتش"
+    },
+    {
+      "id": "commons-88772390",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/13990111000362637211759180532653_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "bytes": 178746,
+      "sha256": "fa3869b582dd37ea0a5e0c1532a793b6baab7636fcf58e372c437593b7786be6",
+      "source": "tehran",
+      "license": "CC BY 4.0",
+      "credit": "Mohammad Mohsenifar",
+      "lat": 35.7011,
+      "lon": 51.40534,
+      "date": "2020-03-30",
+      "station": "teatr",
+      "distance_m": 18.4,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=881862245",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 776,
+      "height": 460,
+      "gps_in_original": false,
+      "scene_fa": "چهارراه ولیعصر، دسترسی زیرگذر و ایستگاه اتوبوس در سوی مقابل"
+    },
+    {
+      "id": "commons-60216280",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Theater_of_City_%D8%AA%D8%A6%D8%A7%D8%AA%D8%B1_%D8%B4%D9%87%D8%B1_-_panoramio.jpg",
+      "bytes": 4304621,
+      "sha256": "31db4c00b50c89a81e2207b28d9ebe352a948bdf0173d7795ac0d8f5c439b5ef",
+      "source": "tehran",
+      "license": "CC BY 3.0",
+      "credit": "Ali Safdarian",
+      "lat": 35.700669,
+      "lon": 51.405569,
+      "date": "2016-01-07",
+      "station": "teatr",
+      "distance_m": 70.6,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=995882393",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 3840,
+      "height": 2160,
+      "gps_in_original": true,
+      "scene_fa": "کف‌سازی و لبه‌های میدانچهٔ تئاتر شهر به سمت خیابان"
+    },
+    {
+      "id": "commons-56570164",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Arg_Sq._%28Tehran%29_-_panoramio.jpg",
+      "bytes": 2102600,
+      "sha256": "43890e4c7c369afb4f7423afb791986e0f5723d141626ab56bfd4c8c9cdfb1bc",
+      "source": "tehran",
+      "license": "CC BY-SA 3.0",
+      "credit": "A.H Mansouri",
+      "lat": 35.678056,
+      "lon": 51.417778,
+      "date": "2013-04-30",
+      "station": "metro-f3167aa56c75676f",
+      "distance_m": 22.8,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1261968483",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 2560,
+      "height": 1920,
+      "gps_in_original": true,
+      "scene_fa": "کف‌سازی، راه‌بندهای کوتاه و تردد در میدان ارگ"
+    },
+    {
+      "id": "commons-88801830",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/15_Khordad_Street_3.jpg",
+      "bytes": 162814,
+      "sha256": "b4803cbeef6f30a99beb7ead0c148a6a327ee64c2cac73586af3b31166de3981",
+      "source": "tehran",
+      "license": "CC BY 4.0",
+      "credit": "Mostafa Tehrani",
+      "lat": 35.678169,
+      "lon": 51.417197,
+      "date": "2020-03-30",
+      "station": "metro-f3167aa56c75676f",
+      "distance_m": 35.6,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1261988925",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 800,
+      "height": 484,
+      "gps_in_original": false,
+      "scene_fa": "راه‌بندها و لبهٔ گذر پانزده خرداد در سوی مقابل خیابان"
+    },
+    {
+      "id": "commons-60045374",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Apadana_Town%2C_Tehran%2C_Tehran_Province%2C_Iran_-_panoramio.jpg",
+      "bytes": 2217315,
+      "sha256": "51d9c02eac761900c5b8699e0ac0723eac5fea8bb8fd5c41ba8bca7304326c42",
+      "source": "tehran",
+      "license": "CC BY 3.0",
+      "credit": "هاوبەشی مامە دارا",
+      "lat": 35.701333,
+      "lon": 51.334369,
+      "date": "2015-09-25",
+      "station": "brt-acfb10ab27087d51",
+      "distance_m": 149.7,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=799753116",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 3264,
+      "height": 2448,
+      "gps_in_original": true,
+      "scene_fa": "سکوی سوار شدن، جدول و عرض سواره‌رو در پایانهٔ آزادی"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "commons-4805061",
+      "station": "teatr",
+      "lat": 35.70122,
+      "lon": 51.404874,
+      "distance_m": 35.9,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=996943847",
+      "sha256": "8e6ff82934cf18692ab2fe72dc5a0a9fdfed9a7e02937ad8b71b744c80e06967",
+      "license": "CC BY-SA 3.0",
+      "reason_fa": "نمای داخل اتوبوس"
+    },
+    {
+      "id": "commons-4805244",
+      "station": "teatr",
+      "lat": 35.70122,
+      "lon": 51.404874,
+      "distance_m": 35.9,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1301680325",
+      "sha256": "4a05d8f827e934ea5d2dc2795abfe95c8527edbd7485d688452b76014c25ce4c",
+      "license": "CC BY-SA 3.0",
+      "reason_fa": "دید از سواره‌رو با مسافران نزدیک دوربین و مسیر پیادهٔ نامشخص"
+    },
+    {
+      "id": "commons-52231633",
+      "station": "brt-6e7454a476ec3fef",
+      "lat": 35.659203,
+      "lon": 51.463467,
+      "distance_m": 216.0,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1055227716",
+      "sha256": "e9ffb75fefb71a893c25c0d224d482de0dd37f8f8b1f4bda560688c46dddf05d",
+      "license": "CC BY 3.0",
+      "reason_fa": "تاریخ بارگذاری عکس پارک مشخص است، تاریخ ثبت معلوم نیست"
+    },
+    {
+      "id": "commons-52471579",
+      "station": "brt-acfb10ab27087d51",
+      "lat": 35.703393,
+      "lon": 51.333044,
+      "distance_m": 189.3,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1250633588",
+      "sha256": "8f7c1625e4e95304afd170fd416250c78a51101ce63f9a64efa040df7d1ab1b6",
+      "license": "CC BY 3.0",
+      "reason_fa": "دید کم و تاریکی محوطهٔ پایانه"
+    },
+    {
+      "id": "commons-53135642",
+      "station": "metro-0cfa739755c16068",
+      "lat": 35.747575,
+      "lon": 51.422914,
+      "distance_m": 282.8,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=819768945",
+      "sha256": "64227373ec6d647b676efa20048485a313454b336072e12158702380b3069d90",
+      "license": "CC BY 3.0",
+      "reason_fa": "ناسازگاری سال عنوان عکس با فرادادهٔ ثبت"
+    },
+    {
+      "id": "commons-60216301",
+      "station": "teatr",
+      "lat": 35.701008,
+      "lon": 51.405369,
+      "distance_m": 28.9,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=995882401",
+      "sha256": "c22e4edfb41785ffba9b768419a8e142ef5143eae8ca571993ce1f0b35fe14a0",
+      "license": "CC BY 3.0",
+      "reason_fa": "رهگذران نزدیک دوربین در پیش‌زمینه"
+    },
+    {
+      "id": "commons-83261353",
+      "station": "teatr",
+      "lat": 35.701194,
+      "lon": 51.402667,
+      "distance_m": 235.1,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1261974853",
+      "sha256": "957597fe122e57b30c808ac8a4d1b7083dfa6f99c1bb6f6bf5e0931c584f581e",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "تمرکز بر خط اتوبوس و خودروها بدون نمای کافی از مسیر پیاده"
+    },
+    {
+      "id": "commons-83261391",
+      "station": "teatr",
+      "lat": 35.7009,
+      "lon": 51.405303,
+      "distance_m": 39.6,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=995882028",
+      "sha256": "fb57f12b077f3198dd5c813b2ef6d4a236ebef7a0071f772a3a665de026d65f5",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "هم‌پوشانی زیاد با نمای ۸۳۲۶۱۳۹۰ با فاصلهٔ زمانی ۱۳ ثانیه"
+    },
+    {
+      "id": "commons-83261432",
+      "station": "teatr",
+      "lat": 35.700911,
+      "lon": 51.405564,
+      "distance_m": 46.6,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=995882065",
+      "sha256": "fb520fed2e2e90b2e2787f309146bbce300f57f64e599025db20dd8e85afe382",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "حضور برجستهٔ افراد در پیش‌زمینه"
+    },
+    {
+      "id": "commons-83536202",
+      "station": "teatr",
+      "lat": 35.701144,
+      "lon": 51.403706,
+      "distance_m": 141.7,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1126228364",
+      "sha256": "f03a8d88b230fffd50e5970cd75b9688d303f4ab4dea4ef0a19ba8b9c1b0b92f",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "تنها نمای ساختمان، بدون مسیر پیاده"
+    },
+    {
+      "id": "commons-147824175",
+      "station": "metro-f3167aa56c75676f",
+      "lat": 35.677575,
+      "lon": 51.419686,
+      "distance_m": 200.1,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=877483616",
+      "sha256": "7ae8f5848c48262e815586026d7982fe6dcca281a8329232df98a67917add8e8",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "چهره‌های نزدیک در مسیر پیاده"
+    },
+    {
+      "id": "commons-166691347",
+      "station": "teatr",
+      "lat": 35.701319,
+      "lon": 51.405232,
+      "distance_m": 7.9,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1318866856",
+      "sha256": "09c9add27c51358851d402bfe99dd9d717d62fa759e450abd1b4a381bc4318b6",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "سکوی داخل مترو"
+    },
+    {
+      "id": "commons-166692425",
+      "station": "teatr",
+      "lat": 35.701326,
+      "lon": 51.405236,
+      "distance_m": 8.4,
+      "page": "https://commons.wikimedia.org/w/index.php?oldid=1140624026",
+      "sha256": "b818c3510ed9d1b8a0975f1399b1bfe832b26d83353dcc58621bf017055bb3a0",
+      "license": "CC BY-SA 4.0",
+      "reason_fa": "سکوی داخل مترو"
+    }
+  ]
+}

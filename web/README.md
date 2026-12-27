@@ -1,6 +1,6 @@
 # GeoSynapse Atlas
 
-[اطلس تئاتر شهر](https://parsa-emami.github.io/geo-synapse/) · [مقایسهٔ مدل‌ها](https://parsa-emami.github.io/geo-synapse/#comparison) · [ایستگاه‌ها و داده‌ها](https://parsa-emami.github.io/geo-synapse/#research)
+[اطلس تئاتر شهر](https://parsa-emami.github.io/geo-synapse/) · [نتایج پژوهش](https://parsa-emami.github.io/geo-synapse/#study) · [مقایسهٔ مدل‌ها](https://parsa-emami.github.io/geo-synapse/#comparison) · [ایستگاه‌ها و داده‌ها](https://parsa-emami.github.io/geo-synapse/#research)
 
 این سایت ایستا برای مشاهدهٔ نقشه و تحلیل گزارش‌های عددی است. ثبت عکس، اجرای مدل و ارزیابی افراد در [برنامهٔ محلی](../README.md) انجام می‌شود. هیچ توکن، سرویس پولی، نقشهٔ راه دور یا تصویر میدانی برای اجرا لازم نیست.
 
@@ -10,6 +10,12 @@
 - برای جابه‌جایی از کشیدن یا کلیدهای جهت، برای بزرگ‌نمایی از دو انگشت، چرخ ماوس یا کلیدهای مثبت و منفی و برای چرخش از دکمهٔ چرخش یا کشیدن همراه Shift استفاده کنید. قطب‌نما رو به شمال می‌چرخد. Home نمای آغازین را برمی‌گرداند. Escape جزئیات و حالت تمام‌صفحه را می‌بندد.
 - روی یک نقطه کلیک کنید یا نام ایستگاه را بزنید تا فهرست ورودی‌ها و کدهای برداشت را ببینید. پس از تمرکز روی نقشه، کلید Enter همین فهرست را باز می‌کند. شناسهٔ نقطه را در CSV یا GeoJSON پیدا کنید. ورودی قرمز از محاسبه کنار گذاشته شده است.
 - ساختمان‌ها برای زمینهٔ بصری ترسیم شده‌اند. [منبع و محدودیت ارتفاع‌ها](../docs/CITY_CONTEXT.md) و [جزئیات شبکه](../docs/TEATR_GIS_PILOT.md) را پیش از تفسیر بخوانید.
+
+## نتایج پژوهش
+
+در [نتایج](https://parsa-emami.github.io/geo-synapse/#study)، انتخاب ویژگی در نمودار بمبئی، خطا و بازهٔ اختلاف را نشان می‌دهد. شناسهٔ عکس، پیوند ناشر و جدول میانهٔ انسان‌ها و نمرهٔ مدل‌ها را عوض می‌کند. در تهران دو حالت از شش ترکیب مدل و پرامپت را انتخاب کنید. اگر هر دو انتخاب یکسان شوند جای دو طرف عوض می‌شود. انتخاب عکس فقط جزئیات همان قاب را عوض می‌کند. جدول مجموعه برای همهٔ عکس‌های مشترک محاسبه می‌شود.
+
+خلاصهٔ قابل دریافت `data/study.json` شامل [مشخصات انتساب و منشأ](../docs/open-data/study-release.json)، نمرهٔ مدل‌ها، خلاصهٔ رأی‌ها، نتایج آزمون بیرونی ماسک و اندازه‌های شبکه است. برای بررسی دادهٔ یک ردیف تهران یا بمبئی، پیوند منبع را جداگانه باز کنید. هیچ عکس خارجی به‌صورت خودکار دریافت نمی‌شود. [گزارش اجراها](../docs/OPEN_RESULTS.md) دامنه و محدودیت‌های استفاده از نتایج را شرح می‌دهد.
 
 ## مقایسه
 
@@ -32,8 +38,8 @@ python tests/atlas_browser.py
 npm --prefix web run preview
 ```
 
-The builder reads the reviewed OSM snapshots, historical Commons measurements and indicator definitions. It does not connect to a study database. Vite uses relative asset URLs. Serve the built directory over HTTP. The tests mount it at the Pages subpath, block external requests, exercise WebGL2 and Canvas, check downloads, and generate temporary synthetic human panels in memory. Never stage private files in `web/public` or `web/dist`. Only the tested production directory is deployed from this fork's main branch.
+The builder reads the reviewed OSM snapshots, historical Commons measurements, reviewed study evidence and indicator definitions. It does not connect to a study database. Vite uses relative asset URLs. Serve the built directory over HTTP. The tests mount it at the Pages subpath, block external requests, exercise WebGL2 and Canvas, check downloads, and generate temporary synthetic human panels in memory. Never stage private files in `web/public` or `web/dist`. Only the tested production directory is deployed from this fork's main branch.
 
 The React and TypeScript interface starts with a Canvas projection. Three.js loads on demand for WebGL2, using one shared coordinate transform for buildings and the survey overlay. The map renders on interaction or resize. The navigation animation takes inspiration from [21st.dev pill tabs](https://docs.21st.dev/%40ruixen.ui/components/pill-morph-tabs) and is implemented here in CSS with reduced motion support.
 
-Source files marked MIT are covered by the [research tools license](../LICENSES/research-tools-MIT.txt). OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. See the [photo credits](../docs/COMMONS_PROBE.md) and [runtime notices](https://parsa-emami.github.io/geo-synapse/notices.txt). No original photo, model weight or human response is distributed with this site.
+Source files marked MIT are covered by the [research tools license](../LICENSES/research-tools-MIT.txt). OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. See the [photo credits](../docs/COMMONS_PROBE.md) and [runtime notices](https://parsa-emami.github.io/geo-synapse/notices.txt). No original photo, model weight or individual human response is distributed with this site.

@@ -165,7 +165,7 @@ nav {
   left: 50%;
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 4px;
   border: 1px solid #233448;
   border-radius: 28px;
@@ -175,7 +175,7 @@ nav a {
   justify-content: center;
   font-weight: 600;
   font-size: 13px;
-  width: 144px;
+  width: 134px;
   height: 38px;
   white-space: nowrap;
   color: #a5b8cc;
@@ -190,7 +190,7 @@ nav:before {
   top: 4px;
   right: 4px;
   bottom: 4px;
-  width: calc((100% - 8px) / 3);
+  width: calc((100% - 8px) / 4);
   border-radius: 25px;
   box-shadow: inset 0 0 0 1px #3af4d137;
   background: linear-gradient(115deg, #174144, #12323d);
@@ -201,6 +201,9 @@ nav:has(a:nth-child(2)[aria-current]):before {
 }
 nav:has(a:nth-child(3)[aria-current]):before {
   transform: translateX(-200%);
+}
+nav:has(a:nth-child(4)[aria-current]):before {
+  transform: translateX(-300%);
 }
 .actions {
   gap: 12px;
@@ -1063,7 +1066,7 @@ select[dir='ltr'] {
     --pad: 16px;
   }
   nav a {
-    width: 120px;
+    width: 110px;
     font-size: 12px;
     gap: 6px;
   }
@@ -1130,7 +1133,7 @@ select[dir='ltr'] {
     display: none;
   }
   nav a {
-    width: 112px;
+    width: 94px;
   }
   .config > b {
     width: 26px;
@@ -1471,4 +1474,20 @@ select[dir='ltr'] {
 }
 .photo-detail a:hover {
   text-decoration: underline;
+}
+
+@media (min-width: 801px) and (max-width: 940px), (max-width: 470px) {
+  nav a svg {
+    display: none;
+  }
+}
+@media (min-width: 881px) and (max-width: 940px) {
+  nav a {
+    width: 96px;
+  }
+}
+@media (max-width: 350px) {
+  nav a {
+    font-size: 10px;
+  }
 }

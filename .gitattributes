@@ -1,0 +1,2 @@
+# Match the byte-level checksums of the reviewed study evidence on every platform.
+docs/open-data/*.json text eol=lf
