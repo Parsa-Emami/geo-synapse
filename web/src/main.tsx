@@ -34,11 +34,11 @@ import {
 import { get, repo, docs, fa, type AtlasData, type City, type MapLayers } from './data'
 import { MapScene } from './MapScene'
 import { parseReport, type Report, type Key } from './report'
-import Compare from './Compare'
 import './styles.css'
 import Study from './Study'
 import type { Probe } from './ProbeDetails'
 type Data = { probe: Probe; atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
+const Compare = lazy(() => import('./Compare'))
 const Tehran = lazy(() => import('./Tehran'))
 const FieldReview = lazy(() => import('./FieldReview'))
 type Tab = 'field' | 'metro' | 'tehran' | 'study' | 'atlas' | 'comparison' | 'research'
@@ -485,13 +485,9 @@ function App() {
       ) : tab === 'research' ? (
         <Research data={data} />
       ) : (
-        <Compare
-          probe={data.probe}
-          names={data.names}
-          demo={data.report}
-          uploaded={uploaded}
-          upload={upload}
-        />
+        <Suspense fallback={<main className="page">در حال بارگذاری نتایج…</main>}>
+          <Compare probe={data.probe} names={data.names} demo={data.report} uploaded={uploaded} upload={upload}/>
+        </Suspense>
       )}
     </>
   )

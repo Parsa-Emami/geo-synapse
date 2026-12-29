@@ -1,0 +1,2835 @@
+{
+  "schema": "tehran-metro-photos-v1",
+  "reviewed": "2026-12-29",
+  "photos": [
+    {
+      "id": 50086102,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 3
+      },
+      "station": "شهید صدر",
+      "title": "Shahid Sadr Metro Station 1.jpg",
+      "category": "entrance",
+      "caption": "ورودی زیر سازه و تابلوی شهید صدر",
+      "captured": "2016-07-11",
+      "date_basis": "source",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahid_Sadr_Metro_Station_1.jpg",
+      "revision": 1242611205,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Shahid_Sadr_Metro_Station_1.jpg/960px-Shahid_Sadr_Metro_Station_1.jpg",
+      "sha256": "ac3c24f0a4cd03ca09e0cb960c30f1cdb032fbd4fa9f3b8a67357567f9fa0bdb",
+      "bytes": 180388,
+      "width": 960,
+      "height": 999
+    },
+    {
+      "id": 102288993,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 4
+      },
+      "station": "قلهک",
+      "title": "Gholhak metro station.jpg",
+      "category": "entrance",
+      "caption": "ورودی قلهک و کف‌سازی جلوی در",
+      "captured": "2021-03-21",
+      "date_basis": "exif",
+      "credit": "Moh14",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Gholhak_metro_station.jpg",
+      "revision": 1104976585,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Gholhak_metro_station.jpg/960px-Gholhak_metro_station.jpg",
+      "sha256": "119e3e3748b43b292140cadd4a6c10097724819a79560648953ce9d683149011",
+      "bytes": 158562,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 61565850,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 7
+      },
+      "station": "شهید حقانی",
+      "title": "Shahid Haghani Metro Station.jpg",
+      "category": "entrance",
+      "caption": "راه‌پله داخلی ورودی شهید حقانی",
+      "captured": "2017-08-06",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahid_Haghani_Metro_Station.jpg",
+      "revision": 1245704035,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Shahid_Haghani_Metro_Station.jpg/960px-Shahid_Haghani_Metro_Station.jpg",
+      "sha256": "43e1c1510e8447a6c9f43dd4503093a24cd96955b1e125a96da66d136fdb9b87",
+      "bytes": 117693,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 77939052,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 11
+      },
+      "station": "شهید مفتح",
+      "title": "ایستگاه متروی شهید مفتح.jpg",
+      "category": "platform",
+      "caption": "سکو و خط قطار در ایستگاه شهید مفتح",
+      "captured": "2019-04-11",
+      "date_basis": "source",
+      "credit": "Armin3636",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%D8%B4%D9%87%DB%8C%D8%AF_%D9%85%D9%81%D8%AA%D8%AD.jpg",
+      "revision": 852641266,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%D8%B4%D9%87%DB%8C%D8%AF_%D9%85%D9%81%D8%AA%D8%AD.jpg",
+      "sha256": "e536470de2207407be9b3e6e080e2060c6419e091428e00ae199aad49bd9d37b",
+      "bytes": 60643,
+      "width": 629,
+      "height": 415
+    },
+    {
+      "id": 146425615,
+      "lines": [
+        "1",
+        "6"
+      ],
+      "stops": {
+        "1": 12,
+        "6": 16
+      },
+      "station": "شهدای هفتم تیر",
+      "title": "Shohada-ye Haftom-e Tir Metro Station.jpg",
+      "category": "platform",
+      "caption": "نمای سکو در مجموعهٔ مشترک هفتم تیر",
+      "captured": "2023-04-22",
+      "date_basis": "exif",
+      "credit": "Stolbovsky",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shohada-ye_Haftom-e_Tir_Metro_Station.jpg",
+      "revision": 1321947187,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Shohada-ye_Haftom-e_Tir_Metro_Station.jpg/960px-Shohada-ye_Haftom-e_Tir_Metro_Station.jpg",
+      "sha256": "087394977b365a495c904627113d652b1db13bb3b3f708ede02fb45a80acf1c8",
+      "bytes": 178088,
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": 163121126,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 13
+      },
+      "station": "آیت‌الله طالقانی",
+      "title": "Métro de Téhéran, station Taleghani (1).jpg",
+      "category": "platform",
+      "caption": "ورود قطار به سکوی طالقانی",
+      "captured": "2024-05-22",
+      "date_basis": "source",
+      "credit": "ZarlokX",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9tro_de_T%C3%A9h%C3%A9ran,_station_Taleghani_(1).jpg",
+      "revision": 1025909749,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/M%C3%A9tro_de_T%C3%A9h%C3%A9ran%2C_station_Taleghani_%281%29.jpg/960px-M%C3%A9tro_de_T%C3%A9h%C3%A9ran%2C_station_Taleghani_%281%29.jpg",
+      "sha256": "3d1bbdf310fb5efc9d56d643be58f96ef76db7eed7830abf23122d3a50cedce3",
+      "bytes": 211900,
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": 50425130,
+      "lines": [
+        "1",
+        "4"
+      ],
+      "stops": {
+        "1": 14,
+        "4": 8
+      },
+      "station": "دروازه دولت",
+      "title": "Darvazeh Dowlat Metro Station.jpg",
+      "category": "entrance",
+      "caption": "تابلوی ورودی و پله‌های دروازه دولت",
+      "captured": "2016-07-31",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Darvazeh_Dowlat_Metro_Station.jpg",
+      "revision": 1165279009,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Darvazeh_Dowlat_Metro_Station.jpg/960px-Darvazeh_Dowlat_Metro_Station.jpg",
+      "sha256": "34afcc5d18ce1e0e4a6a68f3c0252f2c1b8c0efe1f89b6de3ad53c6fb2739e0b",
+      "bytes": 130406,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 10471259,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 20
+      },
+      "station": "شوش",
+      "title": "Shush metro station 2008.jpg",
+      "category": "entrance",
+      "caption": "نمای تاریخی ورودی شوش و محوطهٔ جلوی آن",
+      "captured": "2008-10-02",
+      "date_basis": "source",
+      "credit": "Анатолий Терентьев.",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shush_metro_station_2008.jpg",
+      "revision": 1088507633,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Shush_metro_station_2008.jpg/960px-Shush_metro_station_2008.jpg",
+      "sha256": "2ac15d5326fb7b16a21d12ae608a18df0327c2577124debb9acf2cc892561ada",
+      "bytes": 157211,
+      "width": 960,
+      "height": 686
+    },
+    {
+      "id": 44655683,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 25
+      },
+      "station": "شهرری",
+      "title": "Rey metro station.jpg",
+      "category": "overview",
+      "caption": "نمای دور از محوطهٔ ایستگاه شهرری",
+      "captured": "2015-10-27",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Rey_metro_station.jpg",
+      "revision": 1196850306,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Rey_metro_station.jpg/960px-Rey_metro_station.jpg",
+      "sha256": "728ed327b2eee2b7b2c7d73048ef17c54fc4502a86b27d5766a9de0c65a441e9",
+      "bytes": 538879,
+      "width": 960,
+      "height": 1707
+    },
+    {
+      "id": 147823582,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 28
+      },
+      "station": "حرم مطهر امام خمینی(ره)",
+      "title": "Haram-e Motahhar Metro Station 3.jpg",
+      "category": "entrance",
+      "caption": "ورودی و سنگ‌فرش محوطهٔ حرم مطهر",
+      "captured": "2024-04-18",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Haram-e_Motahhar_Metro_Station_3.jpg",
+      "revision": 1292147795,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Haram-e_Motahhar_Metro_Station_3.jpg/960px-Haram-e_Motahhar_Metro_Station_3.jpg",
+      "sha256": "3b085d64981a9fd997d1d91474bd14ef023aed69d1b5c1dfc1c7c1d67e09055c",
+      "bytes": 208633,
+      "width": 960,
+      "height": 720,
+      "lat": 35.545408,
+      "lon": 51.373069
+    },
+    {
+      "id": 80562170,
+      "lines": [
+        "2",
+        "5"
+      ],
+      "stops": {
+        "2": 1,
+        "5": 1
+      },
+      "station": "صادقیه",
+      "title": "Sadeghiye Metro Station in Tehran,Iran.jpg",
+      "category": "entrance",
+      "caption": "نمای ورودی در مجموعهٔ مشترک صادقیه",
+      "captured": "2019-07-20",
+      "date_basis": "exif",
+      "credit": "Amirrezapl2r",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Sadeghiye_Metro_Station_in_Tehran,Iran.jpg",
+      "revision": 1027670137,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sadeghiye_Metro_Station_in_Tehran%2CIran.jpg/960px-Sadeghiye_Metro_Station_in_Tehran%2CIran.jpg",
+      "sha256": "8fd04fd364c5bf8d60292e7c81792338a6e2c6ed80443ecc8e903ebe0b66b72e",
+      "bytes": 154792,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 5268767,
+      "lines": [
+        "2",
+        "4"
+      ],
+      "stops": {
+        "2": 4,
+        "4": 13
+      },
+      "station": "شادمان",
+      "title": "Tehran Metro-Azadi Station.jpg",
+      "category": "platform",
+      "caption": "قطار در سکوی شادمان با نام پیشین آزادی",
+      "captured": "2008-11-23",
+      "date_basis": "exif",
+      "credit": "fa:user:farzaaaad2000",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Tehran_Metro-Azadi_Station.jpg",
+      "revision": 1199606201,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tehran_Metro-Azadi_Station.jpg/960px-Tehran_Metro-Azadi_Station.jpg",
+      "sha256": "222afeb856ce286e8ce338a9445ae20cf72b1d42346ce9e6f8c8312e22bac87a",
+      "bytes": 179570,
+      "width": 960,
+      "height": 789
+    },
+    {
+      "id": 49348534,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 6
+      },
+      "station": "میدان حر",
+      "title": "Meydan-e Hor metro station 01.jpg",
+      "category": "entrance",
+      "caption": "ورودی کنار پیاده‌رو در میدان حر",
+      "captured": "2016-03-09",
+      "date_basis": "exif",
+      "credit": "MRG90",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Meydan-e_Hor_metro_station_01.jpg",
+      "revision": 1118495522,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Meydan-e_Hor_metro_station_01.jpg",
+      "sha256": "ff6d3f4da3aa914edef17a298ccafb19b3d7a7f4f745757bca8c3e764cd97c20",
+      "bytes": 118781,
+      "width": 738,
+      "height": 783
+    },
+    {
+      "id": 130026677,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 10
+      },
+      "station": "ملت",
+      "title": "Mellat Metro Station 1.jpg",
+      "category": "entrance",
+      "caption": "نمای شب از ورودی و پله‌های ملت",
+      "captured": "2023-03-23",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Mellat_Metro_Station_1.jpg",
+      "revision": 1007690379,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Mellat_Metro_Station_1.jpg/960px-Mellat_Metro_Station_1.jpg",
+      "sha256": "4e17fb5d8797c1f48c488837a6374b524dff668490352f0b1ac8abff2d911065",
+      "bytes": 237158,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.688523,
+      "lon": 51.426699
+    },
+    {
+      "id": 15808404,
+      "lines": [
+        "2",
+        "4"
+      ],
+      "stops": {
+        "2": 12,
+        "4": 7
+      },
+      "station": "دروازه شمیران",
+      "title": "Darvaze Shemiran MS.jpg",
+      "category": "entrance",
+      "caption": "تابلوی ورودی مشترک دروازه شمیران",
+      "captured": "2011-07-15",
+      "date_basis": "exif",
+      "credit": "User:Ladsgroup",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Darvaze_Shemiran_MS.jpg",
+      "revision": 1133122234,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Darvaze_Shemiran_MS.jpg/960px-Darvaze_Shemiran_MS.jpg",
+      "sha256": "c103a1cf22f29c72212d6928b45e747207eb97b4d0e9145e9d8c20593bf7ebfd",
+      "bytes": 178551,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 55423195,
+      "lines": [
+        "2",
+        "6"
+      ],
+      "stops": {
+        "2": 13,
+        "6": 19
+      },
+      "station": "امام حسین(ع)",
+      "title": "ایستگاه متروی میدان امام حسین - panoramio.jpg",
+      "category": "entrance",
+      "caption": "نمای قدیمی پله‌ها و نردهٔ ورودی امام حسین",
+      "captured": "2012-11-20",
+      "date_basis": "exif",
+      "credit": "matin fattahi",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%A7%D9%85%D8%A7%D9%85_%D8%AD%D8%B3%DB%8C%D9%86_-_panoramio.jpg",
+      "revision": 1145723286,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%A7%D9%85%D8%A7%D9%85_%D8%AD%D8%B3%DB%8C%D9%86_-_panoramio.jpg/960px-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%A7%D9%85%D8%A7%D9%85_%D8%AD%D8%B3%DB%8C%D9%86_-_panoramio.jpg",
+      "sha256": "fbe31eea9f5b5a4e8e6591b1482ad4db9d72270ee803293ddc2c75be3192dea8",
+      "bytes": 179678,
+      "width": 960,
+      "height": 540,
+      "lat": 35.702068,
+      "lon": 51.446736
+    },
+    {
+      "id": 137396708,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 16
+      },
+      "station": "فدک",
+      "title": "Fadak Metro Station.jpg",
+      "category": "platform",
+      "caption": "نمای طولی سکوی فدک",
+      "captured": "2023-09-11",
+      "date_basis": "exif",
+      "credit": "Ehsanollah Heidari",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Fadak_Metro_Station.jpg",
+      "revision": 1241220192,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Fadak_Metro_Station.jpg",
+      "sha256": "68488ab47259af260db0b9fe7313092a5982a35f2c9493c3606e65f3b8a91ee1",
+      "bytes": 170467,
+      "width": 720,
+      "height": 967
+    },
+    {
+      "id": 36624536,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 17
+      },
+      "station": "جانبازان",
+      "title": "Golbarg-metro-1.jpg",
+      "category": "entrance",
+      "caption": "نمای ورودی با نام پیشین گلبرگ",
+      "captured": "2014-10-09",
+      "date_basis": "exif",
+      "credit": "Karin karim",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Golbarg-metro-1.jpg",
+      "revision": 1226580685,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Golbarg-metro-1.jpg/960px-Golbarg-metro-1.jpg",
+      "sha256": "7493ceaa5ffbf66f3b475a2a4d2d79bdc163924717af488f76a4a653dc635747",
+      "bytes": 124379,
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": 130026681,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 18
+      },
+      "station": "سرسبز",
+      "title": "Sarsabz Metro Station 1.jpg",
+      "category": "entrance",
+      "caption": "ورودی سرسبز در شب",
+      "captured": "2023-03-23",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Sarsabz_Metro_Station_1.jpg",
+      "revision": 747759266,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sarsabz_Metro_Station_1.jpg/960px-Sarsabz_Metro_Station_1.jpg",
+      "sha256": "644237ad8bfdfdb6c907443438650bc4cba846dfa31ec606a12aa22e58a16c0c",
+      "bytes": 252161,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.736412,
+      "lon": 51.49481
+    },
+    {
+      "id": 15807663,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 20
+      },
+      "station": "شهیدان باقری",
+      "title": "Bagheri MS.jpg",
+      "category": "entrance",
+      "caption": "ورودی شهیدان باقری از آن سوی خیابان",
+      "captured": "2011-07-15",
+      "date_basis": "exif",
+      "credit": "User:Ladsgroup",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Bagheri_MS.jpg",
+      "revision": 1133120277,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bagheri_MS.jpg/960px-Bagheri_MS.jpg",
+      "sha256": "74c68eeddfe27c59463cf577c1e4b92412969b1662e2b7d5424240b76d7d078b",
+      "bytes": 109831,
+      "width": 960,
+      "height": 720,
+      "lat": 35.732895,
+      "lon": 51.516481
+    },
+    {
+      "id": 130244435,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 5
+      },
+      "station": "حسین آباد",
+      "title": "Tehran, Subway station.jpg",
+      "category": "platform",
+      "caption": "علامت‌های روی سکو و قطار در حسین‌آباد",
+      "captured": "2019-12-09",
+      "date_basis": "exif",
+      "credit": "Mehrraz",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Tehran,_Subway_station.jpg",
+      "revision": 1214421752,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tehran%2C_Subway_station.jpg/960px-Tehran%2C_Subway_station.jpg",
+      "sha256": "2bd53ca97af179fc8ba538b065ad0db86ce13534f6a2584d02b339967c0f607f",
+      "bytes": 160921,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 178369337,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 14
+      },
+      "station": "میدان جهاد",
+      "title": "مترو میدان جهاد.jpg",
+      "category": "entrance",
+      "caption": "گذرگاه روبه‌روی ورودی میدان جهاد؛ نقطهٔ دوربین در منبع با مرکز ایستگاه فاصله دارد",
+      "captured": "2025-11-13",
+      "date_basis": "exif",
+      "credit": "Niyumard",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%B1%D9%88_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%AC%D9%87%D8%A7%D8%AF.jpg",
+      "revision": 1276112721,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%D9%85%D8%AA%D8%B1%D9%88_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%AC%D9%87%D8%A7%D8%AF.jpg/960px-%D9%85%D8%AA%D8%B1%D9%88_%D9%85%DB%8C%D8%AF%D8%A7%D9%86_%D8%AC%D9%87%D8%A7%D8%AF.jpg",
+      "sha256": "9074a4ab2d640fc6b2daf440968cd802fe6701dcc728c05f5c98ec3b0412cb41",
+      "bytes": 196068,
+      "width": 960,
+      "height": 720,
+      "lat": 35.724041,
+      "lon": 51.410806
+    },
+    {
+      "id": 140030863,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 19
+      },
+      "station": "راه آهن",
+      "title": "Rahahan Metro Station.jpg",
+      "category": "entrance",
+      "caption": "ورودی راه‌آهن و مسیر سنگ‌فرش مقابل آن",
+      "captured": "2023-11-02",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Rahahan_Metro_Station.jpg",
+      "revision": 1179933488,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rahahan_Metro_Station.jpg/960px-Rahahan_Metro_Station.jpg",
+      "sha256": "2bf05cef520601acd6206b972e5baf4354f9a42c518eb84c3046191800ab3032",
+      "bytes": 222536,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.659308,
+      "lon": 51.395039
+    },
+    {
+      "id": 34822675,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 25
+      },
+      "station": "آزادگان",
+      "title": "Azadegan Metro Station.jpg",
+      "category": "entrance",
+      "caption": "نمای قدیمی ورودی آزادگان",
+      "captured": "2014-08-16",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Azadegan_Metro_Station.jpg",
+      "revision": 1195810723,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Azadegan_Metro_Station.jpg/960px-Azadegan_Metro_Station.jpg",
+      "sha256": "bb9446cf51eca222cab03737c6ed62ed616c21b25f39ea3e7c73ec54b5f5e9a9",
+      "bytes": 198648,
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "id": 25472508,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 15
+      },
+      "station": "استاد معین",
+      "title": "Ostad Moein Metro Station.jpg",
+      "category": "platform",
+      "caption": "تابلوی استاد معین روی سکوی مقابل",
+      "captured": "2013-04-04",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ostad_Moein_Metro_Station.jpg",
+      "revision": 1184694061,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ostad_Moein_Metro_Station.jpg/960px-Ostad_Moein_Metro_Station.jpg",
+      "sha256": "4461020f437f07003db1c5c8f77cefb5b84ef2094757b257282505a40c7adcbd",
+      "bytes": 107254,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 84607134,
+      "lines": [
+        "4",
+        "4A"
+      ],
+      "stops": {
+        "4": 17,
+        "4A": 1
+      },
+      "station": "بیمه",
+      "title": "Bimeh Metro Station1.jpg",
+      "category": "platform",
+      "caption": "سکوی بیمه در محل اتصال شاخهٔ مهرآباد",
+      "captured": "2019-01-05",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Bimeh_Metro_Station1.jpg",
+      "revision": 824323158,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Bimeh_Metro_Station1.jpg/960px-Bimeh_Metro_Station1.jpg",
+      "sha256": "90ddb31b30c861fe06aefe64241e0edc1fccfe15dcdb4e77dd256e08218adcf8",
+      "bytes": 139418,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 60245355,
+      "lines": [
+        "4",
+        "5"
+      ],
+      "stops": {
+        "4": 19,
+        "5": 2
+      },
+      "station": "ارم سبز",
+      "title": "Eram-e-Sabz Metro Station - panoramio.jpg",
+      "category": "platform",
+      "caption": "نمای شب از سکوهای ارم سبز",
+      "captured": "2016-01-13",
+      "date_basis": "exif",
+      "credit": "Ali Safdarian",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Eram-e-Sabz_Metro_Station_-_panoramio.jpg",
+      "revision": 1110085412,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Eram-e-Sabz_Metro_Station_-_panoramio.jpg/960px-Eram-e-Sabz_Metro_Station_-_panoramio.jpg",
+      "sha256": "2112582e89a5a6fe00e85e5f43e4a23bb5d9dd012494a84761daba31df8ec1f5",
+      "bytes": 150438,
+      "width": 960,
+      "height": 540,
+      "lat": 35.717422,
+      "lon": 51.302518
+    },
+    {
+      "id": 75349689,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 24
+      },
+      "station": "بعثت",
+      "title": "ایستگاه مترو اتوبان بعثت.jpg",
+      "category": "entrance",
+      "caption": "ورودی بعثت در دورهٔ ساخت",
+      "captured": "2018-12-21",
+      "date_basis": "exif",
+      "credit": "Senjed700",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88_%D8%A7%D8%AA%D9%88%D8%A8%D8%A7%D9%86_%D8%A8%D8%B9%D8%AB%D8%AA.jpg",
+      "revision": 1271965333,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88_%D8%A7%D8%AA%D9%88%D8%A8%D8%A7%D9%86_%D8%A8%D8%B9%D8%AB%D8%AA.jpg/960px-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88_%D8%A7%D8%AA%D9%88%D8%A8%D8%A7%D9%86_%D8%A8%D8%B9%D8%AB%D8%AA.jpg",
+      "sha256": "4e85131e073cc5ff05b28be8b19547c1f91acfdc70833b2a1ff26ae9021d46c3",
+      "bytes": 174791,
+      "width": 960,
+      "height": 736
+    },
+    {
+      "id": 192980087,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 12
+      },
+      "station": "بریانک",
+      "title": "Beryanak Metro Station.jpg",
+      "category": "platform",
+      "caption": "تابلو و نیمکت‌های سکوی بریانک",
+      "captured": "2023-11-25",
+      "date_basis": "exif",
+      "credit": "Youna75",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Beryanak_Metro_Station.jpg",
+      "revision": 1250746152,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Beryanak_Metro_Station.jpg/960px-Beryanak_Metro_Station.jpg",
+      "sha256": "529ab8d07ad14088092bbb50f2816c89d7f0367ae13b7b54fd34d773fddacacf",
+      "bytes": 150547,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 132808145,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 1
+      },
+      "station": "تجریش",
+      "title": "Tajrish Metro Station 3.jpg",
+      "category": "entrance",
+      "caption": "ورودی تجریش و محوطهٔ جلوی آن",
+      "captured": "2023-06-07",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Tajrish_Metro_Station_3.jpg",
+      "revision": 1134554540,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Tajrish_Metro_Station_3.jpg/960px-Tajrish_Metro_Station_3.jpg",
+      "sha256": "c8be59d1e8fba3c49bb359a562a6459a49f372eb862a8f2407dba2c85039d35e",
+      "bytes": 332192,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.804722,
+      "lon": 51.433278
+    },
+    {
+      "id": 40762175,
+      "lines": [
+        "1",
+        "1P"
+      ],
+      "stops": {
+        "1": 27,
+        "1P": 1
+      },
+      "station": "شاهد - باقرشهر",
+      "title": "Metro shahed.jpg",
+      "category": "entrance",
+      "caption": "نمای پله‌های شاهد پیش از راه‌اندازی شاخهٔ فرودگاه",
+      "captured": "2015-06-04",
+      "date_basis": "exif",
+      "credit": "درپیت",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Metro_shahed.jpg",
+      "revision": 1299497294,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Metro_shahed.jpg/960px-Metro_shahed.jpg",
+      "sha256": "c6db53f1a960034156e1b20add8ee37b7405376a64c05bf93bc01bc02bc503d0",
+      "bytes": 157334,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 40747664,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 29
+      },
+      "station": "کهریزک",
+      "title": "Kahrizak Metro Station.jpg",
+      "category": "overview",
+      "caption": "نمای ساختمان ایستگاه کهریزک از محوطهٔ بیرون",
+      "captured": "2015-06-04",
+      "date_basis": "exif",
+      "credit": "درپیت",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Kahrizak_Metro_Station.jpg",
+      "revision": 1211879632,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Kahrizak_Metro_Station.jpg/960px-Kahrizak_Metro_Station.jpg",
+      "sha256": "5f489e09d151ecba8e3ad91d541aea810cc95e7788bafdf3242fd54d310ade26",
+      "bytes": 175597,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 19976791,
+      "lines": [
+        "2",
+        "7"
+      ],
+      "stops": {
+        "2": 5,
+        "7": 9
+      },
+      "station": "شهید نواب صفوی",
+      "title": "2007 Navab Subway station Tehran 383831608.jpg",
+      "category": "overview",
+      "caption": "تابلوی مترو در شب از ورودی قدیمی نواب",
+      "captured": "2007-01-19",
+      "date_basis": "source",
+      "credit": "Bahador Jamshidi from Daytona Beach, United States",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:2007_Navab_Subway_station_Tehran_383831608.jpg",
+      "revision": 882891147,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/2007_Navab_Subway_station_Tehran_383831608.jpg",
+      "sha256": "2c336e15d4c6a66b61492754e1db6339f888f1645af23679855f6e7d74335f83",
+      "bytes": 43332,
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": 36366639,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 8
+      },
+      "station": "حسن‌آباد",
+      "title": "The entrance of Hasan Abad Metro Station.JPG",
+      "category": "entrance",
+      "caption": "نمای ورودی و بخشی از میدان حسن‌آباد",
+      "captured": "2014-09-04",
+      "date_basis": "exif",
+      "credit": "MRG90",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:The_entrance_of_Hasan_Abad_Metro_Station.JPG",
+      "revision": 1224693994,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/The_entrance_of_Hasan_Abad_Metro_Station.JPG/960px-The_entrance_of_Hasan_Abad_Metro_Station.JPG",
+      "sha256": "8ff124a85b447745329358b90034823217469522f8a288ab9bf731a70ca18aeb",
+      "bytes": 149648,
+      "width": 960,
+      "height": 469
+    },
+    {
+      "id": 129950778,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 14
+      },
+      "station": "شهید مدنی",
+      "title": "مترو مدنی.jpg",
+      "category": "platform",
+      "caption": "تصویر ترکیبی سکو و قطار در ایستگاه مدنی",
+      "captured": "2023-03-24",
+      "date_basis": "source",
+      "credit": "Azertyttj",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%B1%D9%88_%D9%85%D8%AF%D9%86%DB%8C.jpg",
+      "revision": 954464389,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/%D9%85%D8%AA%D8%B1%D9%88_%D9%85%D8%AF%D9%86%DB%8C.jpg/960px-%D9%85%D8%AA%D8%B1%D9%88_%D9%85%D8%AF%D9%86%DB%8C.jpg",
+      "sha256": "67a8d84c0612805654d00356f9ece5259a38f789d1a7ebd29c4aaf0d99f0ae0c",
+      "bytes": 193361,
+      "width": 960,
+      "height": 960
+    },
+    {
+      "id": 31025012,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 21
+      },
+      "station": "تهرانپارس",
+      "title": "Tehran Pars subway station.jpg",
+      "category": "platform",
+      "caption": "تابلوی تهرانپارس و نوار برجستهٔ طول سکو",
+      "captured": "2014-02-07",
+      "date_basis": "source",
+      "credit": "Milad Mosapoor",
+      "license": "Attribution",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:Attribution_only_license",
+      "page": "https://commons.wikimedia.org/wiki/File:Tehran_Pars_subway_station.jpg",
+      "revision": 1038201442,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Tehran_Pars_subway_station.jpg/960px-Tehran_Pars_subway_station.jpg",
+      "sha256": "42b10f478e49904173680972713cfd8531d5997317986548cc8d24bb33d4b1a4",
+      "bytes": 195284,
+      "width": 960,
+      "height": 539
+    },
+    {
+      "id": 77052856,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 10
+      },
+      "station": "شهید قدوسی",
+      "title": "Ghoddoosi subway station enterance.jpg",
+      "category": "entrance",
+      "caption": "ورودی شهید قدوسی و پیاده‌رو روبه‌روی آن",
+      "captured": "2018-12-19",
+      "date_basis": "exif",
+      "credit": "Freshman404",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ghoddoosi_subway_station_enterance.jpg",
+      "revision": 1264787588,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Ghoddoosi_subway_station_enterance.jpg/960px-Ghoddoosi_subway_station_enterance.jpg",
+      "sha256": "cb4199678cd73a49a6f71dc1c7475642f88925de96b05853fec2c12fd7af38c2",
+      "bytes": 205405,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 32944458,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 1
+      },
+      "station": "شهید کلاهدوز",
+      "title": "Kolahduz Station Saleh-Hodhodi www-salehnet-ir.jpg",
+      "category": "platform",
+      "caption": "تابلوی ایستگاه کلاهدوز و قطار پشت آن",
+      "captured": "2014-05-24",
+      "date_basis": "source",
+      "credit": "Saleh Hodhodi",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Kolahduz_Station_Saleh-Hodhodi_www-salehnet-ir.jpg",
+      "revision": 1206823519,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Kolahduz_Station_Saleh-Hodhodi_www-salehnet-ir.jpg/960px-Kolahduz_Station_Saleh-Hodhodi_www-salehnet-ir.jpg",
+      "sha256": "71d30bac241fe906d3b08e01a5262ec9740ccd8984a2bb37448f5fd41993379f",
+      "bytes": 102049,
+      "width": 960,
+      "height": 591
+    },
+    {
+      "id": 88723511,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 3
+      },
+      "station": "نبرد",
+      "title": "13990109000686637210200800895702 سکوت تهران.jpg",
+      "category": "platform",
+      "caption": "نمای سکوی روبه‌رو در ایستگاه نبرد طبق ردهٔ منبع",
+      "captured": "2020-03-28",
+      "date_basis": "source",
+      "credit": "Hamid Tavakoli / Fars Media Corporation",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:13990109000686637210200800895702_%D8%B3%DA%A9%D9%88%D8%AA_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "revision": 853464230,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/13990109000686637210200800895702_%D8%B3%DA%A9%D9%88%D8%AA_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg/960px-13990109000686637210200800895702_%D8%B3%DA%A9%D9%88%D8%AA_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "sha256": "dd105eab3b4e685fd8bf1a1b2074f5a434dce16e451048bbeebd6b40a1906a08",
+      "bytes": 125722,
+      "width": 960,
+      "height": 583
+    },
+    {
+      "id": 89212299,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 4
+      },
+      "station": "پیروزی",
+      "title": "13990129000288637227303944596424 رژه خدمت نیروی هوایی ارتش در تهران.jpg",
+      "category": "entrance",
+      "caption": "نمای ورودی پیروزی در دورهٔ همه‌گیری کرونا",
+      "captured": "2020-04-17",
+      "date_basis": "exif",
+      "credit": "Mehdi Dorani / Fars Media Corporation",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:13990129000288637227303944596424_%D8%B1%DA%98%D9%87_%D8%AE%D8%AF%D9%85%D8%AA_%D9%86%DB%8C%D8%B1%D9%88%DB%8C_%D9%87%D9%88%D8%A7%DB%8C%DB%8C_%D8%A7%D8%B1%D8%AA%D8%B4_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "revision": 946543365,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/13990129000288637227303944596424_%D8%B1%DA%98%D9%87_%D8%AE%D8%AF%D9%85%D8%AA_%D9%86%DB%8C%D8%B1%D9%88%DB%8C_%D9%87%D9%88%D8%A7%DB%8C%DB%8C_%D8%A7%D8%B1%D8%AA%D8%B4_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg/960px-13990129000288637227303944596424_%D8%B1%DA%98%D9%87_%D8%AE%D8%AF%D9%85%D8%AA_%D9%86%DB%8C%D8%B1%D9%88%DB%8C_%D9%87%D9%88%D8%A7%DB%8C%DB%8C_%D8%A7%D8%B1%D8%AA%D8%B4_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "sha256": "3d8a5ef0df7df7f406dcbe913042eda3f8136a07c0622ed0358d43425ac88993",
+      "bytes": 116020,
+      "width": 960,
+      "height": 581
+    },
+    {
+      "id": 166208972,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 9
+      },
+      "station": "فردوسی",
+      "title": "ورودی مترو فردوسی در تهران.jpg",
+      "category": "entrance",
+      "caption": "مسیر برجسته و موتورسیکلت‌های پارک‌شده جلوی ورودی فردوسی",
+      "captured": "2025-05-28",
+      "date_basis": "exif",
+      "credit": "Niyumard",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D9%85%D8%AA%D8%B1%D9%88_%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "revision": 1317324991,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D9%85%D8%AA%D8%B1%D9%88_%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg/330px-%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D9%85%D8%AA%D8%B1%D9%88_%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C_%D8%AF%D8%B1_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+      "sha256": "23f52d3a72424edd697998a70313bbdc8d58afdaa1b2de362b7561c4301c8179",
+      "bytes": 34535,
+      "width": 330,
+      "height": 247,
+      "lat": 35.701625,
+      "lon": 51.418565
+    },
+    {
+      "id": 50086099,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 11
+      },
+      "station": "میدان انقلاب اسلامی",
+      "title": "Meydan- Enghelab-Eslami Metro Station.jpg",
+      "category": "platform",
+      "caption": "سکوی ایستگاه میدان انقلاب با صندلی‌های زرد",
+      "captured": "2016-07-11",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Meydan-_Enghelab-Eslami_Metro_Station.jpg",
+      "revision": 1151021432,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Meydan-_Enghelab-Eslami_Metro_Station.jpg/960px-Meydan-_Enghelab-Eslami_Metro_Station.jpg",
+      "sha256": "2252c2cf52c6f532c6ce4cbac6780950f557ca715b81f0fc7c4eccd5033c4ee6",
+      "bytes": 111663,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 50057951,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 18
+      },
+      "station": "شهرک اکباتان",
+      "title": "Ekbatan Metro Station, Tehran.jpg",
+      "category": "platform",
+      "caption": "سکوی مقابل در شهرک اکباتان طبق تابلو؛ مختصات منبع تقریبی است",
+      "captured": "2014-07-19",
+      "date_basis": "exif",
+      "credit": "Rye-96",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ekbatan_Metro_Station,_Tehran.jpg",
+      "revision": 1225755659,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Ekbatan_Metro_Station%2C_Tehran.jpg/960px-Ekbatan_Metro_Station%2C_Tehran.jpg",
+      "sha256": "51b235317dc9e5a49304b366af6a0412a3441b8a3b022b5317e1e7e256f4da03",
+      "bytes": 164946,
+      "width": 960,
+      "height": 720,
+      "lat": 35.7001,
+      "lon": 51.304386
+    },
+    {
+      "id": 86336504,
+      "lines": [
+        "5"
+      ],
+      "stops": {
+        "5": 3
+      },
+      "station": "ورزشگاه آزادی",
+      "title": "Persepolis F.C. v Tractor FC, 26 January 2020 (11).jpg",
+      "category": "platform",
+      "caption": "سکوهای روباز ورزشگاه آزادی در روز مسابقه طبق ردهٔ منبع",
+      "captured": "2020-01-26",
+      "date_basis": "source",
+      "credit": "Ireland nat",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Persepolis_F.C._v_Tractor_FC,_26_January_2020_(11).jpg",
+      "revision": 1320127985,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Persepolis_F.C._v_Tractor_FC%2C_26_January_2020_%2811%29.jpg/960px-Persepolis_F.C._v_Tractor_FC%2C_26_January_2020_%2811%29.jpg",
+      "sha256": "6e95594bacd7c7ab1b05ee3891f662f7e3170c2dfe857e128446585437c42e33",
+      "bytes": 173635,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 45991523,
+      "lines": [
+        "5"
+      ],
+      "stops": {
+        "5": 9
+      },
+      "station": "کرج",
+      "title": "ایستگاه متروی کرج.JPG",
+      "category": "platform",
+      "caption": "قطار و لبهٔ سکوی کرج در مسیر صادقیه",
+      "captured": "2015-12-29",
+      "date_basis": "exif",
+      "credit": "Diako1971",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%DA%A9%D8%B1%D8%AC.JPG",
+      "revision": 1184266013,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%DA%A9%D8%B1%D8%AC.JPG/960px-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87_%D9%85%D8%AA%D8%B1%D9%88%DB%8C_%DA%A9%D8%B1%D8%AC.JPG",
+      "sha256": "e28e31a74e650d4a8abce07652aae6efc473ba36ed13f42f5c10acd53b1dc094",
+      "bytes": 196774,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 139887696,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 3
+      },
+      "station": "شهران",
+      "title": "Shahran Metro station.jpg",
+      "category": "overview",
+      "caption": "ورودی شهران در سمت راست قاب و محوطهٔ کنار آن",
+      "captured": "2023-10-30",
+      "date_basis": "exif",
+      "credit": "Truth teller3.14159265",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahran_Metro_station.jpg",
+      "revision": 1191323478,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Shahran_Metro_station.jpg/960px-Shahran_Metro_station.jpg",
+      "sha256": "f578f59b4d0c7cf3c217245b11283e56561a41e577722ff1249ba334649f06c9",
+      "bytes": 295780,
+      "width": 960,
+      "height": 1041,
+      "lat": 35.753156,
+      "lon": 51.287954
+    },
+    {
+      "id": 178718684,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 15
+      },
+      "station": "مریم مقدس(س)",
+      "title": "ایستگاه-مترو-مریم-مقدس-س-18 (1).jpg",
+      "category": "platform",
+      "caption": "دیوارنگاره و لبهٔ سکوی مریم مقدس",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "شایان محرابی Shayan Mehrabi / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%85%D8%B1%DB%8C%D9%85-%D9%85%D9%82%D8%AF%D8%B3-%D8%B3-18_(1).jpg",
+      "revision": 1299763928,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%85%D8%B1%DB%8C%D9%85-%D9%85%D9%82%D8%AF%D8%B3-%D8%B3-18_%281%29.jpg/960px-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%85%D8%B1%DB%8C%D9%85-%D9%85%D9%82%D8%AF%D8%B3-%D8%B3-18_%281%29.jpg",
+      "sha256": "ad97d9fbba379a60415613954e4297fc3ad0176f62dc8ea7c4bfca74db65df97",
+      "bytes": 153800,
+      "width": 960,
+      "height": 586,
+      "published": "2025-10-12"
+    },
+    {
+      "id": 96180537,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 4
+      },
+      "station": "برج میلاد تهران",
+      "title": "Borj-e Milad-e Tehran Metro Station 2020-11-15 02.jpg",
+      "category": "overview",
+      "caption": "گیت‌ها و نوار برجستهٔ سالن برج میلاد پیش از افتتاح",
+      "captured": "2020-11-15",
+      "date_basis": "source",
+      "credit": "M.Sadegh Nikgostar / Fars Media Corporation",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Borj-e_Milad-e_Tehran_Metro_Station_2020-11-15_02.jpg",
+      "revision": 829528478,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Borj-e_Milad-e_Tehran_Metro_Station_2020-11-15_02.jpg/960px-Borj-e_Milad-e_Tehran_Metro_Station_2020-11-15_02.jpg",
+      "sha256": "f53762c62b34fee4af7235ee99e3c6832fe329985a66d83c4a236873089af3cc",
+      "bytes": 200522,
+      "width": 960,
+      "height": 640
+    },
+    {
+      "id": 147821733,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 21
+      },
+      "station": "بسیج",
+      "title": "Basij Metro Station 1.jpg",
+      "category": "entrance",
+      "caption": "ورودی بسیج و نوار برجسته روی پیاده‌رو",
+      "captured": "2024-04-25",
+      "date_basis": "exif",
+      "credit": "Kasir",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Basij_Metro_Station_1.jpg",
+      "revision": 901470832,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Basij_Metro_Station_1.jpg/960px-Basij_Metro_Station_1.jpg",
+      "sha256": "768d47c39372ed21a6cb6d9e022a5ec4ed4bec7c49444543cf367871c1510130",
+      "bytes": 330976,
+      "width": 960,
+      "height": 1384,
+      "lat": 35.666578,
+      "lon": 51.489831
+    },
+    {
+      "id": 92368095,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 2
+      },
+      "station": "قیطریه",
+      "title": "Gheytarieh 1399042815294314620793684.jpg",
+      "category": "entrance",
+      "caption": "ورودی قیطریه و پیاده‌رو روبه‌روی آن",
+      "captured": "2020-07-17",
+      "date_basis": "source",
+      "credit": "Mohammad Maleki / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Gheytarieh_1399042815294314620793684.jpg",
+      "revision": 1150372860,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Gheytarieh_1399042815294314620793684.jpg",
+      "sha256": "e7e9940bb59e1af76716a3274265028a6d84e9f225880f1b0452c1a69cad4406",
+      "bytes": 159562,
+      "width": 800,
+      "height": 488,
+      "published": "2020-07-18"
+    },
+    {
+      "id": 88801831,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 18
+      },
+      "station": "خیام",
+      "title": "139901121403401520028634 سکوت حاکم بر پایتخت.jpg",
+      "category": "entrance",
+      "caption": "گذرگاه عابر، جدول و ورودی خیام",
+      "captured": "2020-03-30",
+      "date_basis": "source",
+      "credit": "Mostafa Tehrani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:139901121403401520028634_%D8%B3%DA%A9%D9%88%D8%AA_%D8%AD%D8%A7%DA%A9%D9%85_%D8%A8%D8%B1_%D9%BE%D8%A7%DB%8C%D8%AA%D8%AE%D8%AA.jpg",
+      "revision": 1150104503,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/139901121403401520028634_%D8%B3%DA%A9%D9%88%D8%AA_%D8%AD%D8%A7%DA%A9%D9%85_%D8%A8%D8%B1_%D9%BE%D8%A7%DB%8C%D8%AA%D8%AE%D8%AA.jpg",
+      "sha256": "6a029a9116d509d692c921d772fb3cde9b4a3c341a4b4c60d922921748862bb4",
+      "bytes": 157634,
+      "width": 800,
+      "height": 491,
+      "published": "2020-03-31"
+    },
+    {
+      "id": 63064186,
+      "lines": [
+        "1",
+        "7"
+      ],
+      "stops": {
+        "1": 19,
+        "7": 15
+      },
+      "station": "میدان محمدیه",
+      "title": "MIZANI2.jpg",
+      "category": "street",
+      "caption": "پیاده‌رو کنار بنای قدیمی در حدود ۸۰ متری نقطهٔ ایستگاه محمدیه؛ ورودی دیده نمی‌شود",
+      "captured": "2017-09-30",
+      "date_basis": "exif",
+      "credit": "Behnam Badiee",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:MIZANI2.jpg",
+      "revision": 967829397,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MIZANI2.jpg/960px-MIZANI2.jpg",
+      "sha256": "0af3c2ef0740d4ed730e30144f99fa3ba0a1e7f1efdb034cc559e0d9b775df94",
+      "bytes": 233472,
+      "width": 960,
+      "height": 720,
+      "lat": 35.668026,
+      "lon": 51.415271
+    },
+    {
+      "id": 54560822,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 21
+      },
+      "station": "پایانه جنوب",
+      "title": "South Side - panoramio.jpg",
+      "category": "street",
+      "caption": "پیاده‌رو و سازهٔ گذر عابر در حدود ۱۱۵ متری نقطهٔ پایانه جنوب؛ ورودی مترو دیده نمی‌شود",
+      "captured": "2012-04-13",
+      "date_basis": "exif",
+      "credit": "M. PINARCI",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:South_Side_-_panoramio.jpg",
+      "revision": 830578681,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/South_Side_-_panoramio.jpg/960px-South_Side_-_panoramio.jpg",
+      "sha256": "a2ebaaf9c640e5d88aa7b9439c7144c2f36793275d135fff4539eaa27753d023",
+      "bytes": 216298,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.651852,
+      "lon": 51.416596
+    },
+    {
+      "id": 60334486,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 2
+      },
+      "station": "طرشت",
+      "title": "Golab Avenue - panoramio.jpg",
+      "category": "street",
+      "caption": "پیاده‌رو کنار بلوار گلاب در حدود ۱۳۰ متری نقطهٔ طرشت؛ ورودی دیده نمی‌شود",
+      "captured": "2016-01-27",
+      "date_basis": "exif",
+      "credit": "Ali Safdarian",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Golab_Avenue_-_panoramio.jpg",
+      "revision": 1271304830,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Golab_Avenue_-_panoramio.jpg/960px-Golab_Avenue_-_panoramio.jpg",
+      "sha256": "7225590d6dbc780688323709e30badd94d903beb05e5b2a4c037edb94c966402",
+      "bytes": 199700,
+      "width": 960,
+      "height": 720,
+      "lat": 35.717181,
+      "lon": 51.343078
+    },
+    {
+      "id": 86734741,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 19
+      },
+      "station": "دانشگاه علم و صنعت",
+      "title": "Narmak 1398110215391321619471374.jpg",
+      "category": "entrance",
+      "caption": "ورودی شبانه و فضای سنگ‌فرش طبق ردهٔ دانشگاه علم و صنعت در منبع",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "Amin Ahouei / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Narmak_1398110215391321619471374.jpg",
+      "revision": 1150051638,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Narmak_1398110215391321619471374.jpg",
+      "sha256": "c2852a3adbfc38d5e3b1c55ea0943a33c8b1e1b2078f4fdd2be63d9e8527b7f4",
+      "bytes": 110993,
+      "width": 800,
+      "height": 486,
+      "published": "2020-02-02"
+    },
+    {
+      "id": 49295601,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 8
+      },
+      "station": "خواجه عبدالله انصاری",
+      "title": "Khaje Abdullah Ansari Tehran Metro Station.jpg",
+      "category": "entrance",
+      "caption": "پله‌ها و مسیر ورودی خواجه عبدالله انصاری",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "Hossein Zohrevand / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Khaje_Abdullah_Ansari_Tehran_Metro_Station.jpg",
+      "revision": 1150040722,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Khaje_Abdullah_Ansari_Tehran_Metro_Station.jpg",
+      "sha256": "2f8dd6e11b1eb09d16775c68273cdae5901a5ebaa38f7115cbf6dc21459763f5",
+      "bytes": 238516,
+      "width": 800,
+      "height": 484,
+      "published": "2016-06-06"
+    },
+    {
+      "id": 47148237,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 13
+      },
+      "station": "میرزای شیرازی",
+      "title": "Mirza Shirazi metro station.jpg",
+      "category": "entrance",
+      "caption": "ورودی میرزای شیرازی و نوار برجستهٔ روی پیاده‌رو",
+      "captured": "2016-02-07",
+      "date_basis": "source",
+      "credit": "Mohammad Ali Marizad / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Mirza_Shirazi_metro_station.jpg",
+      "revision": 1150069553,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Mirza_Shirazi_metro_station.jpg",
+      "sha256": "51cdb8f798eb5ce95dc04a098bf0f11feffe4d0c11190766d3c764776ad17335",
+      "bytes": 153316,
+      "width": 800,
+      "height": 486,
+      "published": "2016-02-10"
+    },
+    {
+      "id": 97408995,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 17
+      },
+      "station": "منیریه",
+      "title": "1399091318211640021744884 خیابان ولیعصر.jpg",
+      "category": "entrance",
+      "caption": "ورودی منیریه و کف‌سازی مقابل آن",
+      "captured": "2020-12-02",
+      "date_basis": "source",
+      "credit": "M. Hassan Zarifmanesh / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:1399091318211640021744884_%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1.jpg",
+      "revision": 1150104675,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/1399091318211640021744884_%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86_%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1.jpg",
+      "sha256": "006a986dcae37b279e86d44cec522184093a21fe913b88f7d1d862ef012fabfc",
+      "bytes": 200181,
+      "width": 800,
+      "height": 490,
+      "published": "2020-12-03"
+    },
+    {
+      "id": 76189152,
+      "lines": [
+        "4",
+        "6"
+      ],
+      "stops": {
+        "4": 6,
+        "6": 20
+      },
+      "station": "میدان شهدا",
+      "title": "Plaza de mártires.jpg",
+      "category": "street",
+      "caption": "گذرگاه عابر و پیاده‌رو در حدود ۲۰ متری نقطهٔ میدان شهدا؛ ورودی در قاب نیست",
+      "captured": "2018-01-07",
+      "date_basis": "source",
+      "credit": "Naser Jafari / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_m%C3%A1rtires.jpg",
+      "revision": 1150064051,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Plaza_de_m%C3%A1rtires.jpg",
+      "sha256": "2d18d24afc20469a7fca71714b23f0386c9285d0aaa8af35305fb426c9b77b8b",
+      "bytes": 140364,
+      "width": 800,
+      "height": 557,
+      "lat": 35.689905,
+      "lon": 51.447478
+    },
+    {
+      "id": 107210794,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 7
+      },
+      "station": "شهید اشرفی اصفهانی",
+      "title": "Ashrafi Esfahani Metro Station 1.jpg",
+      "category": "platform",
+      "caption": "تابلوی شهید اشرفی اصفهانی و لبهٔ سکو",
+      "captured": "2021-03-16",
+      "date_basis": "source",
+      "credit": "Mostafa Tehrani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Ashrafi_Esfahani_Metro_Station_1.jpg",
+      "revision": 1150311005,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Ashrafi_Esfahani_Metro_Station_1.jpg",
+      "sha256": "c797959b465bad81789d0f9292606e58884d8e022c225dac0b22841a11da56df",
+      "bytes": 72870,
+      "width": 793,
+      "height": 484,
+      "published": "2021-03-16"
+    },
+    {
+      "id": 162336055,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 22
+      },
+      "station": "میدان خراسان",
+      "title": "Meydan-e Khorasan Metro Station 2.jpg",
+      "category": "overview",
+      "caption": "گیت‌های ورود و نمای سقف سالن میدان خراسان",
+      "captured": "2025-03-18",
+      "date_basis": "source",
+      "credit": "Naser Jafari / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Meydan-e_Khorasan_Metro_Station_2.jpg",
+      "revision": 1286168248,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Meydan-e_Khorasan_Metro_Station_2.jpg",
+      "sha256": "220904647cf9346bbd9a2a259dad67a612d2331c1bf12481df420839c182a4db",
+      "bytes": 97844,
+      "width": 786,
+      "height": 489,
+      "published": "2025-03-18"
+    },
+    {
+      "id": 88801830,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 17
+      },
+      "station": "پانزده خرداد",
+      "title": "15 Khordad Street 3.jpg",
+      "category": "street",
+      "caption": "گذر عابر و نشانهٔ مترو در حاشیهٔ تصویر در حدود ۱۳ متری نقطهٔ پانزده خرداد",
+      "captured": "2020-03-30",
+      "date_basis": "source",
+      "credit": "Mostafa Tehrani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:15_Khordad_Street_3.jpg",
+      "revision": 1261988925,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/15_Khordad_Street_3.jpg",
+      "sha256": "b4803cbeef6f30a99beb7ead0c148a6a327ee64c2cac73586af3b31166de3981",
+      "bytes": 162814,
+      "width": 800,
+      "height": 484,
+      "published": "2020-03-31",
+      "lat": 35.678169,
+      "lon": 51.417197
+    },
+    {
+      "id": 66991948,
+      "lines": [
+        "1P"
+      ],
+      "stops": {
+        "1P": 2
+      },
+      "station": "شهر آفتاب",
+      "title": "Shahr-e Aftab Metro Station.jpg",
+      "category": "overview",
+      "caption": "نمای بیرونی شهر آفتاب با ستون‌های ورودی طبق عنوان منبع",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "Fereidoun Ghorbani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahr-e_Aftab_Metro_Station.jpg",
+      "revision": 1309351513,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Shahr-e_Aftab_Metro_Station.jpg",
+      "sha256": "37b7f039deb0ba7ada605aaa9516d36206f4db638db8b784a593f33df2da2348",
+      "bytes": 112641,
+      "width": 800,
+      "height": 484,
+      "published": "2016-05-02"
+    },
+    {
+      "id": 195045080,
+      "nearby": true,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 5
+      },
+      "station": "بوستان گفتگو",
+      "title": "برج میلاد.jpg",
+      "category": "overview",
+      "caption": "دید برج میلاد از فضای سبز در حدود ۱۰۰ متری نقطهٔ بوستان گفتگو؛ ورودی مترو در قاب نیست",
+      "captured": "2026-07-01",
+      "date_basis": "exif",
+      "credit": "Kamran.ghamarian1987",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B1%D8%AC_%D9%85%DB%8C%D9%84%D8%A7%D8%AF.jpg",
+      "revision": 1300664341,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%D8%A8%D8%B1%D8%AC_%D9%85%DB%8C%D9%84%D8%A7%D8%AF.jpg/960px-%D8%A8%D8%B1%D8%AC_%D9%85%DB%8C%D9%84%D8%A7%D8%AF.jpg",
+      "sha256": "3d345c4392cab8fac6b2b691182d00db4aba90c87d6443b7cf6a377a0c3c799e",
+      "bytes": 461481,
+      "width": 960,
+      "height": 1280,
+      "lat": 35.731103,
+      "lon": 51.383064
+    },
+    {
+      "id": 53569904,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 22
+      },
+      "station": "فرهنگسرا",
+      "title": "Javadiyeh park فرهنگسرای اشراق پارک جوادیه - panoramio.jpg",
+      "category": "street",
+      "caption": "مسیر پیاده در بوستان کنار فرهنگسرای اشراق در حدود ۱۵۰ متری نقطهٔ ایستگاه؛ ورودی مترو دیده نمی‌شود",
+      "captured": "2011-01-10",
+      "date_basis": "exif",
+      "credit": "Fardin  فـــــــردین",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Javadiyeh_park_%D9%81%D8%B1%D9%87%D9%86%DA%AF%D8%B3%D8%B1%D8%A7%DB%8C_%D8%A7%D8%B4%D8%B1%D8%A7%D9%82_%D9%BE%D8%A7%D8%B1%DA%A9_%D8%AC%D9%88%D8%A7%D8%AF%DB%8C%D9%87_-_panoramio.jpg",
+      "revision": 1042554678,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Javadiyeh_park_%D9%81%D8%B1%D9%87%D9%86%DA%AF%D8%B3%D8%B1%D8%A7%DB%8C_%D8%A7%D8%B4%D8%B1%D8%A7%D9%82_%D9%BE%D8%A7%D8%B1%DA%A9_%D8%AC%D9%88%D8%A7%D8%AF%DB%8C%D9%87_-_panoramio.jpg/960px-Javadiyeh_park_%D9%81%D8%B1%D9%87%D9%86%DA%AF%D8%B3%D8%B1%D8%A7%DB%8C_%D8%A7%D8%B4%D8%B1%D8%A7%D9%82_%D9%BE%D8%A7%D8%B1%DA%A9_%D8%AC%D9%88%D8%A7%D8%AF%DB%8C%D9%87_-_panoramio.jpg",
+      "sha256": "afe30eaf866aae23781545119936a32308f53d90e0c597c02877b4857b190cff",
+      "bytes": 311940,
+      "width": 960,
+      "height": 720,
+      "lat": 35.730478,
+      "lon": 51.548506
+    },
+    {
+      "id": 910365572,
+      "lines": [
+        "2",
+        "4"
+      ],
+      "stops": {
+        "2": 4,
+        "4": 13
+      },
+      "station": "شادمان",
+      "title": "آیین بهره‌برداری پروژه توسعه دسترسی خطوط ۲ و ۴ مترو تهران 33",
+      "category": "entrance",
+      "caption": "پله‌برقی و مسیر تبادل خطوط ۲ و ۴ شادمان از داخل ایستگاه",
+      "captured": null,
+      "published": "2026-05-05",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/12328",
+      "url": "https://www.tehranpicture.ir/MediaServer/mItokcLpFQOVfJzGN4Fj30/365572_0_2026_5_1440_879_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d9%be%d8%b1%d9%88%da%98%d9%87-%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d8%af%d8%b3%d8%aa%d8%b1%d8%b3%db%8c-%d8%ae%d8%b7%d9%88%d8%b7-%db%b2-%d9%88-%db%b4-%d9%85%d8%aa%d8%b1%d9%88-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-33.jpg",
+      "sha256": "b1b87a011b4da670bf2cac118b57b38114dd835e766faa69816d48c84c20d8d4",
+      "bytes": 137143,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910353347,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 1
+      },
+      "station": "تجریش",
+      "title": "افتتاح نمایشگاه عکس رومانی در ایستگاه مترو تجریش 29",
+      "category": "overview",
+      "caption": "فضای نمایشگاه عکس داخل ایستگاه تجریش",
+      "captured": null,
+      "published": "2025-11-25",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/12019",
+      "url": "https://www.tehranpicture.ir/MediaServer/Jbj6PRc70U7oNQSZRWNBI3/353347_0_2025_11_1440_879_0_jpg_0_0/%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%86%d9%85%d8%a7%db%8c%d8%b4%da%af%d8%a7%d9%87-%d8%b9%da%a9%d8%b3-%d8%b1%d9%88%d9%85%d8%a7%d9%86%db%8c-%d8%af%d8%b1-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%aa%d8%ac%d8%b1%db%8c%d8%b4-29.jpg",
+      "sha256": "e866610ea31f82b0a8b349816b8975164a06515f1a5b2c9e9e9ca40419b5d8dd",
+      "bytes": 238421,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910350557,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 18
+      },
+      "station": "سرباز وطن",
+      "title": "توسعه متروی تهران؛ ایستگاه سرباز 63",
+      "category": "entrance",
+      "caption": "نمای بیرونی ورودی سرباز هنگام ساخت",
+      "captured": null,
+      "published": "2025-10-20",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "محسن ابوالقاسم / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/11943",
+      "url": "https://www.tehranpicture.ir/MediaServer/jybBgypnM4h7fVxSTzZzj0/350557_0_2025_10_1440_879_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%b3%d8%b1%d8%a8%d8%a7%d8%b2-63.jpg",
+      "sha256": "f4c6b6f64f04e0a5d934c1dee85e75a631a0b3fd1ad4493774150a8e95404118",
+      "bytes": 279519,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910314742,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 11
+      },
+      "station": "سهروردی",
+      "title": "بهره برداری از ورودی شمالی ایستگاه مترو سهروردی 24",
+      "category": "entrance",
+      "caption": "ورودی شمالی سهروردی و پله‌های آن",
+      "captured": null,
+      "published": "2024-09-25",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "محسن ابوالقاسم / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/11037",
+      "url": "https://www.tehranpicture.ir/MediaServer/evnwN0bGLONHdM90EJERL1/314742_0_2024_9_1440_879_0_jpg_0_0/%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d9%88%d8%b1%d9%88%d8%af%db%8c-%d8%b4%d9%85%d8%a7%d9%84%db%8c-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%b3%d9%87%d8%b1%d9%88%d8%b1%d8%af%db%8c-24.jpg",
+      "sha256": "dc40e6f7829143d11425e9a971b74a015517de15557dfb77c27b7968877f777e",
+      "bytes": 215409,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910346635,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 20
+      },
+      "station": "آهنگ",
+      "title": "آیین تست گرم مسیر پایانی خط ۷ مترو تهران و بهره‌برداری از ورودی دوم ایستگاه آهنگ 1",
+      "category": "entrance",
+      "caption": "ورودی دوم آهنگ در روز بهره‌برداری",
+      "captured": null,
+      "published": "2025-09-13",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/11858",
+      "url": "https://www.tehranpicture.ir/MediaServer/coVxUIyGEPsyXmDhSOy4EC/346635_0_2025_9_1440_879_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%aa%d8%b3%d8%aa-%da%af%d8%b1%d9%85-%d9%85%d8%b3%db%8c%d8%b1-%d9%be%d8%a7%db%8c%d8%a7%d9%86%db%8c-%d8%ae%d8%b7-%db%b7-%d9%85%d8%aa%d8%b1%d9%88-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d9%88-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d9%88%d8%b1%d9%88%d8%af%db%8c-%d8%af%d9%88%d9%85-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%a2%d9%87%d9%86%da%af-1.jpg",
+      "sha256": "e77796c21dd50364f02b5a2c2ec2edeeb32de5b53b79765349d27a1674f6a63c",
+      "bytes": 210899,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910304892,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 17
+      },
+      "station": "بهار شیراز",
+      "title": "ایستگاه متروی بهار شیراز 10",
+      "category": "overview",
+      "caption": "مسیر داخلی بهار شیراز در قاب ترکیبی پیش و پس از ساخت",
+      "captured": null,
+      "published": "2024-04-28",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سبحان فرج ون / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10788",
+      "url": "https://www.tehranpicture.ir/MediaServer/jg31PoucQRXtnl07iV7Ln1/304892_0_2024_4_1440_878_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%a8%d9%87%d8%a7%d8%b1-%d8%b4%db%8c%d8%b1%d8%a7%d8%b2-10.jpg",
+      "sha256": "b54ba433433390c62a3ddb45c9d281896287269429f715f2cb246eec62a1f151",
+      "bytes": 155824,
+      "width": 1440,
+      "height": 878
+    },
+    {
+      "id": 910304361,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 5
+      },
+      "station": "آیت الله کاشانی",
+      "title": "ایستگاه متروی آیت‌الله کاشانی 1",
+      "category": "overview",
+      "caption": "گیت‌های آیت‌الله کاشانی در قاب ترکیبی ساخت و بهره‌برداری",
+      "captured": null,
+      "published": "2024-04-21",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سبحان فرج ون / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10772",
+      "url": "https://www.tehranpicture.ir/MediaServer/o1EyRj2d9DnE7B6Vcchfm3/304361_0_2024_4_1440_878_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%a2%db%8c%d8%aa-%d8%a7%d9%84%d9%84%d9%87-%da%a9%d8%a7%d8%b4%d8%a7%d9%86%db%8c-1.jpg",
+      "sha256": "671e4d26d42d2de6d6d6d82e1f60a7269d828b007e0b759595e4ddda9b6126fe",
+      "bytes": 175611,
+      "width": 1440,
+      "height": 878
+    },
+    {
+      "id": 910303897,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 4
+      },
+      "station": "شهر زیبا",
+      "title": "ایستگاه متروی شهر زیبا 1",
+      "category": "entrance",
+      "caption": "ورودی شهر زیبا و سنگ‌فرش جلوی آن",
+      "captured": null,
+      "published": "2024-04-14",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10759",
+      "url": "https://www.tehranpicture.ir/MediaServer/VXb54z6hZ6qMFLTySVG80D/303897_0_2024_4_1440_879_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%b4%d9%87%d8%b1-%d8%b2%db%8c%d8%a8%d8%a7-1.jpg",
+      "sha256": "ee14fcf774414f42c80723da628e2859a52b5c19ae244b5891dff5316e263565",
+      "bytes": 204281,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910303015,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 1
+      },
+      "station": "شهید آرمان علی وردی",
+      "title": "مترو شهید آرمان علی‌وردی(کوهسار) 36",
+      "category": "entrance",
+      "caption": "ورودی شهید آرمان علی‌وردی و پیاده‌رو",
+      "captured": null,
+      "published": "2024-04-07",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10734",
+      "url": "https://www.tehranpicture.ir/MediaServer/MUyJiP1EArBuRQ6zRTYTU2/303015_0_2024_4_1440_879_0_jpg_0_0/%d9%85%d8%aa%d8%b1%d9%88-%d8%b4%d9%87%db%8c%d8%af-%d8%a2%d8%b1%d9%85%d8%a7%d9%86-%d8%b9%d9%84%db%8c-%d9%88%d8%b1%d8%af%db%8c-%da%a9%d9%88%d9%87%d8%b3%d8%a7%d8%b1-36.jpg",
+      "sha256": "f9de0bc26f3c7facd17cb8d64a57266133e53e73d1b77e3baf50d90bb3520c70",
+      "bytes": 203935,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910300825,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 2
+      },
+      "station": "شهدای کن",
+      "title": "افتتاح ایستگاه متروی شهدای کن 14",
+      "category": "overview",
+      "caption": "گذرگاه داخلی ایستگاه شهدای کن",
+      "captured": null,
+      "published": "2024-03-16",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سبحان فرج ون / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10675",
+      "url": "https://www.tehranpicture.ir/MediaServer/WfpnZkvbdJ8sxbuzIlGrq0/300825_0_2024_3_1440_879_0_jpg_0_0/%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%b4%d9%87%d8%af%d8%a7%db%8c-%da%a9%d9%86-14.jpg",
+      "sha256": "0cdcef2d1c0986b335bf9a0f0bbb97baee29725ff246245505084ff1e565246c",
+      "bytes": 133509,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910300738,
+      "lines": [
+        "6",
+        "7"
+      ],
+      "stops": {
+        "6": 11,
+        "7": 6
+      },
+      "station": "دانشگاه تربیت مدرس",
+      "title": "توسعه متروی تهران؛ ایستگاه تقاطعی تربیت مدرس 1",
+      "category": "entrance",
+      "caption": "نوار برجستهٔ پیاده‌رو کنار ورودی دانشگاه تربیت مدرس در زمان ساخت",
+      "captured": null,
+      "published": "2024-03-15",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سبحان فرج ون / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10672",
+      "url": "https://www.tehranpicture.ir/MediaServer/W8dGIXyASlLWn9KKCakwf4/300738_0_2024_3_1440_879_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%aa%d9%82%d8%a7%d8%b7%d8%b9%db%8c-%d8%aa%d8%b1%d8%a8%db%8c%d8%aa-%d9%85%d8%af%d8%b1%d8%b3-1.jpg",
+      "sha256": "e48f301359ed494ce52365824a330007581113ba74edd8fb35e9105e7b96b92c",
+      "bytes": 310684,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910296671,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 2
+      },
+      "station": "شهید دادمان",
+      "title": "ایستگاه مترو دادمان 21",
+      "category": "entrance",
+      "caption": "ورودی و پله‌های شهید دادمان",
+      "captured": null,
+      "published": "2024-02-04",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10540",
+      "url": "https://www.tehranpicture.ir/MediaServer/9Rid2OTvYHEJ5kdCOxY2i2/296671_0_2024_2_1440_879_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%af%d8%a7%d8%af%d9%85%d8%a7%d9%86-21.jpg",
+      "sha256": "98554fb109ca04c0dcb96ce3ac4780e8d438ba868b530272b0213ad6654385cb",
+      "bytes": 232626,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910295847,
+      "lines": [
+        "4",
+        "7"
+      ],
+      "stops": {
+        "4": 12,
+        "7": 8
+      },
+      "station": "توحید",
+      "title": "ایستگاه متروی توحید 1",
+      "category": "platform",
+      "caption": "نمای سکو و عبور قطار در ایستگاه مشترک توحید",
+      "captured": null,
+      "published": "2024-01-28",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10515",
+      "url": "https://www.tehranpicture.ir/MediaServer/JzKVtja5kjbaFMVrdOP7t7/295847_0_2024_1_1440_878_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%88%d8%ad%db%8c%d8%af-1.jpg",
+      "sha256": "9d9b415de7fd0e00898267de2a906432e268d2656b612b1efd1132df69647b3e",
+      "bytes": 158991,
+      "width": 1440,
+      "height": 878
+    },
+    {
+      "id": 910291350,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 20
+      },
+      "station": "علامه جعفری",
+      "title": "به وقت خدمت؛ ایستگاه علامه جعفری 13",
+      "category": "train",
+      "caption": "تابلوی علامه جعفری از داخل واگن",
+      "captured": null,
+      "published": "2023-12-04",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/10369",
+      "url": "https://www.tehranpicture.ir/MediaServer/BvoPD8EVG0D66EzWevNAD6/291350_0_2023_12_1440_879_0_jpg_0_0/%d8%a8%d9%87-%d9%88%d9%82%d8%aa-%d8%ae%d8%af%d9%85%d8%aa-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%b9%d9%84%d8%a7%d9%85%d9%87-%d8%ac%d8%b9%d9%81%d8%b1%db%8c-13.jpg",
+      "sha256": "cbb19dbcb20d7f48ef3030e66d083fa99f0938f901fd26d7dded572d76844249",
+      "bytes": 140298,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910266451,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 12
+      },
+      "station": "کارگر",
+      "title": "توسعه متروی تهران؛ ایستگاه بوستان لاله و کارگر 1",
+      "category": "entrance",
+      "caption": "تابلوی ایستگاه کارگر بالای ورودی",
+      "captured": null,
+      "published": "2023-03-17",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/9636",
+      "url": "https://www.tehranpicture.ir/MediaServer/UJmLlx3Lrv7d1AuNOMaqb1/266451_0_2023_3_1440_879_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%a8%d9%88%d8%b3%d8%aa%d8%a7%d9%86-%d9%84%d8%a7%d9%84%d9%87-%d9%88-%da%a9%d8%a7%d8%b1%da%af%d8%b1-1.jpg",
+      "sha256": "46cf6132945e3cac98c3127770887aad493944d432b8d8371b7215da544ffe97",
+      "bytes": 261938,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910247235,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 7
+      },
+      "station": "شهید اشرفی اصفهانی",
+      "title": "افتتاح همزمان ورودی‌های دوم ایستگاه‌های شهید رضایی و شهید اشرفی اصفهانی 1",
+      "category": "entrance",
+      "caption": "ورودی شهید اشرفی اصفهانی هنگام افتتاح",
+      "captured": null,
+      "published": "2022-09-05",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "حمید رضا درجاتی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/9038",
+      "url": "https://www.tehranpicture.ir/MediaServer/4BJMyaAI0csyvTcXVfvnU1/247235_0_2022_9_1440_879_0_jpg_0_0/%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%87%d9%85%d8%b2%d9%85%d8%a7%d9%86-%d9%88%d8%b1%d9%88%d8%af%db%8c-%d9%87%d8%a7%db%8c-%d8%af%d9%88%d9%85-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%87%d8%a7%db%8c-%d8%b4%d9%87%db%8c%d8%af-%d8%b1%d8%b6%d8%a7%db%8c%db%8c-%d9%88-%d8%b4%d9%87%db%8c%d8%af-%d8%a7%d8%b4%d8%b1%d9%81%db%8c-%d8%a7%d8%b5%d9%81%d9%87%d8%a7%d9%86%db%8c-1.jpg",
+      "sha256": "3748e36efec88b24f1bed230859393f001f6b5ccc62cefa83a2de1252254fbe3",
+      "bytes": 276534,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910209369,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 23
+      },
+      "station": "شهید رضایی",
+      "title": "مراسم افتتاح ایستگاه شهید رضایی 11",
+      "category": "entrance",
+      "caption": "نمای ورودی شهید رضایی هنگام افتتاح",
+      "captured": null,
+      "published": "2021-10-11",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "مجتبی عرب زاده / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7779",
+      "url": "https://www.tehranpicture.ir/MediaServer/Az6bNs2hKIjv8Ikkw7ddH0/209369_0_2021_10_1440_879_0_jpg_0_0/%d9%85%d8%b1%d8%a7%d8%b3%d9%85-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%b4%d9%87%db%8c%d8%af-%d8%b1%d8%b6%d8%a7%db%8c%db%8c-11.jpg",
+      "sha256": "a9159f872379d3e96ea122d83ecd2d9fac9dd47543130b533c6583e175a73808",
+      "bytes": 322968,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910200201,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 7
+      },
+      "station": "مدافعان سلامت",
+      "title": "آیین افتتاح و بهره برداری از ایستگاه مترو مدافعان سلامت 1",
+      "category": "entrance",
+      "caption": "ورودی، مسیر شیب‌دار و نردهٔ مدافعان سلامت",
+      "captured": null,
+      "published": "2021-06-17",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "مجتبی عرب زاده / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7464",
+      "url": "https://www.tehranpicture.ir/MediaServer/bLmbHQ6iBto8uzmJO3zsVB/200201_0_2021_6_1000_667_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%88-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d9%85%d8%af%d8%a7%d9%81%d8%b9%d8%a7%d9%86-%d8%b3%d9%84%d8%a7%d9%85%d8%aa-1.jpg",
+      "sha256": "dab28fb15ba6b3944d3f8b8840444214f3c09e6f85cc6259398903146a7654f3",
+      "bytes": 143986,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910195372,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 3
+      },
+      "station": "اقدسیه",
+      "title": "توسعه متروی تهران؛ ایستگاه اقدسیه 8",
+      "category": "platform",
+      "caption": "سکوی اقدسیه پیش از افتتاح",
+      "captured": null,
+      "published": "2021-04-18",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سعید ربیعی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7294",
+      "url": "https://www.tehranpicture.ir/MediaServer/bWP2nyJxbCp43WvKUgbOl0/195372_0_2021_4_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%a7%d9%82%d8%af%d8%b3%db%8c%d9%87-8.jpg",
+      "sha256": "6e35b8c23f67b377fa72ae232e38c6474cf55a02e1f3b507514a9eff2a70f39e",
+      "bytes": 72366,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910194816,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 9
+      },
+      "station": "مرزداران",
+      "title": "توسعه متروی تهران؛ ایستگاه مرزداران 26",
+      "category": "platform",
+      "caption": "سکو و نوار لبهٔ مسیر در مرزداران هنگام ساخت",
+      "captured": null,
+      "published": "2021-04-10",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سعید ربیعی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7270",
+      "url": "https://www.tehranpicture.ir/MediaServer/JRDB1y8qmmnA46aZpRbc56/194816_0_2021_4_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%b1%d8%b2%d8%af%d8%a7%d8%b1%d8%a7%d9%86-26.jpg",
+      "sha256": "12f20b9fd322aeb2701e9f765aa27daccc2bda3c8bd466c4b744d08fa12e3bc9",
+      "bytes": 115667,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910190817,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 17
+      },
+      "station": "میدان قیام",
+      "title": "توسعه متروی تهران؛ ایستگاه میدان قیام 27",
+      "category": "platform",
+      "caption": "تابلوی میدان قیام، قطار و نوار برجستهٔ سکو پیش از افتتاح",
+      "captured": null,
+      "published": "2021-03-03",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "مجتبی عرب زاده / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7134",
+      "url": "https://www.tehranpicture.ir/MediaServer/JaiEs1rVw2apAguEwB3rp3/190817_0_2021_3_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%db%8c%d8%af%d8%a7%d9%86-%d9%82%db%8c%d8%a7%d9%85-27.jpg",
+      "sha256": "5112e27910bcedab29e3e7721f5582907ae14b2709f5ce29c3a6fea6444f1e2e",
+      "bytes": 102037,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910190513,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 19
+      },
+      "station": "چهل تن دولاب",
+      "title": "توسعه متروی تهران؛ ایستگاه دولاب 1",
+      "category": "overview",
+      "caption": "سالن و گیت‌های دولاب در زمان ساخت",
+      "captured": null,
+      "published": "2021-03-02",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7131",
+      "url": "https://www.tehranpicture.ir/MediaServer/pMmdO59AVRWNiIRHGAAyf1/190513_0_2021_3_1200_540_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%af%d9%88%d9%84%d8%a7%d8%a8-1.jpg",
+      "sha256": "eb84c2bf81a80f4227b86681b490e55176eaa4f6149a33f52e017f187ee92cca",
+      "bytes": 121155,
+      "width": 1200,
+      "height": 540
+    },
+    {
+      "id": 910189691,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 8
+      },
+      "station": "یادگار امام(ره)",
+      "title": "توسعه متروی تهران؛ ایستگاه یادگار امام (ره) 2",
+      "category": "overview",
+      "caption": "نصب نوار برجسته در فضای داخلی یادگار امام هنگام ساخت",
+      "captured": null,
+      "published": "2021-02-23",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سعید ربیعی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7105",
+      "url": "https://www.tehranpicture.ir/MediaServer/pSfDiOxDNMozjjixgtPFp4/189691_0_2021_2_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%db%8c%d8%a7%d8%af%da%af%d8%a7%d8%b1-%d8%a7%d9%85%d8%a7%d9%85-%d8%b1%d9%87-2.jpg",
+      "sha256": "3259744db73b66593bb30110d49d16de6ae7ff1cd44d9c36fcd292946842935f",
+      "bytes": 109128,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910181981,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 21
+      },
+      "station": "امیرکبیر",
+      "title": "آیین افتتاح ایستگاه مترو امیر کبیر 14",
+      "category": "platform",
+      "caption": "تابلوی امیرکبیر و سکوی مقابل",
+      "captured": null,
+      "published": "2020-12-17",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "مجتبی عرب زاده / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/6835",
+      "url": "https://www.tehranpicture.ir/MediaServer/SyB3TDOqWYuaaVuI7DzoEB/181981_0_2020_12_1000_667_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%a7%d9%85%db%8c%d8%b1-%da%a9%d8%a8%db%8c%d8%b1-14.jpg",
+      "sha256": "9a6b097f7477a1be2099749de0965ea6eea2aaac3a367d70c6a61569343fea0a",
+      "bytes": 93991,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910164206,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 23
+      },
+      "station": "علی آباد",
+      "title": "ایستگاه مترو علی آباد 1",
+      "category": "overview",
+      "caption": "گیت‌های ورود و خروج علی‌آباد",
+      "captured": null,
+      "published": "2020-04-17",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "احمد آقاسیانی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/6163",
+      "url": "https://www.tehranpicture.ir/MediaServer/2NC6bjPMX2uDAurrmRqY43/164206_0_2020_4_1000_667_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%b9%d9%84%db%8c-%d8%a2%d8%a8%d8%a7%d8%af-1.jpg",
+      "sha256": "9fb53224375b4a155ac86f497b46dfd8ebff4873d03e40d88c0db221399dbe74",
+      "bytes": 130335,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910059946,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 2
+      },
+      "station": "شهید محلاتی",
+      "title": "افتتاح ایستگاه شهید محلاتی از خط ٣ مترو 16",
+      "category": "platform",
+      "caption": "تابلوی شهید محلاتی و صندلی‌های کنار سکو",
+      "captured": null,
+      "published": "2017-06-17",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/2332",
+      "url": "https://www.tehranpicture.ir/MediaServer/eiM7lMfpZVDAzfua1NxqyE/59946_0_2017_6_1000_665_0_jpg_0_0/%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%b4%d9%87%db%8c%d8%af-%d9%85%d8%ad%d9%84%d8%a7%d8%aa%db%8c-%d8%a7%d8%b2-%d8%ae%d8%b7-%d9%a3-%d9%85%d8%aa%d8%b1%d9%88-16.jpg",
+      "sha256": "e27ea37bc3ab9c8c1235045e411bae6053b3bc9f2c3b6668eed6fae3f4cd000f",
+      "bytes": 83038,
+      "width": 1000,
+      "height": 665
+    },
+    {
+      "id": 910237991,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 18
+      },
+      "station": "شهدای هفده شهریور",
+      "title": "ایستگاه متروی شهدای هفده شهریور 3",
+      "category": "overview",
+      "caption": "سالن گنبددار شهدای هفده شهریور",
+      "captured": null,
+      "published": "2022-06-12",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سبحان فرج ون / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/8728",
+      "url": "https://www.tehranpicture.ir/MediaServer/Sj4ntgLJtL9jgyNxG7qAE5/237991_0_2022_6_1440_879_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%b4%d9%87%d8%af%d8%a7%db%8c-%d9%87%d9%81%d8%af%d9%87-%d8%b4%d9%87%d8%b1%db%8c%d9%88%d8%b1-3.jpg",
+      "sha256": "24bb1bd21aeab1a8a3d66642509dcf9d1ed9ac1961496d7f8ea1097e3ef9d85f",
+      "bytes": 287328,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910221929,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 5
+      },
+      "station": "بوستان گفتگو",
+      "title": "توسعه متروی تهران؛ ایستگاه بوستان گفتگو 20",
+      "category": "overview",
+      "caption": "پلکان و پله‌برقی بوستان گفتگو در زمان ساخت",
+      "captured": null,
+      "published": "2022-01-24",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سعید ربیعی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/8169",
+      "url": "https://www.tehranpicture.ir/MediaServer/cCldX9BNUZADsnm5j4KWh0/221929_0_2022_1_1440_879_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%a8%d9%88%d8%b3%d8%aa%d8%a7%d9%86-%da%af%d9%81%d8%aa%da%af%d9%88-20.jpg",
+      "sha256": "c631512eef622c146389df0f82c268b9ff4cebf8e78379f7b68071f1b7931208",
+      "bytes": 203114,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910199983,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 10
+      },
+      "station": "شهرک آزمایش",
+      "title": "توسعه متروی تهران؛ ایستگاه شهرک آزمایش 23",
+      "category": "platform",
+      "caption": "لبهٔ سکو و مسیر ریل شهرک آزمایش در زمان ساخت",
+      "captured": null,
+      "published": "2021-06-14",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سعید ربیعی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7448",
+      "url": "https://www.tehranpicture.ir/MediaServer/hsSgWYBJs5YYHzEVtBn9k4/199983_0_2021_6_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%b4%d9%87%d8%b1%da%a9-%d8%a2%d8%b2%d9%85%d8%a7%db%8c%d8%b4-23.jpg",
+      "sha256": "02f4f92d2b0ab946eda424461464ad11b93551b723eb0bd405cee900ed54c45b",
+      "bytes": 91076,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910139715,
+      "lines": [
+        "1",
+        "7"
+      ],
+      "stops": {
+        "1": 19,
+        "7": 15
+      },
+      "station": "میدان محمدیه",
+      "title": "ایستگاه های جدید خط هفت قبل از افتتاح 27",
+      "category": "platform",
+      "caption": "تابلوی میدان محمدیه و قطار پیش از افتتاح بخش شرقی خط ۷",
+      "captured": null,
+      "published": "2019-08-25",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/5181",
+      "url": "https://www.tehranpicture.ir/MediaServer/WyTy22sXw70OGiVMKfRfb7/139715_0_2019_8_1000_665_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%87%d8%a7%db%8c-%d8%ac%d8%af%db%8c%d8%af-%d8%ae%d8%b7-%d9%87%d9%81%d8%aa-%d9%82%d8%a8%d9%84-%d8%a7%d8%b2-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-27.jpg",
+      "sha256": "4308fc2fc3d1d79d62a99d98808c83d5ad9add60323bd3905eab261c29356e42",
+      "bytes": 102469,
+      "width": 1000,
+      "height": 665
+    },
+    {
+      "id": 910046785,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 6
+      },
+      "station": "میدان هروی",
+      "title": "آیین افتتاح و بهره برداری از ایستگاه مترو هروی 19",
+      "category": "platform",
+      "caption": "قطار و تابلوی هروی هنگام افتتاح",
+      "captured": null,
+      "published": "2017-02-04",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/1788",
+      "url": "https://www.tehranpicture.ir/MediaServer/0739Xp84tdZN3WErvlhxK3/46785_0_2017_2_1000_665_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%88-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d9%87%d8%b1%d9%88%db%8c-19.jpg",
+      "sha256": "7196e0906d5770f044c2f47313d931eed1f0add88766b6c47faa007653a7a8a2",
+      "bytes": 101184,
+      "width": 1000,
+      "height": 665
+    },
+    {
+      "id": 910067337,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 4
+      },
+      "station": "نوبنیاد",
+      "title": "پایانه تاکسیرانی نوبنیاد 9",
+      "category": "street",
+      "caption": "سکو و سرپناه پایانهٔ تاکسی نوبنیاد در محدودهٔ میدان؛ ورودی مترو در قاب نیست",
+      "captured": null,
+      "published": "2017-09-04",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "ساناز دریایی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/2617",
+      "url": "https://www.tehranpicture.ir/MediaServer/HSVIA3zzHzwEKG4THTeTy7/67337_0_2017_9_1000_668_0_jpg_0_0/%d9%be%d8%a7%db%8c%d8%a7%d9%86%d9%87-%d8%aa%d8%a7%da%a9%d8%b3%db%8c%d8%b1%d8%a7%d9%86%db%8c-%d9%86%d9%88%d8%a8%d9%86%db%8c%d8%a7%d8%af-9.jpg",
+      "sha256": "f0001fa35a91145616c63da8d99e42a0b1d07411efedd83959f1826c5546511d",
+      "bytes": 105283,
+      "width": 1000,
+      "height": 668
+    },
+    {
+      "id": 910153929,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 16
+      },
+      "station": "مولوی",
+      "title": "آیین افتتاح ایستگاه مولوی 20",
+      "category": "entrance",
+      "caption": "تابلوی ورودی مولوی در مراسم عمومی افتتاح",
+      "captured": null,
+      "published": "2019-12-23",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/5741",
+      "url": "https://www.tehranpicture.ir/MediaServer/OIKQHa43trFl4o8mXj7US2/153929_0_2019_12_1000_665_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d9%88%d9%84%d9%88%db%8c-20.jpg",
+      "sha256": "54dfad68d1e45492c54624670a85a8dac68c07b4e9349d15902a7629255a432c",
+      "bytes": 126606,
+      "width": 1000,
+      "height": 665
+    },
+    {
+      "id": 910074756,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 26
+      },
+      "station": "شهدای دولت آباد",
+      "title": "بازدید شهردار تهران از خطوط 6 و 7 مترو و ایستگاه دولت آباد 1",
+      "category": "entrance",
+      "caption": "نمای ورودی دولت‌آباد در بازدید عمومی پیش از افتتاح",
+      "captured": null,
+      "published": "2017-12-19",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "وحید شیخی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/2877",
+      "url": "https://www.tehranpicture.ir/MediaServer/j6TfJUILacpMLkeKymdmK5/74756_0_2017_12_1000_667_0_jpg_0_0/%d8%a8%d8%a7%d8%b2%d8%af%db%8c%d8%af-%d8%b4%d9%87%d8%b1%d8%af%d8%a7%d8%b1-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%d8%b2-%d8%ae%d8%b7%d9%88%d8%b7-6-%d9%88-7-%d9%85%d8%aa%d8%b1%d9%88-%d9%88-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%af%d9%88%d9%84%d8%aa-%d8%a2%d8%a8%d8%a7%d8%af-1.jpg",
+      "sha256": "d4693c850141d539dc10a6953788a1869ed75f9e36a5464898be009d93353ff2",
+      "bytes": 163736,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910033843,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 9
+      },
+      "station": "شهید صیاد شیرازی",
+      "title": "آیین افتتاح و بهره برداری از ایستگاه مترو شهید صیاد شیرازی 7",
+      "category": "platform",
+      "caption": "تابلو و لبهٔ سکوی شهید صیاد شیرازی هنگام افتتاح",
+      "captured": null,
+      "published": "2016-11-07",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "امیر حدیدی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/1308",
+      "url": "https://www.tehranpicture.ir/MediaServer/uETarS27V5f6tBeiSyIf43/33843_0_2016_11_1000_667_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%88-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%b4%d9%87%db%8c%d8%af-%d8%b5%db%8c%d8%a7%d8%af-%d8%b4%db%8c%d8%b1%d8%a7%d8%b2%db%8c-7.jpg",
+      "sha256": "3633712c4a546c3968b88184aee8f0a80c4027a52c0347a712f57fa5a19fadc3",
+      "bytes": 157671,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910184822,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 11
+      },
+      "station": "کمیل",
+      "title": "توسعه متروی تهران؛ ورودی شرقی مترو کمیل 1",
+      "category": "entrance",
+      "caption": "سایبان و فضای جلوی ورودی شرقی کمیل",
+      "captured": null,
+      "published": "2021-01-16",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "علی عارفی فرد / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/6942",
+      "url": "https://www.tehranpicture.ir/MediaServer/rcKuC1kplaHXnYrBof4T83/184822_0_2021_1_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d9%88%d8%b1%d9%88%d8%af%db%8c-%d8%b4%d8%b1%d9%82%db%8c-%d9%85%d8%aa%d8%b1%d9%88-%da%a9%d9%85%db%8c%d9%84-1.jpg",
+      "sha256": "3434fea04d74c4ce65c10aeee5f2401531432714b0590b5cbec3166142f9b8ae",
+      "bytes": 142342,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 921962992,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 3
+      },
+      "station": "میدان صنعت",
+      "title": "آماده سازی ایستگاه مترو صنعت (1)",
+      "category": "entrance",
+      "caption": "ورودی میدان صنعت پیش از پایان ساخت",
+      "captured": null,
+      "published": "2019-03-06",
+      "date_basis": "publication",
+      "source": "Tasnim News Agency",
+      "credit": "Masoud Shahrestani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tasnimnews.ir/fa/media/1397/12/15/1962992/%D8%A2%D9%85%D8%A7%D8%AF%D9%87-%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D8%B5%D9%86%D8%B9%D8%AA",
+      "url": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1397/12/15/1397121515230788816834644.jpg",
+      "sha256": "53538f1423f6228e12ed25a055da9ded655c3d446858cf484d4ca3f12b144813",
+      "bytes": 350231,
+      "width": 800,
+      "height": 557
+    },
+    {
+      "id": 920911573,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 24
+      },
+      "station": "نعمت آباد",
+      "title": "افتتاح ایستگاه مترو نعمت آباد از خط 3 مترو تهران (1)",
+      "category": "entrance",
+      "caption": "ورودی و تابلوی نعمت‌آباد در افتتاحیه",
+      "captured": null,
+      "published": "2015-11-09",
+      "date_basis": "publication",
+      "source": "Tasnim News Agency",
+      "credit": "Mahmood Hosseini / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tasnimnews.ir/fa/media/1394/08/18/911573/%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%86%D8%B9%D9%85%D8%AA-%D8%A2%D8%A8%D8%A7%D8%AF-%D8%A7%D8%B2-%D8%AE%D8%B7-3-%D9%85%D8%AA%D8%B1%D9%88-%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
+      "url": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1394/08/18/139408181332243916480334.jpg",
+      "sha256": "2133b7e496268e25dee8125246d1add3886069d3d67840284ee6dd54b7091030",
+      "bytes": 135992,
+      "width": 800,
+      "height": 557
+    },
+    {
+      "id": 920845756,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 1
+      },
+      "station": "قائم",
+      "title": "مراحل آماده سازی طولانی ترین خط متروی خاورمیانه (1)",
+      "category": "platform",
+      "caption": "تابلوی ایستگاه قائم پیش از اتمام کار",
+      "captured": null,
+      "published": "2015-08-31",
+      "date_basis": "publication",
+      "source": "Tasnim News Agency",
+      "credit": "Foad Ashtari / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tasnimnews.ir/fa/media/1394/06/09/845756/%D9%85%D8%B1%D8%A7%D8%AD%D9%84-%D8%A2%D9%85%D8%A7%D8%AF%D9%87-%D8%B3%D8%A7%D8%B2%DB%8C-%D8%B7%D9%88%D9%84%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%DB%8C%D9%86-%D8%AE%D8%B7-%D9%85%D8%AA%D8%B1%D9%88%DB%8C-%D8%AE%D8%A7%D9%88%D8%B1%D9%85%DB%8C%D8%A7%D9%86%D9%87",
+      "url": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1394/06/09/139406091540574915999834.jpg",
+      "sha256": "3e71a6299ab6c3dd1f877457281a296ec6764267fdc2f08337abb282b2614836",
+      "bytes": 145471,
+      "width": 800,
+      "height": 557
+    },
+    {
+      "id": 921775457,
+      "lines": [
+        "3",
+        "7"
+      ],
+      "stops": {
+        "3": 18,
+        "7": 14
+      },
+      "station": "مهدیه",
+      "title": "بازگشایی بخش میانی خط 7 مترو تهران (1)",
+      "category": "entrance",
+      "caption": "ورودی مشترک مهدیه در مراسم عمومی بازگشایی",
+      "captured": null,
+      "published": "2018-07-14",
+      "date_basis": "publication",
+      "source": "Tasnim News Agency",
+      "credit": "M.Hasan Aslani / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tasnimnews.ir/fa/media/1397/04/23/1775457/%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%A7%DB%8C%DB%8C-%D8%A8%D8%AE%D8%B4-%D9%85%DB%8C%D8%A7%D9%86%DB%8C-%D8%AE%D8%B7-7-%D9%85%D8%AA%D8%B1%D9%88-%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
+      "url": "https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/1397/04/23/1397042311310161314734844.jpg",
+      "sha256": "8370f9b6b358d99e4eb80ec62f0dfc5d340a539ff09876f864360740b7e79922",
+      "bytes": 128801,
+      "width": 800,
+      "height": 557
+    },
+    {
+      "id": 936001774,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 22
+      },
+      "station": "ورزشگاه تختی",
+      "title": "ایستگاه متروی ورزشگاه تختی در آستانه بهره برداری (6001774)",
+      "category": "overview",
+      "caption": "گذرگاه داخلی تختی و نوار برجسته کنار دیوار پیش از افتتاح",
+      "captured": null,
+      "published": "2026-04-26",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Mohsen Abolghasem / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6812094/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88%DB%8C-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%AA%DB%8C",
+      "url": "https://media.mehrnews.com/d/2026/04/26/4/6001774.jpg?ts=1777214834938",
+      "sha256": "d2f5c6dc46c6fd019ef8b642522b52fa4f68544ef2dd5dd2e2b6697fdfae44e2",
+      "bytes": 188687,
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "id": 935867237,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 18
+      },
+      "station": "سرباز وطن",
+      "title": "آیین بهره برداری از ایستگاه مترو سرباز وطن (5867237)",
+      "category": "platform",
+      "caption": "تابلوی سرباز وطن و نوار برجستهٔ سکو در گزارش افتتاح ایستگاه",
+      "captured": null,
+      "published": "2026-01-13",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Foad Ashtari / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6720925/%D8%A2%DB%8C%DB%8C%D9%86-%D8%A8%D9%87%D8%B1%D9%87-%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%D8%A7%D8%B2-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2-%D9%88%D8%B7%D9%86",
+      "url": "https://media.mehrnews.com/d/2026/01/13/4/5867237.jpg?ts=1768309971876",
+      "sha256": "aad5d17d83e744e941f0fd770f2287f78a407b9fdd27b0ad215c8ea7d5622dda",
+      "bytes": 258519,
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "id": 936020804,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 22
+      },
+      "station": "ورزشگاه تختی",
+      "title": "افتتاح ایستگاه مترو ورزشگاه تختی (6020804)",
+      "category": "entrance",
+      "caption": "ورودی خیابانی ورزشگاه تختی و نوار برجستهٔ روی پیاده‌رو در گزارش افتتاح ایستگاه",
+      "captured": null,
+      "published": "2026-05-12",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Soheil Sahranavard / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6828088/%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%AA%DB%8C",
+      "url": "https://media.mehrnews.com/d/2026/05/12/4/6020804.jpg?ts=1778598307685",
+      "sha256": "aeb512c417238b6f1b3885a3a9537da85a41d0874cb623767c0288f114fb6955",
+      "bytes": 207176,
+      "width": 1280,
+      "height": 853
+    }
+  ]
+}

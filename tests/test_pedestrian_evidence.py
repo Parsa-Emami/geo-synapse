@@ -33,12 +33,33 @@ class Evidence(unittest.TestCase):
             self.assertTrue(row['credit'].strip())
             self.assertTrue(row['caption'].strip())
             self.assertRegex(row['sha256'], '^[a-f0-9]{64}$')
-            self.assertLessEqual(date.fromisoformat(row['captured']), date(2026, 12, 29))
-            self.assertIn(row['date_basis'], ('exif', 'source'))
-            self.assertTrue(row['page'].startswith('https://commons.wikimedia.org/'))
-            self.assertTrue(row['license_url'].startswith('https://creativecommons.org/'))
-            self.assertIn(urlsplit(row['url']).hostname, {'upload.wikimedia.org', 'thumb.wikimedia.org'})
-            self.assertIn(row['license'], {'CC0', 'CC BY-SA 3.0', 'CC BY-SA 4.0', 'CC BY 4.0'})
+            if row['date_basis'] == 'publication':
+                self.assertIsNone(row['captured'])
+                self.assertLessEqual(date.fromisoformat(row['published']), date(2026, 12, 29))
+            else:
+                self.assertLessEqual(date.fromisoformat(row['captured']), date(2026, 12, 29))
+                self.assertIn(row['date_basis'], ('exif', 'source', 'event'))
+            if row.get('source') == 'Mehr News Agency':
+                self.assertTrue(row['page'].startswith('https://www.mehrnews.com/photo/'))
+                self.assertTrue(row['url'].startswith('https://media.mehrnews.com/d/'))
+                self.assertEqual(row['license'], 'CC BY 4.0')
+            elif row.get('source') == 'Tasnim News Agency':
+                self.assertTrue(row['page'].startswith('https://www.tasnimnews.ir/fa/media/'))
+                self.assertTrue(row['url'].startswith('https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/'))
+                self.assertEqual(row['license'], 'CC BY 4.0')
+            elif row.get('source') == 'Tehran Picture Agency':
+                self.assertTrue(row['page'].startswith('https://www.tehranpicture.ir/fa/album/'))
+                self.assertTrue(row['url'].startswith('https://www.tehranpicture.ir/MediaServer/'))
+                self.assertEqual(row['license'], 'CC BY 4.0')
+            else:
+                self.assertTrue(row['page'].startswith('https://commons.wikimedia.org/'))
+                self.assertIn(urlsplit(row['url']).hostname, {'upload.wikimedia.org', 'thumb.wikimedia.org'})
+            if row['license'] == 'Attribution':
+                self.assertEqual(row['license_url'], 'https://commons.wikimedia.org/wiki/Template:Attribution_only_license')
+            else:
+                self.assertTrue(row['license_url'].startswith('https://creativecommons.org/'))
+                self.assertIn(row['license'], {'CC0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0',
+                                               'CC BY 3.0', 'CC BY 4.0'})
             seen.update(row['lines'])
             if not row['lines']:
                 self.assertEqual(row['category'], 'street')
@@ -48,21 +69,27 @@ class Evidence(unittest.TestCase):
                 self.assertFalse(image.getexif())
                 self.assertTrue(image.width <= 720 and image.height <= 540)
                 image.load()
-        self.assertEqual(len(ids), 34)
+        extra = json.loads((DATA / 'metro-extra.json').read_bytes())['photos']
+        self.assertGreaterEqual(len(extra), 49)
+        self.assertEqual(len(ids), 34 + len(extra))
         self.assertEqual(lines, seen)
         self.assertEqual({p.name for p in (ROOT / 'web/public/evidence').iterdir()},
                          {f'{i}.webp' for i in ids})
 
     def test_raster_runs_round_trip_to_published_measurements(self):
         runs = json.loads((DATA / 'route-runs.json').read_bytes())
-        for photo in json.loads((DATA / 'route-results.json').read_bytes())['photos']:
+        report = json.loads((DATA / 'route-results.json').read_bytes())
+        border = report['borderPixels']
+        for photo in report['photos']:
             triples = runs.pop(str(photo['id']))
             self.assertEqual(len(triples) % 3, 0)
+            self.assertEqual(bool(triples), bool(photo['crackPixels']))
+            self.assertEqual(photo['reason'] is None, photo['crackPixels'] is not None)
             previous = (-1, 0)
             for y, x, n in zip(triples[::3], triples[1::3], triples[2::3], strict=True):
-                self.assertGreaterEqual((y, x), previous)
-                self.assertTrue(photo['height']//2 <= y < photo['height'])
-                self.assertTrue(0 <= x < x+n <= photo['width'])
+                self.assertGreater((y, x), previous)
+                self.assertTrue((photo['height'] + 1)//2 <= y < photo['height'] - border)
+                self.assertTrue(border <= x < x+n <= photo['width'] - border)
                 previous = (y, x+n)
             self.assertEqual(sum(triples[2::3]), photo['crackPixels'] or 0)
         self.assertFalse(runs)

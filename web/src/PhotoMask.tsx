@@ -7,6 +7,18 @@ import { docs, fa } from './data'
 // Post-screen review of specific public frames. Keep raw predictions inspectable
 // as failure cases, separate from the quantitative, labeled test set.
 const unsuitable: Record<number,string> = {
+  102288993: 'نور شدید جزئیات سنگ‌فرش را در محل نشانه‌ها پوشانده است.',
+  10471259: 'چند نشانه روی مرز سایه‌ها و لبهٔ پله افتاده‌اند.',
+  147823582: 'بخشی از نشانه‌ها الگوی تکراری سنگ‌فرش را دنبال می‌کنند.',
+  130026677: 'خطوط نارنجی با شبکهٔ درزهای منظم کف هم‌راستا هستند.',
+  130026681: 'نور کم است و چند نشانه روی نوار برجسته و درز کف دیده می‌شوند.',
+  140030863: 'خط‌های کوتاه با درزهای تکرارشوندهٔ کف هم‌راستا هستند.',
+  34822675: 'سایهٔ عابر و شیار مستقیم کنار مسیر علامت خورده‌اند.',
+  77052856: 'مدل لبهٔ شیب‌راهه و سایهٔ روی کف را هم علامت زده است.',
+  147821733: 'بیشتر نشانه‌ها در امتداد درزهای منظم کف هستند.',
+  92368095: 'نشانه‌ها عمدتاً روی مرز آستانهٔ ورودی قرار دارند.',
+  47148237: 'طرح سنگ‌فرش و حاشیهٔ مسیر برجسته با نشانه‌ها هم‌پوشانی دارند.',
+  97408995: 'برخی نشانه‌ها روی حاشیهٔ باغچه دیده می‌شوند.',
   203148109: 'آب، تنهٔ درخت و جدول در ناحیهٔ علامت‌گذاری‌شده دیده می‌شوند.',
   203148111: 'آب‌گرفتگی مانع دیدن کف مسیر است.',
   203148118: 'درخت و جریان آب جزئیات کف را پوشانده‌اند.',
@@ -23,6 +35,19 @@ function Mask({ row }: { row:Result }) {
       if (!active) return
       const ctx = ref.current!.getContext('2d')!
       const bars = (runs as Record<string,number[]>)[String(row.id)]
+      if (!bars || bars.length % 3) throw new Error('Missing or truncated candidate mask')
+      const border = screens.borderPixels
+      let total = 0, lastY = -1, lastEnd = 0
+      for (let i=0; i<bars.length; i+=3) {
+        const y = bars[i], x = bars[i+1], n = bars[i+2]
+        if (!Number.isInteger(y) || !Number.isInteger(x) || !Number.isInteger(n) ||
+            y < row.height/2 || y >= row.height-border || x < border || n < 1 || x+n > row.width-border ||
+            y < lastY || (y === lastY && x <= lastEnd)) throw new Error('Misaligned candidate mask')
+        total += n
+        lastY = y
+        lastEnd = x+n
+      }
+      if (total !== row.crackPixels) throw new Error('Mismatched candidate count')
       ctx.clearRect(0,0,row.width,row.height)
       ctx.fillStyle = '#ff751b'
       for (let i=0; i<bars.length; i+=3) ctx.fillRect(bars[i+1],bars[i],bars[i+2],1)
@@ -42,7 +67,7 @@ export default function PhotoMask({ id, caption }: { id:number; caption:string }
   const dialog = useRef<HTMLDialogElement>(null)
   const image = <div className="rail-image">
     <img alt={caption} src={'./evidence/'+id+'.webp'} />
-    {marked && row && <Mask row={row}/>}
+    {marked && row && !!row.crackPixels && <Mask row={row}/>}
   </div>
   const check = row && <div className="rail-check">
     {warning && <p className="rail-warning">برای تشخیص ترک مناسب نیست. {warning}</p>}
@@ -51,7 +76,9 @@ export default function PhotoMask({ id, caption }: { id:number; caption:string }
     </button> : <b>{row.crackPixels === 0 ? 'نشانه‌ای در محدوده پیدا نشد' : 'شواهد تصویری ناکافی'}</b>}
     <p>{warning ? 'این لایه فقط برای دیدن خطای احتمالی مدل است.' : <>
       مدل {fa(row.sidewalkPercent,1)}٪ از قاب را پیاده‌رو تشخیص داد.
-      {row.crackPixels != null && ' در بخش داخلیِ بررسی‌شده '+fa(row.crackPixels)+' پیکسل مشکوک است.'}
+      {row.reason === 'insufficient-sidewalk' && ' پس از حذف حاشیه‌ها، سطح کافی برای بررسی ترک باقی نماند.'}
+      {row.crackPixels === 0 && ' نتیجهٔ صفر به معنی سلامت مسیر نیست.'}
+      {!!row.crackPixels && ' در بخش داخلیِ بررسی‌شده '+fa(row.crackPixels)+' پیکسل مشکوک است. تأیید میدانی لازم است.'}
       {' '}آب، سایه و درز کاشی می‌توانند نتیجه را تغییر دهند.</>} <a href={docs+'ROUTE_EVIDENCE.md'} target="_blank" rel="noreferrer">روش و خطاها</a></p>
   </div>
   return <>

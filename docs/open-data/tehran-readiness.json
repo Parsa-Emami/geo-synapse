@@ -1,0 +1,844 @@
+{
+  "schema": "tehran-readiness-v1",
+  "scope": "public_stop_snapshots_only",
+  "evidence_date": "2026-12-27",
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+  "station_sources": [
+    "https://github.com/mostafa-kheibary/tehran-metro-data/tree/28090ddc1f93e1ff381187d53fa837fe49996d34",
+    "https://github.com/mosayeb-a/tehran-bus-data/tree/41e970fd2ede9d9be55d99b84cf363dd36aa06a0"
+  ],
+  "candidates_sha256": "6466f878401d4c83beef59d6457795ad9bbfb3714cd7569624f14d0ac63b7708",
+  "technical_views_sha256": "52ecbe052496110796c7f1c918d337f03e9577c84034e5ba7759d4f331fd7eb3",
+  "min_supported_points": 20,
+  "totals": {
+    "stations": 10,
+    "origin_checks": 17,
+    "stations_with_mapped_origin": 2,
+    "field_verified": 0,
+    "technical_views": 5,
+    "accepted_main_views": 0,
+    "independent_units": 0
+  },
+  "stations": [
+    {
+      "station": "brt-6e7454a476ec3fef",
+      "name_fa": "خاوران",
+      "mode": "brt",
+      "snapshot_sha256": "e3c886608ef7db658d153a19865297c344129116ca9cddb57121eb64eed9e7c9",
+      "origins": [
+        {
+          "node": "4958178121",
+          "ref": "5424",
+          "lat": 35.6597203,
+          "lon": 51.4611836,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 113.5,
+          "line_lat": 35.6606214,
+          "line_lon": 51.4617739
+        },
+        {
+          "node": "14020730544",
+          "ref": "5430",
+          "lat": 35.6597261,
+          "lon": 51.4611654,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 113.7,
+          "line_lat": 35.6606214,
+          "line_lon": 51.4617739
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "brt-818519d277c93c65",
+      "name_fa": "مترو نعمت آباد",
+      "mode": "brt",
+      "snapshot_sha256": "23a602316a424e3ff0794e7651119e378db563a08e0ae1f82130ba933b1190bf",
+      "origins": [
+        {
+          "node": "8632688921",
+          "ref": "6804",
+          "lat": 35.6335199,
+          "lon": 51.3459822,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 61.3,
+          "line_lat": 35.6338349,
+          "line_lon": 51.3465385
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "brt-9b60e33f68cb0114",
+      "name_fa": "متروصادقیه",
+      "mode": "brt",
+      "snapshot_sha256": "dc01029551f9cdd68776615f565b1cd855a197098a20b6a66f64708593ed2a54",
+      "origins": [
+        {
+          "node": "14015265414",
+          "ref": "2107",
+          "lat": 35.7157158,
+          "lon": 51.3359235,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 0.8,
+          "line_lat": 35.7157164,
+          "line_lon": 51.3359151
+        },
+        {
+          "node": "5783278065",
+          "ref": "2108",
+          "lat": 35.7156968,
+          "lon": 51.335913,
+          "membership": true,
+          "shared_node": true,
+          "mapped_origin": true,
+          "check": "verify_crossing_and_side",
+          "offset_m": 0.0,
+          "line_lat": 35.7156968,
+          "line_lon": 51.335913
+        }
+      ],
+      "mapped_origins": 1,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": 186.7,
+          "touches_boundary": false,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": 395.6,
+          "touches_boundary": false,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "brt-acfb10ab27087d51",
+      "name_fa": "پایانه آزادی",
+      "mode": "brt",
+      "snapshot_sha256": "fb17fa1f25bb6f69da411f37c4db45e243167cd7f195ea1a3e15915e9df95a28",
+      "origins": [
+        {
+          "node": "14015617048",
+          "ref": "2942",
+          "lat": 35.7016101,
+          "lon": 51.3331357,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 49.9,
+          "line_lat": 35.7012371,
+          "line_lon": 51.3334424
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 2,
+      "technical_with_gps": 2,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "brt-dcfbc4439436e371",
+      "name_fa": "گلشن غربی",
+      "mode": "brt",
+      "snapshot_sha256": "356989e82836b41273b815759752ee037bd662f9b88b5bffebb50d2d57915603",
+      "origins": [
+        {
+          "node": "4467010289",
+          "ref": "1082",
+          "lat": 35.7916793,
+          "lon": 51.4914009,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 203.4,
+          "line_lat": 35.7899671,
+          "line_lon": 51.4906085
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "metro-0cfa739755c16068",
+      "name_fa": "شهید همت",
+      "mode": "metro",
+      "snapshot_sha256": "0d7e37187681eacaa61e7420874806ffabfb9055b8f54e67023fc65c3b7c7f0d",
+      "origins": [
+        {
+          "node": "12037680563",
+          "ref": "",
+          "lat": 35.7495816,
+          "lon": 51.425923,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 3.2,
+          "line_lat": 35.7495716,
+          "line_lon": 51.4259566
+        },
+        {
+          "node": "4483402991",
+          "ref": "",
+          "lat": 35.7480921,
+          "lon": 51.4259949,
+          "membership": true,
+          "shared_node": true,
+          "mapped_origin": true,
+          "check": "verify_crossing_and_side",
+          "offset_m": 0.0,
+          "line_lat": 35.7480921,
+          "line_lon": 51.4259949
+        }
+      ],
+      "mapped_origins": 1,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": 144.4,
+          "touches_boundary": false,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": 322.9,
+          "touches_boundary": false,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 1,
+      "technical_with_gps": 1,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "metro-1fe717ee2f9dc3f3",
+      "name_fa": "دکتر شریعتی",
+      "mode": "metro",
+      "snapshot_sha256": "be5debf641bdca54b9d0a7f1ee74ffcb725b125e642a4b53df1f6a848dd15243",
+      "origins": [
+        {
+          "node": "4174126193",
+          "ref": "",
+          "lat": 35.762671,
+          "lon": 51.4442459,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 63.5,
+          "line_lat": 35.7632424,
+          "line_lon": 51.4442317
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "metro-63d4c1ec90a89b2f",
+      "name_fa": "آهنگ",
+      "mode": "metro",
+      "snapshot_sha256": "e660358dc2e27d34193ff3fb1f9225d2ec85daca08ab6eef1366ee280b00911d",
+      "origins": [
+        {
+          "node": "9266851430",
+          "ref": "",
+          "lat": 35.6693123,
+          "lon": 51.4737026,
+          "membership": false,
+          "shared_node": true,
+          "mapped_origin": false,
+          "check": "verify_membership",
+          "offset_m": 0.0,
+          "line_lat": 35.6693123,
+          "line_lon": 51.4737026
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNRESOLVED_MEMBERSHIP",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "metro-c6e46f6898049f0e",
+      "name_fa": "برج میلاد",
+      "mode": "metro",
+      "snapshot_sha256": "3b92baab2511d688afa4977d167078e082c2e268dbb6db1a3065fabaf823b8b1",
+      "origins": [
+        {
+          "node": "11491058642",
+          "ref": "",
+          "lat": 35.7468094,
+          "lon": 51.3788599,
+          "membership": false,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "verify_membership",
+          "offset_m": 298.8,
+          "line_lat": 35.7494961,
+          "line_lon": 51.3787768
+        },
+        {
+          "node": "4532784208",
+          "ref": "",
+          "lat": 35.7477395,
+          "lon": 51.3782405,
+          "membership": false,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "verify_membership",
+          "offset_m": 201.2,
+          "line_lat": 35.7494961,
+          "line_lon": 51.3787768
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 0,
+      "technical_with_gps": 0,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNRESOLVED_MEMBERSHIP",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    },
+    {
+      "station": "metro-f3167aa56c75676f",
+      "name_fa": "پانزده خرداد",
+      "mode": "metro",
+      "snapshot_sha256": "48eb766c04929104a752d66aa0e169421563ee67932099fae3216353566721f0",
+      "origins": [
+        {
+          "node": "13202803745",
+          "ref": "",
+          "lat": 35.6781956,
+          "lon": 51.4175592,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 14.7,
+          "line_lat": 35.6780671,
+          "line_lon": 51.4175196
+        },
+        {
+          "node": "8507749864",
+          "ref": "",
+          "lat": 35.6783006,
+          "lon": 51.4160729,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 77.5,
+          "line_lat": 35.6782331,
+          "line_lon": 51.4169274
+        },
+        {
+          "node": "8614032470",
+          "ref": "",
+          "lat": 35.6780139,
+          "lon": 51.4174884,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 6.4,
+          "line_lat": 35.6780699,
+          "line_lon": 51.4175057
+        },
+        {
+          "node": "9105930293",
+          "ref": "",
+          "lat": 35.6779303,
+          "lon": 51.4184896,
+          "membership": true,
+          "shared_node": false,
+          "mapped_origin": false,
+          "check": "trace_connection",
+          "offset_m": 6.1,
+          "line_lat": 35.6778764,
+          "line_lon": 51.4184742
+        }
+      ],
+      "mapped_origins": 0,
+      "field_verified": false,
+      "scopes": [
+        {
+          "radius_m": 100,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        },
+        {
+          "radius_m": 200,
+          "mapped_reachable_m": null,
+          "touches_boundary": null,
+          "reviewed_coverage": null
+        }
+      ],
+      "technical_views": 2,
+      "technical_with_gps": 1,
+      "accepted_main_views": 0,
+      "independent_units": 0,
+      "spatial": {
+        "status": "NO_INFERENCE",
+        "radii": [
+          {
+            "radius_m": 100,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 150,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          },
+          {
+            "radius_m": 200,
+            "status": "INSUFFICIENT_DATA",
+            "supported": null
+          }
+        ],
+        "resolution_sufficient": null
+      },
+      "blockers": [
+        "NO_MAPPED_ORIGIN",
+        "UNLINKED_ENTRANCE_OR_PLATFORM",
+        "ORIGIN_NOT_FIELD_VERIFIED",
+        "NETWORK_SCOPE_UNREVIEWED",
+        "NO_MAIN_COHORT",
+        "NO_RATED_INTERVALS",
+        "INSUFFICIENT_DATA"
+      ],
+      "p3": "BLOCKED",
+      "p4": "BLOCKED"
+    }
+  ]
+}

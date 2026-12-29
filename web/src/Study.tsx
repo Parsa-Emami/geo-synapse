@@ -4,6 +4,8 @@ import { ArrowUpLeft, ChartNoAxesColumn, Download, Images, Route, Scale, Users, 
 import { get, docs, fa } from './data'
 import { type Key, type Level, LEVELS } from './report'
 import { paired } from './paired'
+import readiness from '../../docs/open-data/tehran-readiness.json'
+import visits from '../../docs/open-data/tehran-visits.csv?url&no-inline'
 import './study.css'
 
 const attributes = {
@@ -618,11 +620,60 @@ function TehranPanel({ data: t, names }: { data: Tehran; names: Names }) {
   )
 }
 
+function StopReadiness({ station, radius }: { station: Station; radius: 100 | 200 }) {
+  const stop = readiness.stations.find((s) => s.station === station.station)
+  const scope = stop?.scopes.find((s) => s.radius_m === radius)
+  if (!stop || !scope || scope.mapped_reachable_m !== station[`reachable_${radius}m`])
+    return <p role="alert">گزارش بازدید با نسخهٔ شبکه هم‌خوانی ندارد.</p>
+  return (
+    <div data-testid="stop-readiness" aria-live="polite" aria-atomic="true">
+      <div className="study-stop-metrics">
+        <div><strong>{fa(stop.mapped_origins)} از {fa(stop.origins.length)}</strong><small>مبدأ متصل روی نقشه</small></div>
+        <div><strong>{fa(stop.technical_views)}</strong><small>عکس آزمون فنی</small></div>
+        <div><strong>{fa(stop.accepted_main_views)}</strong><small>عکس مطالعهٔ اصلی</small></div>
+      </div>
+      <p>
+        در فاصلهٔ شبکه‌ای {fa(radius)} متر، طول متصل{' '}
+        {scope.mapped_reachable_m == null ? 'نامعلوم است.' : `${fa(scope.mapped_reachable_m, 1)} متر است.`}
+        {' '}فاصله‌های زیر مستقیم و تا نزدیک‌ترین خط ثبت‌شده‌اند. نزدیکی به خط، اتصال یا امکان عبور را ثابت نمی‌کند.
+      </p>
+      <ul className="study-stop-list">
+        {stop.origins.map((o, i) => (
+          <li key={o.node} data-origin={o.node}>
+            <div>
+              <a href={`https://www.openstreetmap.org/node/${o.node}`} target="_blank" rel="noreferrer">
+                {o.ref ? `سکوی ${fa(Number(o.ref))}` : `ورودی ${fa(i + 1)}`} <ArrowUpLeft aria-hidden size={14} />
+              </a>
+              <b className={o.mapped_origin ? 'aqua' : 'gold'}>
+                {o.mapped_origin ? 'گره متصل' : o.shared_node ? 'گره مشترک' : `${fa(o.offset_m, 1)} متر تا خط`}
+              </b>
+            </div>
+            <small>
+              {!o.membership
+                ? 'انتساب این ورودی به ایستگاه باید بررسی شود.'
+                : o.mapped_origin
+                  ? 'جهت دسترسی، ضلع و گذرگاه را در محل بررسی کنید.'
+                  : 'گره مشترک پیدا نشد. مسیر واقعی اتصال را در محل بررسی کنید.'}
+            </small>
+          </li>
+        ))}
+      </ul>
+      <strong className="gold">تأیید میدانی ثبت نشده است</strong>
+      <small>
+        عکس‌های آزمون فنی، برداشت اصلی محسوب نمی‌شوند. برای بررسی خوشه‌ها دست‌کم{' '}
+        {fa(readiness.min_supported_points)} نقطهٔ امتیازدار با همسایه لازم است. برای این ایستگاه
+        {' '}{fa(stop.independent_units)} واحد مستقل ثبت شده و کیفیت مسیر نامشخص است.
+      </small>
+    </div>
+  )
+}
+
 function Stations({ rows }: { rows: Station[] }) {
   const [distance, setDistance] = useState<100 | 200>(200)
   const linked = rows.filter((r) => r.reachable_200m !== null).length
+  const [selected, setSelected] = useState(() => rows.find((s) => s.reachable_200m !== null) ?? rows[0])
   return (
-    <div className="research-grid">
+    <div className="research-grid study-stations">
       <section className="sheet">
         <h2>
           <Route />
@@ -648,8 +699,17 @@ function Stations({ rows }: { rows: Station[] }) {
             {rows.map((s) => {
               const v = s[`reachable_${distance}m`]
               return (
-                <tr key={s.station}>
-                  <th scope="row">{s.name}</th>
+                <tr key={s.station} className={selected === s ? 'is-selected' : ''}>
+                  <th scope="row">
+                    <button className="study-stop-button" data-stop={s.station} aria-pressed={selected === s}
+                      aria-controls="stop-detail" onClick={() => {
+                        setSelected(s)
+                        if (window.matchMedia('(max-width: 960px)').matches)
+                          document.getElementById('stop-detail')?.focus()
+                      }}>
+                      {s.name}
+                    </button>
+                  </th>
                   <td>{fa(s.mapped_m, 1)}</td>
                   <td className={v == null ? 'unknown' : 'aqua'}>{v == null ? 'نامعلوم' : fa(v, 1)}</td>
                 </tr>
@@ -662,20 +722,23 @@ function Stations({ rows }: { rows: Station[] }) {
             © OpenStreetMap contributors · ODbL 1.0
           </a>
         </small>
-      </section>
-      <section className="sheet">
-        <h2>
-          اتصال ثبت‌شده در {fa(linked)} از {fa(rows.length)} برش
-        </h2>
         <p>
-          مبدأ معتبر باید روی شبکهٔ پیاده قرار بگیرد. برای ردیف‌های نامعلوم، مبدأ متصل شناسایی نشد. ممکن است
-          مسیر واقعی وجود داشته باشد. این جدول دربارهٔ کیفیت، ایمنی یا امکان عبور در محل داوری نمی‌کند.
-        </p>
-        <p>
-          طول بخش‌های چند شاخه با هم جمع می‌شود و می‌تواند از فاصلهٔ انتخابی بیشتر باشد. برای نقشهٔ کیفیت هنوز
-          به بررسی محل، انتساب قاب‌ها به بازهٔ مسیر و ارزیابی انسانی مستقل نیاز داریم.
+          در {fa(linked)} از {fa(rows.length)} برش مبدأ متصل پیدا شد. مجموع طول چند شاخه می‌تواند از فاصلهٔ
+          انتخابی بیشتر باشد. برای دیدن موارد بازدید، نام ایستگاه را انتخاب کنید.
         </p>
         {reference('STATION_PROFILES', 'روش محاسبه و محدودیت مرزها')}
+      </section>
+      <section className="sheet study-stop-detail" id="stop-detail" tabIndex={-1} aria-label="برنامهٔ بازدید ایستگاه">
+        <h2>بازدید ورودی‌ها و سکوها</h2>
+        <select data-testid="stop-selector" aria-label="ایستگاه برای بازدید" value={selected.station}
+          onChange={(event) => setSelected(rows.find((s) => s.station === event.target.value) ?? rows[0])}>
+          {rows.map((s) => <option key={s.station} value={s.station}>{s.name}</option>)}
+        </select>
+        <StopReadiness station={selected} radius={distance} />
+        <a className="out" href={visits} data-testid="stop-visits" download="Tehran-station-visits.csv">
+          برگهٔ بازدید {fa(readiness.totals.origin_checks)} ورودی و سکو <Download size={15} />
+        </a>
+        {reference('TEHRAN_READINESS', 'شواهد و معیارهای آمادگی')}
         <a className="out" href="./data/fieldwork.csv" download>
           برگهٔ بازدید تئاتر شهر
           <Download size={15} />

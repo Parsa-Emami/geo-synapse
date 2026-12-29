@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Verify reviewed Commons inputs and encode offline WebP previews with ImageMagick."""
+"""Verify reviewed open inputs and encode offline WebP previews with ImageMagick."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFESTS = ('metro-photos', 'tehran-streets')
+MANIFESTS = ('metro-photos', 'tehran-streets', 'metro-extra')
 
 
 def images():
@@ -22,7 +22,7 @@ def images():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('inputs', type=Path, help='Local directory of JPEGs named <Commons page ID>.jpg')
+    parser.add_argument('inputs', type=Path, help='Local directory of JPEGs named <photo ID>.jpg')
     parser.add_argument('output', type=Path)
     parser.add_argument('--download', action='store_true', help='Fetch missing sources only')
     args = parser.parse_args()
@@ -33,7 +33,11 @@ def main():
         src = args.inputs / f'{code}.jpg'
         if not src.exists() and args.download:
             url = urlsplit(row['url'])
-            if url.scheme != 'https' or url.hostname not in ('upload.wikimedia.org', 'thumb.wikimedia.org'):
+            allowed = {'Tehran Picture Agency': {'www.tehranpicture.ir'},
+                       'Tasnim News Agency': {'newsmedia.tasnimmedia.com'},
+                       'Mehr News Agency': {'media.mehrnews.com'},
+                       None: {'upload.wikimedia.org', 'thumb.wikimedia.org'}}[row.get('source')]
+            if url.scheme != 'https' or url.hostname not in allowed:
                 raise ValueError('Review source host')
             response = requests.get(row['url'], timeout=45, headers={
                 'User-Agent': 'GeoSynapse/1.0 (https://github.com/Parsa-Emami/geo-synapse)'})
@@ -43,8 +47,9 @@ def main():
             src.write_bytes(response.content)
         if hashlib.sha256(src.read_bytes()).hexdigest() != row['sha256']:
             raise ValueError(f'{code}: unexpected source bytes')
-        subprocess.run(['magick', str(src.resolve()), '-auto-orient', '-strip', '-resize', '720x540>',
-                        '-quality', '76', str(args.output.resolve() / f'{code}.webp')], check=True)
+        size, quality = ('640x480>', '70') if 'stops' in row else ('720x540>', '76')
+        subprocess.run(['magick', str(src.resolve()), '-auto-orient', '-strip', '-resize', size,
+                        '-quality', quality, str(args.output.resolve() / f'{code}.webp')], check=True)
 
 
 if __name__ == '__main__':
