@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { binary, channels, combine, gray } from '../src/vision.ts'
+import { binary, channels, combine, gray, useAccelerator } from '../src/vision.ts'
 
 test('browser packs RGB in channel-first order and normalizes grayscale', () => {
   const sample = new Uint8ClampedArray([255,0,0,255,0,255,0,255])
@@ -31,4 +31,12 @@ test('quadrants are assembled top left to bottom right, then clipped to the pred
   assert.equal(result.mask[257], 0)
   assert.equal(result.mask[512*256+3], 1)
   assert.throws(() => combine(walk, tiles.slice(1)))
+})
+
+test('software GPU adapters select WASM without attempting the larger runtime', () => {
+  assert.equal(useAccelerator(null), false)
+  assert.equal(useAccelerator({ isFallbackAdapter: true }), false)
+  assert.equal(useAccelerator({ info: { isFallbackAdapter: true } }), false)
+  assert.equal(useAccelerator({ info: { architecture: 'SwiftShader' } }), false)
+  assert.equal(useAccelerator({ info: { isFallbackAdapter: false } }), true)
 })

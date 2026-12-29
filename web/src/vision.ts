@@ -7,6 +7,13 @@ export type VisionResult = {
   overlay: ImageData; pixels: number; pavement: number; cracks: number; provider: Provider
 }
 
+// Prefer plain WASM to GPU emulation. Older Chromium exposed the flag directly.
+export function useAccelerator(adapter: { info?: { isFallbackAdapter?: boolean; architecture?: string };
+                                          isFallbackAdapter?: boolean } | null) {
+  return !!adapter && !adapter.isFallbackAdapter && !adapter.info?.isFallbackAdapter &&
+    !/swiftshader|llvmpipe/i.test(adapter.info?.architecture ?? '')
+}
+
 export function channels(pixels: Uint8ClampedArray) {
   const n = pixels.length / 4
   const out = new Float32Array(3*n)

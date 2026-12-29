@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { Provider, Scope, VisionRequest, VisionResult } from './vision'
+import { useAccelerator, type Provider, type Scope, type VisionRequest, type VisionResult } from './vision'
 
 export function runVision(photo: ImageData, scope: Scope, cpu: boolean,
                           progress: (name: Provider) => void,
@@ -44,7 +44,7 @@ export function runVision(photo: ImageData, scope: Scope, cpu: boolean,
       timeout = window.setTimeout(() => start('wasm'), 4000)
       try {
         const adapter = await navigator.gpu.requestAdapter()
-        if (adapter && !current && !settled) return start('webgpu')
+        if (useAccelerator(adapter) && !current && !settled) return start('webgpu')
       } catch { /* Unsupported adapter. Continue with WASM. */ }
     }
     if (!current && !settled) start('wasm')
