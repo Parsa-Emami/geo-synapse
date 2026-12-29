@@ -1,0 +1,1439 @@
+{
+  "schema": "p6-coco-v1",
+  "annotationSource": "https://s3.amazonaws.com/images.cocodataset.org/annotations/panoptic_annotations_trainval2017.zip",
+  "annotationLicense": "CC BY 4.0",
+  "imageLicense": "CC BY 2.0",
+  "images": [
+    {
+      "id": 213033,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 171821,
+      "sha256": "73a97cb8eceb57e2b1872b7470a11c6e5abb2c03173bd4ce94a45c0d096ae5ea",
+      "maskSha256": "f758086060ed3ee16020e7c5e81c7980530fdbaeca7cd194d2091b70eb82ae57",
+      "source": "http://farm8.staticflickr.com/7432/9152238734_d0dd381aa5_z.jpg"
+    },
+    {
+      "id": 209757,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 177953,
+      "sha256": "e1ae8a5bb12ad20edfca2082821e4028a5bf27a9528ad2aa6d3a6b493a4418ad",
+      "maskSha256": "2de1dde7b083e3050b30f86f4b087975f110518c11bd1dc6098becbaaf228229",
+      "source": "http://farm3.staticflickr.com/2459/5726247637_7eb9302561_z.jpg"
+    },
+    {
+      "id": 252219,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 143225,
+      "sha256": "1cf48bddb1bcab80d9f4d18514ae438c3e4f57d18e80c4fbea9d5d22396f514a",
+      "maskSha256": "89c210e0c8e46e175bbebbfc3b484bdc8249de37d25688c5f1b331ec83138d61",
+      "source": "http://farm4.staticflickr.com/3446/3232237447_13d84bd0a1_z.jpg"
+    },
+    {
+      "id": 179174,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 229545,
+      "sha256": "db596b78008223a6d9d85f972d4ebd2afd74537eff9de803e93c4cf63de8de07",
+      "maskSha256": "d9f363e9ad8c8070e484ac3b5a5484db3000facb6ab60c7ed599e802eb1a212a",
+      "source": "http://farm9.staticflickr.com/8146/7611201536_977fc818b9_z.jpg"
+    },
+    {
+      "id": 534041,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 117049,
+      "sha256": "226e705f51910ad527f9dc73a4c11ed2b5601aae82ea7f523da689ca243cdddc",
+      "maskSha256": "f23914027011a91fe748c1b276a2b55bce10f20403f1ff5b143e651dbe86b937",
+      "source": "http://farm1.staticflickr.com/212/526831619_fb699cd049_z.jpg"
+    },
+    {
+      "id": 577932,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 316061,
+      "sha256": "593d4d8a69f21f4821e0bdd1d9f90e77084b31fb951090b549915a986b0633fe",
+      "maskSha256": "fc703831f005667cd6b0f36d4ac688d5578be3e4db9580f23f0861474afa5bbe",
+      "source": "http://farm5.staticflickr.com/4019/5159956078_f820c56d6f_z.jpg"
+    },
+    {
+      "id": 138979,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 161541,
+      "sha256": "1422f5ad941613d3a62795c276abda2ed3b45972d0fc84d9df5a1a715338131e",
+      "maskSha256": "873b8010b30c1e6ae8f7158787e13bc45eb51dd7c7020e9a886b6b3dd001ea33",
+      "source": "http://farm9.staticflickr.com/8471/8149448889_244498909c_z.jpg"
+    },
+    {
+      "id": 94751,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 46615,
+      "sha256": "4231038444f2ce50dcf7aac0255478c0a19ca857a6b10e137f7bce0c8da7f039",
+      "maskSha256": "520fb82717f235031956f37e98d184a411d8531a6169cb8acd1f07f921f99559",
+      "source": "http://farm1.staticflickr.com/8/9572416_70a00a9ce9_z.jpg"
+    },
+    {
+      "id": 78823,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 157930,
+      "sha256": "d9fe245622dc52d9c977eb501aa70d23a9e0fb61e2873879db6c0a89b1bc6b88",
+      "maskSha256": "144311bc27e9eb3c01c9c6f36a8012c894a85a5b010bbe0d76dcd04944e52ac5",
+      "source": "http://farm1.staticflickr.com/9/13918737_12ed28cb16_z.jpg"
+    },
+    {
+      "id": 76416,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 241984,
+      "sha256": "f21eb87831efba38ef9ccea8a5699b222b614fddf716e1486653ce79ffaef463",
+      "maskSha256": "a748bd02524fa64e2dd75a9c34b3cc23481b30b658d45d0ededd3e8637291c0e",
+      "source": "http://farm9.staticflickr.com/8478/8225218510_04ff392494_z.jpg"
+    },
+    {
+      "id": 523957,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 94207,
+      "sha256": "163a959d2c41cab3366c5d6f8cd24a63fe981d91c3e018244e42947cb10a2450",
+      "maskSha256": "df6996375dfc6c3ff18bf12879270d132943b75b0c8cedc8acc96624d307f430",
+      "source": "http://farm3.staticflickr.com/2079/2660283696_07138cec04_z.jpg"
+    },
+    {
+      "id": 240250,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 182076,
+      "sha256": "fb37c81f0e4a91f28ac009ce2ca5316e9070486afa76888548637e141d74b40a",
+      "maskSha256": "a7951b513b8d6fc5ae27d904eece6c76ec9348f3ceb6f55b5b6f81d9b5293a14",
+      "source": "http://farm9.staticflickr.com/8063/8171843756_30f1374f1b_z.jpg"
+    },
+    {
+      "id": 11149,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 176762,
+      "sha256": "5973b8f1d5a30de98b1dcb715f1c94928a676fff8e45283515d0474e51ac0abc",
+      "maskSha256": "58c84d033a1e04d22bbd700ce49406ffa2204bbf7cfe12ddee6cef457eb78c39",
+      "source": "http://farm4.staticflickr.com/3625/3323418866_ea5017538d_z.jpg"
+    },
+    {
+      "id": 250137,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 173485,
+      "sha256": "00b60aa56c8552f04a59da5ec1a6ba555991fa22cd8ff932f31d72a159595e8b",
+      "maskSha256": "975d81589e2fdb804def16f161fda691b7ab3403dcebe1b144476c006cf432b1",
+      "source": "http://farm5.staticflickr.com/4084/5028973928_910bfd2613_z.jpg"
+    },
+    {
+      "id": 431848,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 103826,
+      "sha256": "b6d4e6d0d4b57e9643bc7104cd7fbf1935d1dae27a35e3134d3ad205a5abb564",
+      "maskSha256": "0ec17f84805707096967c13152f02c6416bc36f3b898a78af7e17b50ed3da464",
+      "source": "http://farm9.staticflickr.com/8298/7802093280_131444d084_z.jpg"
+    },
+    {
+      "id": 229553,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 203335,
+      "sha256": "bff35262976dc1c3c08b79c5347299671f25f2d000177447b3acb08585bdd975",
+      "maskSha256": "fd33346ae49543b0048fc8f232ed1fe67831e24bf4667644094da06123b492d7",
+      "source": "http://farm5.staticflickr.com/4062/4653205441_96e8943d6f_z.jpg"
+    },
+    {
+      "id": 301135,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 267834,
+      "sha256": "cb645e1fd3db446a1edca77892935a2d3c4140fa9eb813630dfb1179c16440ba",
+      "maskSha256": "98262eeb1baf02f426ca6d12b82aada0eb05f57827e305f0b93b33cc19f24233",
+      "source": "http://farm5.staticflickr.com/4135/4856973633_60deb1c609_z.jpg"
+    },
+    {
+      "id": 566758,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 225800,
+      "sha256": "c2548168a658da18c7f19980f8ca53d2564b6378e33d010f3697b808b09e96e3",
+      "maskSha256": "636b2daa9d3dc6dc14597185b472771e2dd363dc5077d9c3e2e2326b8d65daac",
+      "source": "http://farm9.staticflickr.com/8476/8369612010_fc2424973c_z.jpg"
+    },
+    {
+      "id": 227511,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 160712,
+      "sha256": "9fc4da31a5388bb29c1348ba37e139af14e63eba2d39bfd07d48756df87912cb",
+      "maskSha256": "2113f3e7fa73751e50863a6aba018b784c7c820ae27b5d43a7b90274b3014e52",
+      "source": "http://farm4.staticflickr.com/3035/2569060763_a6f46a570d_z.jpg"
+    },
+    {
+      "id": 499768,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 169253,
+      "sha256": "8570324bcf64969f77f938941778a8fc69ec5a8943f0945511ce4ab09bce5a3a",
+      "maskSha256": "833abb4608f3e3852e5e85012b20968a308a06032957daac8e2f718d54907c74",
+      "source": "http://farm2.staticflickr.com/1212/1463670693_c822bbd9e0_z.jpg"
+    },
+    {
+      "id": 139872,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 231252,
+      "sha256": "1004f177853f43360869c733685f0994ded85ad297d92a3b82809d2cd70a6669",
+      "maskSha256": "d54c4538251a721d10aef4b104919ea76f72ab97e680f690f95482722f984e44",
+      "source": "http://farm1.staticflickr.com/92/260183330_494bd996d8_z.jpg"
+    },
+    {
+      "id": 392722,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 200702,
+      "sha256": "137bbeb12ff0d4152279be001c8c5e59b03e2aac88a939db1a3667fd4aac72c6",
+      "maskSha256": "b2dae215b044784aa9fff980315f9145afc007ae68f4f054bf394409a73b1f78",
+      "source": "http://farm3.staticflickr.com/2829/9953419346_8bcbd5480f_z.jpg"
+    },
+    {
+      "id": 301376,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 92115,
+      "sha256": "57ead4a94a6df986a161c014c0719b6c37b52ea2aa2246c297ec44db06eb7a2e",
+      "maskSha256": "f796c5ef59eee8b1934cf44a2b10ab3cf9b47f3dfc79fe5b5349eadbfd87608c",
+      "source": "http://farm4.staticflickr.com/3059/2718408461_4af7105d49_z.jpg"
+    },
+    {
+      "id": 1268,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 180751,
+      "sha256": "8e85a2e71ee512fe748a3a3be9bb40b8591e8c501c0f3896efcb5be5999ec236",
+      "maskSha256": "1908103531ee490baa815da397f3b8198b6d4f15a2660847b29de84004ab44bf",
+      "source": "http://farm6.staticflickr.com/5454/9413846304_881d5e5c3b_z.jpg"
+    },
+    {
+      "id": 253835,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 195092,
+      "sha256": "e9e8947e76d5fc5d49b1b94a7f96bb88f873d3bd75362b3e5cde0f885962d9dd",
+      "maskSha256": "c4f6f68c448bae8a5b7c096e203009c0e46fde0017f0e33c6aaabf035e04222d",
+      "source": "http://farm4.staticflickr.com/3772/9683835627_634705b4c4_z.jpg"
+    },
+    {
+      "id": 343149,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 194367,
+      "sha256": "8d98267ce9b4c72ec8a37b19110d2e1e67607e59ad9704fb9f6d196784e32c89",
+      "maskSha256": "779f6e9f85b2487cbc8495f2305a197b37ac37663ccc8955d419e9546b7f3702",
+      "source": "http://farm9.staticflickr.com/8528/8451405956_8c88c54606_z.jpg"
+    },
+    {
+      "id": 534673,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 190869,
+      "sha256": "e3596c112886930b23b8e698ad5f637a1fe7522f45acc7f7a927b4a7e294757a",
+      "maskSha256": "4485a6bfdb7201e631436ee925c36be30a7de2b8ab5e69886ef8e28293695a19",
+      "source": "http://farm8.staticflickr.com/7054/8689267710_94db8887b8_z.jpg"
+    },
+    {
+      "id": 186624,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 202377,
+      "sha256": "b041e6c1451614e6a7a117291e6519729d38e292cf448cfbe5dab313f3aaa587",
+      "maskSha256": "5ea737c7df1ec08489fff64f54aef3ba7af504b1e222837ba760960d7e37178d",
+      "source": "http://farm6.staticflickr.com/5535/9272267604_d034ab2f0d_z.jpg"
+    },
+    {
+      "id": 414510,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 248413,
+      "sha256": "f6f2620707df79c606e0c1cfab462860ece49bee7768f0fb2dbdfac7bdf8346e",
+      "maskSha256": "04b9e750cf8410f01187c616a781b97800fc35ae0589dafc371eb770ed3cf6a0",
+      "source": "http://farm7.staticflickr.com/6011/5883783041_745340195b_z.jpg"
+    },
+    {
+      "id": 456496,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 165822,
+      "sha256": "5ab2ab206221f51dfcdcd1b140afc1af6f2a33af3f6c26c9c11e1a1e716d71e7",
+      "maskSha256": "a1d47095b8cfc761d828204324728068547d28aef5bcec07c8ccbda1906ac95d",
+      "source": "http://farm4.staticflickr.com/3810/10095484263_8ff0024f65_z.jpg"
+    },
+    {
+      "id": 356387,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 192870,
+      "sha256": "d728e357255116bacd64621f096aae8a7aacaa0c1588b40591b8758a0cc32485",
+      "maskSha256": "9b5e0e905d1a51d230d9f0372486da1063fa63f5ba1316ef90bb5a7f54e458e4",
+      "source": "http://farm4.staticflickr.com/3013/3055048577_d0063c6acb_z.jpg"
+    },
+    {
+      "id": 63047,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 220915,
+      "sha256": "a22d4aa86990d164396b37a5e95eba6e82ff36cddcfca557fc8501136591133e",
+      "maskSha256": "fef538c3a487dde4141e5753a3eafb3134620793121d3e0c296495ed5ba38dc8",
+      "source": "http://farm2.staticflickr.com/1104/823971263_ac4677ca84_z.jpg"
+    },
+    {
+      "id": 313588,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 233858,
+      "sha256": "4635596b77228a330bebea2dba69c6c96f33febfeb4047f5e74f34a85692387b",
+      "maskSha256": "7acf77eb714c195cc33294c7c73876dd79c152b317759d525eb5c44ae94127e2",
+      "source": "http://farm9.staticflickr.com/8209/8253725562_84e76ed5e9_z.jpg"
+    },
+    {
+      "id": 163155,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 117193,
+      "sha256": "0fd43885c0ecc7f058a4e8232e60abf0baf224496ed8df353c341ce7ce7b5564",
+      "maskSha256": "afc93eda01d20adb962333ecd63585bfbcb305d2f3ae9448b1b6b5e1be47972a",
+      "source": "http://farm7.staticflickr.com/6239/6277328008_142760d74c_z.jpg"
+    },
+    {
+      "id": 15746,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 196039,
+      "sha256": "ba79e69d4272bc31ea4fb9f3731e020a9c8acf1fbf3b6ffb78528d70e2e183f7",
+      "maskSha256": "51d38592a6f96a4f7f7a870da46a89683fde45799161b43f7964ded9fdf32d26",
+      "source": "http://farm4.staticflickr.com/3643/3517907686_509f46055f_z.jpg"
+    },
+    {
+      "id": 185950,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 75508,
+      "sha256": "9c03849eb61b435871cc8a6df9c9aa0607a5c836449d656492260fa6d3ca7b17",
+      "maskSha256": "b12dac50526cfe59cdc82677bc94a0a1be52774535b237abce66a91da98673d5",
+      "source": "http://farm4.staticflickr.com/3121/2890964329_8825960fcb_z.jpg"
+    },
+    {
+      "id": 84170,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 215702,
+      "sha256": "74de1d85ded730e719dbf35407dc4160976d9da86f2b310f8df6bb388586afa3",
+      "maskSha256": "70f24b218fbd56c081866786d9d58e6dff01dff55904da10d2571bf73583819a",
+      "source": "http://farm9.staticflickr.com/8190/8134254727_0b28cabe93_z.jpg"
+    },
+    {
+      "id": 422836,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 35269,
+      "sha256": "5e15339c64fdb9957d689d26a73d2de652535b294c1627d874f76ff591494599",
+      "maskSha256": "e086f201bca57183692b2ce5421edbcfa8f7a1724c7460c763877b9b1acfa273",
+      "source": "http://farm3.staticflickr.com/2125/2689742241_f5d1ae8b20_z.jpg"
+    },
+    {
+      "id": 43737,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 116443,
+      "sha256": "87e63848d72793260c580c8653f3ad0529682e49782dceb54385c0aa5417a10d",
+      "maskSha256": "9fca9446fa0bc53cfe5beaa0bea51fd0e34e8b0c0a4d84a57888188f89060a67",
+      "source": "http://farm4.staticflickr.com/3593/3595526099_c28a93aaa0_z.jpg"
+    },
+    {
+      "id": 176037,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 245411,
+      "sha256": "64001499037f4314e4deb5cf0f85e9f0b06331370f1e8901bd1057b47c5ddf42",
+      "maskSha256": "fbfcec2a12bb49523c484d5bcd76828660e773f8d91ffbf787dcd6488db2dbf2",
+      "source": "http://farm9.staticflickr.com/8046/8140155314_abf7a6c841_z.jpg"
+    },
+    {
+      "id": 574702,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 132648,
+      "sha256": "43404f8739d1929d5d4e7dc52c28fa0c0730848e82e706783ea46c861947b412",
+      "maskSha256": "f1d7bb93dd1aa253c524cfb8e1ff4876bf665ca32c1b7870f8164c0dccf323c5",
+      "source": "http://farm3.staticflickr.com/2035/2252476376_bfc3cda192_z.jpg"
+    },
+    {
+      "id": 213255,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 112582,
+      "sha256": "536b78fa08534eb0778e58838065ba773fe8751dd87c13bf070f726affaab6e0",
+      "maskSha256": "ad0cb0f419cfe7de00dd2d22b0765a391088270f2a6ecdb67baaf0e7d25bb2fe",
+      "source": "http://farm3.staticflickr.com/2021/2521020235_f252d7108f_z.jpg"
+    },
+    {
+      "id": 249643,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 247470,
+      "sha256": "99ec37c419f10dc2876c335bd601887d1f73e8dd67b07564b107e13a6833ffd6",
+      "maskSha256": "fef5e358bfa88f862b493be80569de1edc13389fc09bd3c826696530681a6189",
+      "source": "http://farm8.staticflickr.com/7360/9167356387_9e47583e84_z.jpg"
+    },
+    {
+      "id": 242287,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 149378,
+      "sha256": "28926e1727c30c84dc8be5537cd607817dd39f44c40a03c822779135755d2d23",
+      "maskSha256": "c237fee0a4004316ba3624d3ce53e14436659181cdfd2f51219b43e1d106bb75",
+      "source": "http://farm3.staticflickr.com/2626/4072194513_edb6acfb2b_z.jpg"
+    },
+    {
+      "id": 442456,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 170682,
+      "sha256": "edc04913d2e51d0146a5a2a3dd6a30945ad51df77d2cd16d70a91ece69ea4f6d",
+      "maskSha256": "d9eccb904a20009ba4238036df071c9a7de86df370d1568b5faa19609feb0804",
+      "source": "http://farm9.staticflickr.com/8264/8602459939_be3c670999_z.jpg"
+    },
+    {
+      "id": 338986,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 180508,
+      "sha256": "62fee3f216c3cb2af25eac42d4b1b48acf30652ea1e8dd154aa4dcca480b852f",
+      "maskSha256": "94a042f9c9f8c44c384faae8901c41994601da55482a0ec7e4ccebbfcb8b88d2",
+      "source": "http://farm8.staticflickr.com/7284/8715827786_9ffcac1fa5_z.jpg"
+    },
+    {
+      "id": 100624,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 82206,
+      "sha256": "853ddfac5c8827aa25601a84670c8b162830421f9759ef0e21f9be980aa1ae98",
+      "maskSha256": "9924fad00666fbdef6a3d260d8eb0f8d41bb924ecedaba898e80a400c75ffeee",
+      "source": "http://farm3.staticflickr.com/2035/1874994806_da5fee8f5a_z.jpg"
+    },
+    {
+      "id": 122217,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 112493,
+      "sha256": "7fcc6b0b9a125420374bb9fedc1f13a730c82b4e18814ffe825c2e41024d8ada",
+      "maskSha256": "041cb0190d655d5f19a6f9f2fedc1b3aaa9441006f18fca341b8dff6dcf141cd",
+      "source": "http://farm7.staticflickr.com/6102/6327281848_f04dcba2c3_z.jpg"
+    },
+    {
+      "id": 426166,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 105615,
+      "sha256": "898e8d59cef547eb784066bd529f6a2f22c05ee0beddba310b7cd7c7531f7e6b",
+      "maskSha256": "b0bc253ab4d3a279721ffe2b7c3e6e4ce0e8abb8d763ef6ae0c095049314e620",
+      "source": "http://farm4.staticflickr.com/3052/2319776213_ced79b883c_z.jpg"
+    },
+    {
+      "id": 196759,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 158633,
+      "sha256": "91e7ce017c2bb00c5fb22919f12749823d371b1c4664cdaccc0a2854bc992710",
+      "maskSha256": "e85dbbb2670d2e0a172933b2149fd10d6b031a934a9c30f394c81e6fa5b851db",
+      "source": "http://farm8.staticflickr.com/7324/9356649003_5cf8fb57b3_z.jpg"
+    },
+    {
+      "id": 147745,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 183114,
+      "sha256": "2297abddf7dbbcbf4be69b6e950b7bb3ff5cdc31834820c427a1599ed656ef16",
+      "maskSha256": "99f2fa609b752f00467b12d8aac707d54eec0887850bdb63633b94c62cd1601a",
+      "source": "http://farm8.staticflickr.com/7237/7160109697_fdb3a01c97_z.jpg"
+    },
+    {
+      "id": 121506,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 144700,
+      "sha256": "c343589eeba3701c2e6bc2b7f7f6c65eaaf9b2d998fd0402b90d82bdc69a0325",
+      "maskSha256": "6af0d95ae196e5f390d56536601a03d553cf4b281bd6deb4b2b5e1f4295338ac",
+      "source": "http://farm8.staticflickr.com/7116/7721233008_99b07f96b1_z.jpg"
+    },
+    {
+      "id": 284725,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 244448,
+      "sha256": "10ab8075df3cd9e3344d12fbb764a3c977e809bd06726649b686dd68abcbdf07",
+      "maskSha256": "8574c02f0d021d8d320df3f380a0eac4e70cac4764cc77efd5d9d1b99774eeea",
+      "source": "http://farm8.staticflickr.com/7375/9766932005_d859b2b6da_z.jpg"
+    },
+    {
+      "id": 169356,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 240278,
+      "sha256": "acd7784c7a33da47014e5c55118789be664617e8028a8d89ada6b59b9212db25",
+      "maskSha256": "4801266ebcd22f6478001debafdcf02deaea9ee84656ae59ab14f7369db031f2",
+      "source": "http://farm8.staticflickr.com/7298/9444351194_66d294013f_z.jpg"
+    },
+    {
+      "id": 393226,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 204532,
+      "sha256": "7cfb2fecb604d1f7e5429ab118ecda7fe84c296067ce8038a89e7ea8af836a0f",
+      "maskSha256": "8350b7185e773d65c0513efd60e2f6c5461f51549ef01ed4a7bcd7b5a4ed3217",
+      "source": "http://farm9.staticflickr.com/8003/7321339838_42fe225709_z.jpg"
+    },
+    {
+      "id": 8762,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 48914,
+      "sha256": "8b8aa2412ac3502dbb4b8a7d7987359d4049cf70e7177748e907e3ddfa3211ce",
+      "maskSha256": "56efcdbac6e0e333cf3653338c3a248eae110feb91cbb87d7d1506793d124b2d",
+      "source": "http://farm5.staticflickr.com/4006/4466652187_5ba02f2ba9_z.jpg"
+    },
+    {
+      "id": 91406,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 177059,
+      "sha256": "a6019381432c4b2517a5d1fecb8c9b2bf59a50c431d69fd3078ff82fe26ca1e9",
+      "maskSha256": "795541608994aef9d1f8671cb085c26df2ccc51bdd9ce9a5bcc111e37df56e95",
+      "source": "http://farm8.staticflickr.com/7170/6843637155_9379f537f6_z.jpg"
+    },
+    {
+      "id": 343315,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 286583,
+      "sha256": "b094313886932ec44a42f09bb1d24452abfdac6340111e55395db104d9c07737",
+      "maskSha256": "490b72a21acc7c25d885ecaf5ff368d4a9c5c88904748b2aaecf931996579206",
+      "source": "http://farm7.staticflickr.com/6191/6036538152_47397ac96d_z.jpg"
+    },
+    {
+      "id": 496722,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 107745,
+      "sha256": "6abe364ecc4b12851db8a2ebf9beb5c680b872fc40018aa424b00cba8f305a78",
+      "maskSha256": "30939eb08674945301a69e74bf7aa580b6bd8811bf870d033b52fd3296c899d7",
+      "source": "http://farm2.staticflickr.com/1106/3172117736_32ba3d5fc1_z.jpg"
+    },
+    {
+      "id": 64495,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 251532,
+      "sha256": "57c99cd4703a6c54282dde37cb83c05e08619776beb766c3b06f9acdff0357b8",
+      "maskSha256": "4367780b1b5c87ae90c762f1ab5018dfb83b2932c0680485744525252221a174",
+      "source": "http://farm6.staticflickr.com/5014/5438937895_4f1492f2d9_z.jpg"
+    },
+    {
+      "id": 521141,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 132221,
+      "sha256": "51ef3a1cd7d830bdf919810e8dc10cd464bd740f7acfaa8fcd7efcbea7441607",
+      "maskSha256": "f9ac1025da8b6b661f130ba8ccc6d41f5171f926e3256a741e8134d924195626",
+      "source": "http://farm1.staticflickr.com/49/121598568_f73fc969ce_z.jpg"
+    },
+    {
+      "id": 61584,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 183572,
+      "sha256": "e86bc3f63f6196bf2bad02d494af460ea8ae183cc6893af23d3c9888b5c4adbe",
+      "maskSha256": "898efe5993fedb8bd098568327ff0e72020fe969e7dac0352975caef05a578b8",
+      "source": "http://farm3.staticflickr.com/2101/2493497923_9d43331a97_z.jpg"
+    },
+    {
+      "id": 398652,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 275526,
+      "sha256": "b21401825547b765234f45a3a0fabbac15866ae403f48a2ccf67457dad92b0d0",
+      "maskSha256": "1c733034b93bbd620f7020aba582ebe4ee2e13b5348d77e824541363a006c547",
+      "source": "http://farm3.staticflickr.com/2374/5694268075_d6de7d2eb4_z.jpg"
+    },
+    {
+      "id": 423617,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 219982,
+      "sha256": "ce5546bb400da57646e0de544763fc44c925fc5495e764083f2bcfebba5c76f0",
+      "maskSha256": "16294a0cde3fe0c21064481e91c1a92dfc73fee9a776749cc95419cd96996903",
+      "source": "http://farm9.staticflickr.com/8479/8195678412_8d8d906379_z.jpg"
+    },
+    {
+      "id": 477288,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 163874,
+      "sha256": "b03abc9ddfb262030d239d7052951a776df42761d7d89cd598af9c434cfce94f",
+      "maskSha256": "88c86642de010ad5ef23c58dec701aa84662fbe313f2c26888a1ed13b5adfe99",
+      "source": "http://farm1.staticflickr.com/44/145871865_ebd837f546_z.jpg"
+    },
+    {
+      "id": 336356,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 201966,
+      "sha256": "0b9315fe0e6c212f070a1bd4e5589bacf038a4791c4882472609b2351339bbe5",
+      "maskSha256": "bf6a7aac4393e54f41ac3a75997984c61e348f8f110d86933b8e50b065e94378",
+      "source": "http://farm5.staticflickr.com/4096/5050400852_d12877ae4a_z.jpg"
+    },
+    {
+      "id": 100238,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 229027,
+      "sha256": "aeebb3301d652e291323df9567bed787a7966fefbefeb0629634424b1567769b",
+      "maskSha256": "6661eb574baa10fde94100f647933db73f1af9d5f10750639ab875611654f181",
+      "source": "http://farm4.staticflickr.com/3192/5846630152_e082bbc6ea_z.jpg"
+    },
+    {
+      "id": 492282,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 168365,
+      "sha256": "9d3f32bb93adf432173ff294315d7632e8a9947b40650d0e8480e0c95216ab8c",
+      "maskSha256": "c68fb2f43741a724315a20c9db7bfe74490da389792369044607680a027274c0",
+      "source": "http://farm4.staticflickr.com/3086/2567250393_eb51096d65_z.jpg"
+    },
+    {
+      "id": 455085,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 140912,
+      "sha256": "022d2068d525b03a753287c333c09026fe22b9ae6d8071d4e8c757cbed32bdc4",
+      "maskSha256": "76491463784a478d0e9d5413607b5d735f715a9793f68bdc5dab57b5c43c0d38",
+      "source": "http://farm9.staticflickr.com/8328/8376341185_a823707710_z.jpg"
+    },
+    {
+      "id": 129135,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 224230,
+      "sha256": "3ab968873dead149abd69a2cc1484485b5edbf779a811f3470e06eff057a4b3d",
+      "maskSha256": "6d597e53484627392b0ce7a1196c6a8ba42a71e251e35bcb86cbdb7f7ea8bce3",
+      "source": "http://farm9.staticflickr.com/8460/8047015886_5c3bd7f289_z.jpg"
+    },
+    {
+      "id": 343934,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 329077,
+      "sha256": "98a658b99162f68d6c427253b4564914dc1e62e458ff4dae03cd7d29d1e9d245",
+      "maskSha256": "fdc65122bf0f2df8fe6aaa1268c44e942cc43ca697c7114862a603ed5a86c787",
+      "source": "http://farm6.staticflickr.com/5339/10051858643_11783d3e9f_z.jpg"
+    },
+    {
+      "id": 303818,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 240751,
+      "sha256": "7e8916d1f7c98799b8ea70c9b5f20486167dde4c70f6d35d36d2cc384a4c2624",
+      "maskSha256": "9bed2eedbcf607831aff2a2ce7d8dc6ee7dc22a204fd96901f3f03bc3d89fb51",
+      "source": "http://farm8.staticflickr.com/7296/9604033757_c21f78484e_z.jpg"
+    },
+    {
+      "id": 119516,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 114089,
+      "sha256": "ee4d278eecc42f9c6830e030207fbabe888aebb36c58681f034f27081594d8c9",
+      "maskSha256": "4132c366e30b171c83c90e70535dc24900f8d94cea5005fc0200d7805263cf06",
+      "source": "http://farm1.staticflickr.com/66/190818272_591479a383_z.jpg"
+    },
+    {
+      "id": 566923,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 96590,
+      "sha256": "e51432e0639abe0ab3e226d98babe8b6275729e8c2def6cdfe498f86d9d29bb3",
+      "maskSha256": "043d9b338b858a9f57f10c5369ca2b9e0dffdd981289e54c778fb630be2e3afe",
+      "source": "http://farm1.staticflickr.com/205/515499299_0450056310_z.jpg"
+    },
+    {
+      "id": 124277,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 327740,
+      "sha256": "38b0db0e5567a75db609ceda8b76dd0ff1de74ca35f0f93ef26bce525de9c315",
+      "maskSha256": "743b1ad470d8fce02780af5302a5d1a2ab084e784ae98234022cf29ac82967d8",
+      "source": "http://farm8.staticflickr.com/7381/9431897786_86c6e745dc_z.jpg"
+    },
+    {
+      "id": 358195,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 169443,
+      "sha256": "6130b647946095659a441922ce1a47e32cfb0d8db65fc00ed67ce1acac83524d",
+      "maskSha256": "cef0d04b26e3c438df291dfab60b77069e2e7999363f2263273fa9dd273d9a3f",
+      "source": "http://farm3.staticflickr.com/2749/4222767499_919d266f71_z.jpg"
+    },
+    {
+      "id": 29393,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 167853,
+      "sha256": "378763dec71a25c7cb44ff9e345c84ca0fe2d8bf993b88775c360549edf3b733",
+      "maskSha256": "b81ad6097cbc2768c17aad37d50085a68a38eaf5cd494403dabb255786a8d4a9",
+      "source": "http://farm3.staticflickr.com/2556/4228514131_81f3416db3_z.jpg"
+    },
+    {
+      "id": 451084,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 107329,
+      "sha256": "5529744604da165247e60fa2d2cbeb8fe0ef52c2b5493a882bd747421dcef483",
+      "maskSha256": "cb9e83d192f4f7bbc3c2329a56a1ca1f4845fe2db3adbee9ecfc40d2ffbe2411",
+      "source": "http://farm3.staticflickr.com/2524/4043836250_19c91a8557_z.jpg"
+    },
+    {
+      "id": 538364,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 213567,
+      "sha256": "1b05f4958120b8ab11c5a3b00449320455e16c1a9795871e8e42913c1a04be69",
+      "maskSha256": "89db8e532bfbdfecca8d2372810668c2526afb9fe730b84504091b38652521f2",
+      "source": "http://farm9.staticflickr.com/8042/7933423348_c30bd9bd4e_z.jpg"
+    },
+    {
+      "id": 534639,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 183724,
+      "sha256": "0e2722b6f071bb72c697fb7083b34f0097c355981e521df0d019413cc7dfffe7",
+      "maskSha256": "e60ea5ee453fff8be54462b998ef10e4a73f9e50505e195a9db5cd7ec2e9ec7e",
+      "source": "http://farm9.staticflickr.com/8114/10190866013_de7086c9ef_z.jpg"
+    },
+    {
+      "id": 110721,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 185627,
+      "sha256": "f84ea80728eb631e44811b1909c2022728fd01284d124942fa3e167305e6eb81",
+      "maskSha256": "267232f8e089caa139de4ac8299c225c26bc1fc4d8233b07150cfde2958e40f3",
+      "source": "http://farm9.staticflickr.com/8221/8264882784_3011d9da8f_z.jpg"
+    },
+    {
+      "id": 232538,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 145078,
+      "sha256": "13a15467e62e8162eaaa1aa5d44696b1379a5a34d65eaeaa843a1b438e312a09",
+      "maskSha256": "60aba9b993409da57cd7e91b2248220c28f46811214e10245b13795dda6012e6",
+      "source": "http://farm8.staticflickr.com/7449/8715912958_4fb0196877_z.jpg"
+    },
+    {
+      "id": 338560,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 212825,
+      "sha256": "1da51afa7fa72d73dd22181dd0e4ff98b206b54470f97ddf51a8339a3b503ef3",
+      "maskSha256": "1af8ba52c2b5a17befc13a99a4f6d7b95e0671e9ec33a0a1058a7e755478210e",
+      "source": "http://farm5.staticflickr.com/4044/4583091116_28eaab2a2b_z.jpg"
+    },
+    {
+      "id": 181816,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 209768,
+      "sha256": "fd7fe9e831b97c31d2996209d4eb152558e46d752089d3a2b1b5e0cb21f343fe",
+      "maskSha256": "2dda412f02922e36ed22c0345cfe59cfbe02d2f42c8a9c140e987c0532e3740e",
+      "source": "http://farm9.staticflickr.com/8031/7978704233_c38f174e37_z.jpg"
+    },
+    {
+      "id": 314251,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 259311,
+      "sha256": "2200eacd5b05197d1245a275d9d7893709e6dc81a397c6dd65fda15222c2e777",
+      "maskSha256": "282b43e14cd87ba0b2bf2f7b393d7b89f276f8edcda6198cd7123c6291ac993c",
+      "source": "http://farm8.staticflickr.com/7175/6623822161_9144c8b9c8_z.jpg"
+    },
+    {
+      "id": 306893,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 123443,
+      "sha256": "3314e549507b84baf5d46ee1d042f32865b45e4b382f600445408bb00b7bda7d",
+      "maskSha256": "9c6a8f11dadcef3b4f1c86089964fe810f43205b7f6b0148ea4ead4f1f508cc1",
+      "source": "http://farm3.staticflickr.com/2320/1716567943_1543348c2e_z.jpg"
+    },
+    {
+      "id": 5001,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 211700,
+      "sha256": "99600c56dc25c72dc1cc1d1f2b09aa33b97142560b54d034fa83a38fcf3c5b0f",
+      "maskSha256": "4f75d8c5c5f3faf0137c179a57f46235a63e563968361920106d2c105bc03abc",
+      "source": "http://farm6.staticflickr.com/5298/5457068434_0929d78491_z.jpg"
+    },
+    {
+      "id": 377723,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 213772,
+      "sha256": "47a58184ee83f6c0c483a2ca1f2ce4550b08170a9576c8e78bda16693a591786",
+      "maskSha256": "74da0e4bbe1e1854d1cbb2adfd53fa0a1e74a104892b797cdbc756a535d0819d",
+      "source": "http://farm9.staticflickr.com/8354/8303563388_c0b3b1939a_z.jpg"
+    },
+    {
+      "id": 576566,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 83631,
+      "sha256": "494fbef25a7b5c33413c5adb736c263778e501708a6904644ed40d259edcc9ec",
+      "maskSha256": "018d0a018c9d40107313d1adca24dcd6ecd9ff70eb6c1db33ab801103e3d3fb5",
+      "source": "http://farm4.staticflickr.com/3381/3412884049_337839d219_z.jpg"
+    },
+    {
+      "id": 233370,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 272004,
+      "sha256": "1f8d859e83e946b2a76a3a69cd57e2a622b77751bda91bff79461e87f29732a0",
+      "maskSha256": "f14191b9a8d18b9e01a37fe03226e7392527047204480739c44f9f03d078731f",
+      "source": "http://farm8.staticflickr.com/7199/6981874273_f285449370_z.jpg"
+    },
+    {
+      "id": 142472,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 191947,
+      "sha256": "db7173813c230d969afa81c1012904f95a680a4b6b756eb07e17e6727c88c0dd",
+      "maskSha256": "7c7bb90f5c01f82f60549a32ea8e0b032cafb923e520c499019e73d785aad44f",
+      "source": "http://farm8.staticflickr.com/7274/7871818696_6bf4905675_z.jpg"
+    },
+    {
+      "id": 566524,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 264043,
+      "sha256": "c355d98afe0f944e0080573f41b2a36b39256afb64de3fce77b62f36f87ed7a9",
+      "maskSha256": "b8d2f179c244e97b41f211bc3a64b9bfa260b3a1aad8001be317195f4c5a839d",
+      "source": "http://farm9.staticflickr.com/8545/8707217553_ed8fb89032_z.jpg"
+    },
+    {
+      "id": 410880,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 125823,
+      "sha256": "c3f1e039b14bec40394cec0cdcaf31f06c71cbe2723276731b209a16d0d39f11",
+      "maskSha256": "c85af7db4c959c283c7df7edbcf0ab187a6c80e4c10a912d148d30f569caf6fc",
+      "source": "http://farm3.staticflickr.com/2457/3790889558_3d54eae6fb_z.jpg"
+    },
+    {
+      "id": 516143,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 174814,
+      "sha256": "dfb9978fb742680c4d5eabda1c8966cca24687eb084a017830764fc37dc51726",
+      "maskSha256": "6d0bab3bbae275188ce61fb72fc03ec0f124914a6892cc59e24e07c3dd971397",
+      "source": "http://farm8.staticflickr.com/7103/7209556862_8431c062d7_z.jpg"
+    },
+    {
+      "id": 511599,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 217158,
+      "sha256": "f2de24fb69d55624946a215c565eeb8b5b83dc1e88f127c2d84270f764de8903",
+      "maskSha256": "63c84d9db8647c3eab3bf00c34d2e6bd0649c64b9d1aa28a68df2dc237912aa3",
+      "source": "http://farm5.staticflickr.com/4127/5057922539_44be49d73a_z.jpg"
+    },
+    {
+      "id": 495054,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 100027,
+      "sha256": "5864a5039d151cdf03efc9dfcde0a52227f9ffdbf3a26cd09c1add8e401058f5",
+      "maskSha256": "12aac989c828a730950e3937abf3d536bb3a991df7097a4b04ef10cd4bca5dc9",
+      "source": "http://farm3.staticflickr.com/2662/3697328838_11da7136fc_z.jpg"
+    },
+    {
+      "id": 255965,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 145239,
+      "sha256": "c0b097a4efe69c75afd2e8e9552c0c112b17dfded7c8dfa314876790fc1ee8e8",
+      "maskSha256": "38dc04cd41a064c39171997e6c129c9b8be633cc2ebffa00222d1294ca99407b",
+      "source": "http://farm7.staticflickr.com/6094/6277341642_28ebd749f2_z.jpg"
+    },
+    {
+      "id": 248810,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 166403,
+      "sha256": "45f0c3ff2c7a8ff6ea3b6ae2f697e1e1254a729675d2d1c38439e36aae8c7f1b",
+      "maskSha256": "bd9bdc14312423c5c3bf3e17ee96fc6b6bbf29708dd3c5c5356f76e47e6f5ddb",
+      "source": "http://farm1.staticflickr.com/195/490309492_7b15dd0b70_z.jpg"
+    },
+    {
+      "id": 268375,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 265316,
+      "sha256": "4364d6c7abfc6a608bbfdb87a263a9fafc94a4eefcf08d5a8de28ef1f9f14e65",
+      "maskSha256": "1a07917d0ffb315638270111808b4e2a79f2ef605124ea2b8b2b6c57f7080448",
+      "source": "http://farm4.staticflickr.com/3756/9231934413_6ac5024915_z.jpg"
+    },
+    {
+      "id": 190923,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 138770,
+      "sha256": "3407447c4e8ca2ceb0db4ba1cb97dee1547e63fb3499cb67d6813ac5d4275d3c",
+      "maskSha256": "efe0d640da3f26a367409be25ce5fae3d0895e186ceb6ff787738d9cdc4e484e",
+      "source": "http://farm3.staticflickr.com/2669/3706332805_237c47a25d_z.jpg"
+    },
+    {
+      "id": 64499,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 202887,
+      "sha256": "59e1d75bb19d61b4e6935e1701ca3a4e3abfa4cca546f81a2ca965992f4c9535",
+      "maskSha256": "8060e5c49273097b1b8fa2508112244f2e6f2881f6fdf3309a84929cb6d496f5",
+      "source": "http://farm5.staticflickr.com/4125/5083031191_7324cb7741_z.jpg"
+    },
+    {
+      "id": 259830,
+      "split": "train",
+      "stratum": "pavement",
+      "bytes": 151202,
+      "sha256": "6651f780761ad511ba3400e45a8a4e909439aec71227f1faac81211632f31d1a",
+      "maskSha256": "5ce33484d4465ab6e33a2cdb7bac36f2b5ae5396f5bf3544a535ff8764e986fe",
+      "source": "http://farm4.staticflickr.com/3412/3308735477_1db07df522_z.jpg"
+    },
+    {
+      "id": 153217,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 66831,
+      "sha256": "fdc6c58a35f90ea7cd0c2f14e329466e7892aa51bca56c25312650640cabf9f1",
+      "maskSha256": "fde2a84bc1c0917b6dcf654ed4ed6097840eea4a067aaed86c0c280b26f75847",
+      "source": "http://farm1.staticflickr.com/32/36546844_5d6e8e5c37_z.jpg"
+    },
+    {
+      "id": 127135,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 291504,
+      "sha256": "3c881462d63d35fe918f352de7cdbf361b3a5e2a7412b0466e13f8ff9fc445d0",
+      "maskSha256": "64459050a5bb4e93c10f0033137bfe834a3f0a8c08ae2250f9787c56339d7c75",
+      "source": "http://farm3.staticflickr.com/2035/5697255535_222d153fa6_z.jpg"
+    },
+    {
+      "id": 221502,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 239880,
+      "sha256": "8f684f768d51ee5058fb6cead30953e22a1cf0bb657ad6c53e5facc522e1b3c8",
+      "maskSha256": "66ed0e44ce92854e46b95feeeb7075f91055344d17ea8ec575e989b07f3b0b34",
+      "source": "http://farm6.staticflickr.com/5038/5860686869_2762c97773_z.jpg"
+    },
+    {
+      "id": 572620,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 201272,
+      "sha256": "e2cf936c71429fe653a8885bb7868f3c28317b78ed5cfbe9142272db21852e04",
+      "maskSha256": "db9dad21258965c544fc5572dfb3e02a67bb798931988659adac7623871781eb",
+      "source": "http://farm7.staticflickr.com/6041/5915075988_a0ea460639_z.jpg"
+    },
+    {
+      "id": 377575,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 158228,
+      "sha256": "18d7b9ea545f1561bb844213652194047a19fff86ff6e23a2bd7d10262bd72f3",
+      "maskSha256": "37140db93ac7d86b12fd519fc29704506cd23660cda0d4ad1e0106527cc8cc69",
+      "source": "http://farm3.staticflickr.com/2598/3937557668_c8b472124b_z.jpg"
+    },
+    {
+      "id": 423519,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 210434,
+      "sha256": "a6a6d1615bf3fcab74358eb32672f579939c11d1513ad291a89669462c8b43a8",
+      "maskSha256": "9571bd973f659cc4ebc745c7c868b27084c2e44ae71801bb782ef64871dcc8e0",
+      "source": "http://farm4.staticflickr.com/3754/10191731076_ac8f52461a_z.jpg"
+    },
+    {
+      "id": 202339,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 195767,
+      "sha256": "9b1d63dff953ffb99953a9c7073ba01772810928f3b22a205b267f9ae0fa7ed5",
+      "maskSha256": "02641584a24b87c6f8078fd42d93ef880f1baca25b310603a07bba964c81b3ee",
+      "source": "http://farm9.staticflickr.com/8070/8204757796_ce9fd630a2_z.jpg"
+    },
+    {
+      "id": 190753,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 239936,
+      "sha256": "44e80dccef157b3c8db7096d10e78386c29d96bc901564a6fb9f43ed915c3b4e",
+      "maskSha256": "177cd75709e42e795824659096b0a3cd3115a0163badff16d3fa808b16f34bbe",
+      "source": "http://farm9.staticflickr.com/8459/7887530962_c31e9f1474_z.jpg"
+    },
+    {
+      "id": 199055,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 244930,
+      "sha256": "b1dda03e61f7c502aaf30959faf6dd86e522372106a7389e5934f0e8b931c604",
+      "maskSha256": "38b1ffaee5cddbac9d63ff7d13a3a0fe5a3e17119cc5d738e2d40c3ed183bd04",
+      "source": "http://farm2.staticflickr.com/1114/5134639056_ce7fe0524b_z.jpg"
+    },
+    {
+      "id": 281759,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 187443,
+      "sha256": "5b5861ca8955f8ff906abe78f2b32bc49deee2832f4518ffe4bb584653f3c9e9",
+      "maskSha256": "d4e2a4e19a85923fcd2053fc72b3d9b34f34232478870da63c9beda058a54647",
+      "source": "http://farm8.staticflickr.com/7398/9546010205_60818f8424_z.jpg"
+    },
+    {
+      "id": 13348,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 164490,
+      "sha256": "8371f759628048bd294db70d9fbacb6d4f2558a12c25337fa04fea6418c9922a",
+      "maskSha256": "e06a8315091d776e96d68a642ff727c097541e061cdbb719d746f5dc2e38b693",
+      "source": "http://farm9.staticflickr.com/8286/7733450942_0da3e941b4_z.jpg"
+    },
+    {
+      "id": 469246,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 173569,
+      "sha256": "190712991c7919cbb779a82e7cc8cedec24fd8115cd953a471ed9dd853fcdaec",
+      "maskSha256": "8745e1986a6ff570234331b0a235579a890978cf48cd5eaa0278d048dbfe51c8",
+      "source": "http://farm3.staticflickr.com/2811/10210296625_2a7e88ee6c_z.jpg"
+    },
+    {
+      "id": 581206,
+      "split": "tune",
+      "stratum": "pavement",
+      "bytes": 209761,
+      "sha256": "5c1be150d00f4434be36ed5c42d0dd7b510666410dd2b3eb02449efb7fc3e47d",
+      "maskSha256": "c0325c366e816fc69abd74e6746d0da64a999d885edcf83294100b5a9f65b5d7",
+      "source": "http://farm5.staticflickr.com/4072/4629525071_77026d8d5f_z.jpg"
+    },
+    {
+      "id": 210299,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 236945,
+      "sha256": "dbdcbb432c918d11747928a3eb0d80498b9cc52087b5fe515e17b3cffb7e8240",
+      "maskSha256": "4a1e7447d82203984e6fa6c9b38739270240487f800ed129dc86ae9ed6ef8b9a",
+      "source": "http://farm7.staticflickr.com/6199/6207968507_effbfb5a1f_z.jpg"
+    },
+    {
+      "id": 246454,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 176221,
+      "sha256": "b3f955e290bd58ccd622aad1a75465f74b1c382eb3c8641901b4d49213dbf5ec",
+      "maskSha256": "a4ae9d4fdb7e0e5b292595a4b29ca5eab954e8aeb8b9c3c192cd29a78ee6c0cb",
+      "source": "http://farm4.staticflickr.com/3067/5758262175_6b35988fbd_z.jpg"
+    },
+    {
+      "id": 549930,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 169461,
+      "sha256": "4b9c8d2bd7df7bb6653c2106eb785dde6cdb39dda55c792e704e0b3cd95bd0e1",
+      "maskSha256": "834d25a3429ba3005c42ecfa8264c691ae4073472cdb70c5a5726b62d1669cd5",
+      "source": "http://farm9.staticflickr.com/8006/7586304304_1a7401a456_z.jpg"
+    },
+    {
+      "id": 446703,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 104475,
+      "sha256": "c00090abe4c7f1e57231ac98f09d480ee59fa1d7b5acb4d114834775377df084",
+      "maskSha256": "d5ba4ddee860750180b2c2279dade01d52c856f32131ffa65096ceb3765cdf44",
+      "source": "http://farm1.staticflickr.com/144/334302892_86ce0431c0_z.jpg"
+    },
+    {
+      "id": 531036,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 307853,
+      "sha256": "79be9c405b3ce4d2eea61fc29b0e1e633504fbeebee6483d64dfb38b1dd844a5",
+      "maskSha256": "ed9eb71c614ca0771d952bf95e2d9c501a645404bc0e0fcbf8eb31ba79ee65df",
+      "source": "http://farm8.staticflickr.com/7288/8740762571_0849912a06_z.jpg"
+    },
+    {
+      "id": 280710,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 224262,
+      "sha256": "1a76947fe2c8d39ae21d346118c413bfe06817dda5424e3451ef870db487fe49",
+      "maskSha256": "ab1fd1005944f1025106572aa0f5c8ee2519136496353055a1de614059bc4efc",
+      "source": "http://farm8.staticflickr.com/7320/9655397508_cf2472680c_z.jpg"
+    },
+    {
+      "id": 76547,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 247670,
+      "sha256": "f4f730a011b99aaa7b9ee851b6ba4c77fe2e3c4c81d12d58b7221d0f1b199c01",
+      "maskSha256": "fb09af7be39c90af97da7924dd8b5cbbf5522990ff67f9314e689a904fe181b4",
+      "source": "http://farm9.staticflickr.com/8557/8771723390_13dc9d18fa_z.jpg"
+    },
+    {
+      "id": 65350,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 191231,
+      "sha256": "963a129714e3675b99b6a405a2cb46eca5678241358bb6b6bbefc3c3f1943ae0",
+      "maskSha256": "8409bf9b05d493a0e3456a863018026d514c801d4927fdc1bfc47d2f241d5331",
+      "source": "http://farm5.staticflickr.com/4139/4869131880_ae3de10447_z.jpg"
+    },
+    {
+      "id": 341921,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 261909,
+      "sha256": "40ec6e7a9b261979db6c8294b0cd9c0228541ed6647d3aaf129a6e6915bfe267",
+      "maskSha256": "05b7586725ea950f99f3c2e92fa0dc5ef3bca0cc76f9409d9ae45b6dafd1cd17",
+      "source": "http://farm6.staticflickr.com/5184/5615933755_b24f4bdc42_z.jpg"
+    },
+    {
+      "id": 199771,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 201077,
+      "sha256": "060235d75ac8a669d705e7685f73f53a09da291583f45faf45ac4ac1dbab4388",
+      "maskSha256": "ecef4fdc7b8167eac8a7665abcccdd2e2c53830d86579c4fb7166a4a1e9a91d2",
+      "source": "http://farm6.staticflickr.com/5035/7115744429_7d4deeb996_z.jpg"
+    },
+    {
+      "id": 278705,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 151666,
+      "sha256": "d01c906a85c3f77702bdbf9dc7cedf11310e9aa47c6730927f51d9651dece310",
+      "maskSha256": "66e5bd77ea86c6d3ab8fe08ba271a57dc55c0846e2656fde050d1f97878956e1",
+      "source": "http://farm4.staticflickr.com/3282/2875114693_2caf3d7481_z.jpg"
+    },
+    {
+      "id": 326627,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 124605,
+      "sha256": "1f0f26e8cae3167d096d454942cdcad12e40ce796d9d8850833313feeae0149f",
+      "maskSha256": "61c6b529acd8b38b47463e33d1907906f926e2304306aa8226cf7d93fee3551f",
+      "source": "http://farm2.staticflickr.com/1083/953175515_58292b60db_z.jpg"
+    },
+    {
+      "id": 309391,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 245344,
+      "sha256": "8ed212a0ffcf1b3d5f1fb307839030fb41aed1ff7488845a3bed02e386474082",
+      "maskSha256": "4bcb128555c76c523e2dd29a19961e371968c357973e5181b273ffb1019aff76",
+      "source": "http://farm6.staticflickr.com/5246/5329327710_92169d73d4_z.jpg"
+    },
+    {
+      "id": 343706,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 290520,
+      "sha256": "4207680ffcb21507f686d815a1119b4f7d1d70b1a766addbd0d0f15cc31cc493",
+      "maskSha256": "fcd64b99fdcc6727b467fc516364e33a6ba57890bc78cfe9cbfb429a0c41a004",
+      "source": "http://farm9.staticflickr.com/8178/8000388977_c06c12e5e6_z.jpg"
+    },
+    {
+      "id": 76211,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 170628,
+      "sha256": "864e0f0b4ec00835380ecb125d59938591b4280ea3be2b01cbeedabbbba505e6",
+      "maskSha256": "9570f4375150f3d284f1c4067e8024317241e3844a673d388ee17e7eda29b4d7",
+      "source": "http://farm9.staticflickr.com/8194/8098016882_dd56fd0393_z.jpg"
+    },
+    {
+      "id": 463690,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 141994,
+      "sha256": "ae3f98e35c69157ae5653541324d3fa8c27680054a4aaf1c7420aae3d03bffff",
+      "maskSha256": "6ff53f393c086179004ccd671dbb60224edb6dcad9ce05157290e7b2161c42a2",
+      "source": "http://farm7.staticflickr.com/6224/6272789669_be80f59938_z.jpg"
+    },
+    {
+      "id": 511076,
+      "split": "test",
+      "stratum": "pavement",
+      "bytes": 202839,
+      "sha256": "9a159bde5fa9b68ab5f5ed7818091f0bbfc1402d328cf49ee845911cb85ad247",
+      "maskSha256": "84b52ec3610feabdfb79327bc7c6cb9c5a69b28ba3932b85727ef79224f76086",
+      "source": "http://farm8.staticflickr.com/7350/10147993846_a41ff2f060_z.jpg"
+    },
+    {
+      "id": 261888,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 150713,
+      "sha256": "02df0f1cd1c0997aacb71636e96f06a033cb2c1adee465744802e7cd691ac4de",
+      "maskSha256": "8a2ff2d5a5fed65493f814c5371cdb40b9ac1605a10d4afc5470fbc3440296dd",
+      "source": "http://farm5.staticflickr.com/4079/4918743472_0b684750c4_z.jpg"
+    },
+    {
+      "id": 484404,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 136975,
+      "sha256": "c61e17a3b972aaa3f9525eeaf181538f544263b1f44e840f05eb892eee2e898e",
+      "maskSha256": "2fdccce936da7293dd78a977cb0da829f83fdeb29acb81d1f61f738fb0668a16",
+      "source": "http://farm9.staticflickr.com/8519/8621095125_f3b1b07192_z.jpg"
+    },
+    {
+      "id": 374545,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 190321,
+      "sha256": "5bd3a0dd61acf24e577cedc61b2a60f283f16ca90cdf1664052ba62603f8428e",
+      "maskSha256": "2899ca8cfbd2a238703155fd9e8f47586072573f337876597d927af4d68b931a",
+      "source": "http://farm1.staticflickr.com/184/451764136_e652115475_z.jpg"
+    },
+    {
+      "id": 522940,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 132451,
+      "sha256": "aa5f5a572998b2b8e100c7da7b8846df5e1d7b264212216792cf3cb30e28fd41",
+      "maskSha256": "f353640e499fae5b9075392078fd9c948032fecbe6bb5c8097d3b4aabbb47d7b",
+      "source": "http://farm9.staticflickr.com/8382/8560913618_01d706312f_z.jpg"
+    },
+    {
+      "id": 183246,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 129172,
+      "sha256": "25d6c62b5ee245a99b98de1f078ab5d827c6737dfe11c60815955146604b6e7b",
+      "maskSha256": "6dd73388e41be1f006a99da909c7ced3f999e43c222d70f5f42a15ca162b661e",
+      "source": "http://farm3.staticflickr.com/2259/2469205788_1473198ae0_z.jpg"
+    },
+    {
+      "id": 160012,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 157339,
+      "sha256": "b660ce7ce72dcfa459181967524c53f9360318652c0014790da9fa096ccf1ae2",
+      "maskSha256": "fc8dbaf70383e3e906871e210e445e2c3f52928894c3467a0bbd675e053bec13",
+      "source": "http://farm5.staticflickr.com/4009/4409615060_2f5554e232_z.jpg"
+    },
+    {
+      "id": 476119,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 204732,
+      "sha256": "b1e77b03b318546e0725250efdfb28a1ce24414750ae8e8c3b5097c5ffddf415",
+      "maskSha256": "4bfa79b27b680aa5b2f4bfeed006459fa85cd3d4e8833d8160d329fa70626b2f",
+      "source": "http://farm8.staticflickr.com/7046/7062224927_570b4f61f7_z.jpg"
+    },
+    {
+      "id": 89556,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 209329,
+      "sha256": "b78eb0eb1250b86210658687ff5063428e0cbff2858d4e07d8dee107ae1964f8",
+      "maskSha256": "0aa958c714404dbd6e31a1fba74b5ff191a5204a3214cf2898083e0978017fa6",
+      "source": "http://farm7.staticflickr.com/6093/6210323230_57fab50c4b_z.jpg"
+    },
+    {
+      "id": 362682,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 218501,
+      "sha256": "840ceaeff4c9d12ebbf3820ef38426091e6a28782ec6cceea9f265cf8cfb2651",
+      "maskSha256": "7e4c55a78fd0dc02fa4d641b0e10834b6069903d7e43118807eba536846c86cc",
+      "source": "http://farm9.staticflickr.com/8528/8575643656_6194a29a31_z.jpg"
+    },
+    {
+      "id": 189698,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 164700,
+      "sha256": "ce9c60ba26d620a0ee11723bc7e39dc4d09b17d9ac4906048704c8f3d8b2919f",
+      "maskSha256": "17660818bc94f4aadc93a814d16efd5050dc806fb47d5ef251b87de1da70bea9",
+      "source": "http://farm6.staticflickr.com/5287/5334889612_b1cbc99066_z.jpg"
+    },
+    {
+      "id": 210273,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 146443,
+      "sha256": "3ec23de63592c1eef86740fd46fed2cb66170fca02b695d37e6ae379dcee4355",
+      "maskSha256": "f55ce761f1e892ce0217ba691fe71d3918e1a5f34dbb002fe9e2174bd8ff3cd5",
+      "source": "http://farm6.staticflickr.com/5163/5336041838_1a09008014_z.jpg"
+    },
+    {
+      "id": 206487,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 253864,
+      "sha256": "3df6eaf2b80be894a9909549b5177958ab932776d4e8a5843c51464710284b5f",
+      "maskSha256": "4b602171b59ad899daa58926416864c9e92554ee6f883b90f9c0ede09359aac2",
+      "source": "http://farm9.staticflickr.com/8010/7686978996_27b7fdfdbf_z.jpg"
+    },
+    {
+      "id": 498286,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 190519,
+      "sha256": "3253772566d47969b4ca29bdd608d84b9876a09ec6b25435ff00c27bf9c1b207",
+      "maskSha256": "639ffc26d97626f3476ac26b686cdf3666dd36af55b946d96cc38f38a3b3fdba",
+      "source": "http://farm7.staticflickr.com/6195/6048065934_bfaf1be964_z.jpg"
+    },
+    {
+      "id": 184324,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 119521,
+      "sha256": "5bfec85c40197744fc7fa8262a0a0e14ad1a6fc0e11cee4b7b0c5df97a146107",
+      "maskSha256": "13b18d611859c251386d46f3a82ea685a356a823b695d22944cccc3da26b4941",
+      "source": "http://farm4.staticflickr.com/3568/3364389746_361655c747_z.jpg"
+    },
+    {
+      "id": 140203,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 108471,
+      "sha256": "5c3a04dada4c36aba47e5c65a25da677451e66c4a7344ebb602bb4fe4cda55d1",
+      "maskSha256": "181c4255296f36c1c8196ac3ab81f1ea929379d804b72ea5a7fc5025ce2b68ec",
+      "source": "http://farm1.staticflickr.com/47/151349771_c85a058c7d_z.jpg"
+    },
+    {
+      "id": 183709,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 107845,
+      "sha256": "89dabb8b6940b9c08d005d03f0a22573eea72896f8314fbb0d4c128a99c261a1",
+      "maskSha256": "e64981dd58dd80cfb465ab652b01fe1a147fa11f59233c4eb535eb9d6297b2eb",
+      "source": "http://farm1.staticflickr.com/94/267588789_dc94d5a8a0_z.jpg"
+    },
+    {
+      "id": 293071,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 119801,
+      "sha256": "20f701233b0235e3f6e31e11c8b4364c1aedd954a5fc7d2d5610aaa8318d0528",
+      "maskSha256": "8e350b922a9110baaedae642ec5f4debe0a20d05ac002e704d725d99a48add4a",
+      "source": "http://farm1.staticflickr.com/199/466347034_10b9e3efe4_z.jpg"
+    },
+    {
+      "id": 479030,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 272156,
+      "sha256": "ab3b564a89cc86c243513bced8113095c4759350d0c5bb62612616e01f91350d",
+      "maskSha256": "841f55a8a62bd07161b45a68d3e37f5670969483e3cdd48c7091e713d15f07b2",
+      "source": "http://farm9.staticflickr.com/8400/8645262251_a715881431_z.jpg"
+    },
+    {
+      "id": 479912,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 190008,
+      "sha256": "8a7876a0b0369040842be51c1fcab027deaeec0183add371d752760232cd2300",
+      "maskSha256": "01ea3804a5cd5091d593e39f4f978cf00de3304cf4069efca6ae5113ee40a9d4",
+      "source": "http://farm8.staticflickr.com/7164/6754205289_c601f79a44_z.jpg"
+    },
+    {
+      "id": 430871,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 66646,
+      "sha256": "518e4b033ed91a9785b673ee8dae9419a5723b8260e8f0e4aa17b7848ca5b7d9",
+      "maskSha256": "3736a7a5763e11049b7212cf34d96291e31fb1f28bb433e7739e5dacf0724c39",
+      "source": "http://farm4.staticflickr.com/3103/2401473192_052ee55344_z.jpg"
+    },
+    {
+      "id": 415536,
+      "split": "train",
+      "stratum": "road",
+      "bytes": 281463,
+      "sha256": "a02be69d9dbaf2ebb1e21950d1a0c54238ea6b479b8200c46fd3330de5863236",
+      "maskSha256": "bbc522e6d60f9f67ca9855ceb34418e74ad0fda3b15d5dceba1a8f3803d0342e",
+      "source": "http://farm9.staticflickr.com/8193/8395338258_0f5e408112_z.jpg"
+    },
+    {
+      "id": 165518,
+      "split": "tune",
+      "stratum": "road",
+      "bytes": 106750,
+      "sha256": "733bdae7be5bccea44a0e4b6e6f079d9da9439f94d721db53694e3c01eb70f47",
+      "maskSha256": "f02bc8737f02db52cd60a2a50f313c9073fa91dbb5f39c01030d527a5c645710",
+      "source": "http://farm8.staticflickr.com/7216/7243537732_10dda0da2a_z.jpg"
+    },
+    {
+      "id": 571264,
+      "split": "tune",
+      "stratum": "road",
+      "bytes": 145233,
+      "sha256": "a310373f200737f37ab6e24eaca6f9cf54045e801eb112194506472901c97fe2",
+      "maskSha256": "72661ce2f3ab5869309aa2d8c3b5112b63d67d2c351e95c8edc67cfe574a7a6f",
+      "source": "http://farm9.staticflickr.com/8012/6988704388_144a769946_z.jpg"
+    },
+    {
+      "id": 542856,
+      "split": "tune",
+      "stratum": "road",
+      "bytes": 201669,
+      "sha256": "9bd2d9be44355c59e3599f1f5ddcfc06bf8209a0f24b655538e891ae6a4b3fcf",
+      "maskSha256": "3fa90f6f3d1af9752abd662de33b8b99cc4c9842b157b745e54e692db9577590",
+      "source": "http://farm9.staticflickr.com/8285/7826926496_3aa9e9d112_z.jpg"
+    },
+    {
+      "id": 365655,
+      "split": "test",
+      "stratum": "road",
+      "bytes": 169671,
+      "sha256": "66762bdbb86e5f1aa51134a1ea4e02c9c70f0e9c3bcb6beae6d25c97e2adb4c9",
+      "maskSha256": "2382bbf49b1a90f6cadb70960a4e560ceae5ecc6fc1cc2a3ffaafbc5617c0e67",
+      "source": "http://farm4.staticflickr.com/3788/9708425604_ea76a33375_z.jpg"
+    },
+    {
+      "id": 147740,
+      "split": "test",
+      "stratum": "road",
+      "bytes": 180965,
+      "sha256": "0384b4bff79f53a0f2bcc54c99c0f7dc24660dd33f37c9b6dfa6adaa1e4a88ce",
+      "maskSha256": "f9c95ae647813b962bd08762099f42d6ca3d87be6c81569fcd554416991feab1",
+      "source": "http://farm9.staticflickr.com/8042/8026451116_b1bd0c0c0a_z.jpg"
+    },
+    {
+      "id": 547336,
+      "split": "test",
+      "stratum": "road",
+      "bytes": 246773,
+      "sha256": "d89167b4015b2ffb42d4bccabc87fed2de0ca2721f96140fb451b31a52ff9982",
+      "maskSha256": "dd457853112f27a79ae035237fb4d05597502800e71667d38ec85b47b871bda7",
+      "source": "http://farm6.staticflickr.com/5291/5495465828_fb0bf27878_z.jpg"
+    }
+  ]
+}

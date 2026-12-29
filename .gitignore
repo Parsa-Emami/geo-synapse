@@ -52,3 +52,7 @@ web/dist/
 web/public/data/
 web/*.tsbuildinfo
 web/public/tehran/
+
+# Released browser models are identified by their published training reports.
+!web/public/models/tehran-sidewalk.onnx
+!web/public/models/fracture.onnx
