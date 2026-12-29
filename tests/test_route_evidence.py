@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from scripts.route_evidence import (
-    DATA, METRO, PREVIEWS, ROOT, SIDEWALK, STREETS, analyze, digest, encode_rows, interior, screen, selected,
+    DATA, EXTRA, METRO, PREVIEWS, ROOT, SIDEWALK, STREETS, analyze, digest, encode_rows, interior, screen, selected,
 )
 
 
@@ -72,10 +72,13 @@ class RouteEvidenceTest(unittest.TestCase):
         report = json.loads((DATA / "route-results.json").read_bytes())
         self.assertFalse(report["verified"])
         self.assertEqual(report["crackModelSha256"], digest((ROOT / "web/src/crack-model.json").read_bytes()))
-        self.assertEqual([row["id"] for row in report["photos"]], list(STREETS + METRO))
-        self.assertEqual(len(set(STREETS + METRO)), 16)
+        self.assertEqual([row["id"] for row in report["photos"]], list(STREETS + METRO + EXTRA))
+        self.assertEqual(len(set(STREETS + METRO + EXTRA)), 31)
         for row, (code, source) in zip(report["photos"], selected(), strict=True):
             self.assertEqual(row["source"], source)
+            self.assertEqual(row["id"], code)
+            with Image.open(PREVIEWS / f"{code}.webp") as image:
+                self.assertEqual(image.size, (row["width"], row["height"]))
             self.assertEqual(row["previewSha256"], digest((PREVIEWS / f"{code}.webp").read_bytes()))
             self.assertEqual(row["sidewalkPercent"],
                              round(100 * row["sidewalkPixels"] / (row["width"] * row["height"]), 3))
@@ -83,3 +86,23 @@ class RouteEvidenceTest(unittest.TestCase):
             self.assertEqual(row["crackPixels"] is None, row["reason"] is not None)
             if row["crackPixels"] is not None:
                 self.assertTrue(0 <= row["crackPixels"] <= row["innerPixels"] / 4)
+
+    def test_extra_release_keeps_insufficient_and_zero_separate(self):
+        report = json.loads((DATA / "route-results.json").read_bytes())
+        extra = {row["id"]: row for row in report["photos"] if row["source"] == "metro-extra"}
+        self.assertEqual(set(extra), set(EXTRA))
+        self.assertEqual(sum(bool(row["crackPixels"]) for row in extra.values()), 13)
+        self.assertEqual(extra[80562170]["reason"], "insufficient-sidewalk")
+        self.assertIsNone(extra[80562170]["crackPixels"])
+        self.assertEqual(extra[80562170]["innerPixels"], 0)
+        self.assertIsNone(extra[166208972]["reason"])
+        self.assertEqual(extra[166208972]["crackPixels"], 0)
+        self.assertGreaterEqual(extra[166208972]["innerPixels"], 2048)
+
+    def test_original_release_measurements_and_rle_are_unchanged(self):
+        # Pin the initial 16, independent of JSON formatting or added entrances.
+        rows = json.loads((DATA / "route-results.json").read_bytes())["photos"][:16]
+        runs = json.loads((DATA / "route-runs.json").read_bytes())
+        original = {str(code): runs[str(code)] for code in STREETS + METRO}
+        blob = json.dumps([rows, original], sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(digest(blob), "5c09f8e9971ee89e19601819d73a0837d33df1dcf1682b4d375e60711557ebd1")
