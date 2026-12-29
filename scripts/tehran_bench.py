@@ -45,6 +45,18 @@ OPTIONS = ('-c 2048 -b 512 -ub 256 -np 1 -t 4 -tb 4 -ngl 0 --image-max-tokens 10
 DECODE = dict(temperature=0, max_tokens=2, seed=42, grammar='root ::= [0-9]', logprobs=True, top_logprobs=10)
 
 
+# The SoAI V2 template starts in a reasoning channel. This single-user
+# benchmark instead supplies a completed Harmony final-answer prefix. Only
+# one digit can be emitted, with the same decoding rule as the other models.
+FINAL = ("{% for m in messages %}<|start|>{{ m['role'] }}<|message|>"
+         "{{ m['content'] }}<|end|>{% endfor %}"
+         "{% if add_generation_prompt %}<|start|>assistant<|channel|>final<|message|>{% endif %}")
+
+
+def options(model):
+    return OPTIONS + (['--jinja', '--chat-template', FINAL, '--skip-chat-parsing'] if model == '20b' else [])
+
+
 def sources(key):
     _, base, *pairs = MODELS[key]
     for (size, sha, path), name in zip(pairs, ['model.gguf', 'vision.gguf'], strict=True):
@@ -115,7 +127,7 @@ def collect(client, url, model, task, cases, directory):
         print('TRIAL', task, model, row['id'], row['ms'], flush=True)
     return dict(schema='tehran-vlm-v1', model=model, name=MODELS[model][0], task=task,
                 manifest=MANIFEST, runtime=files.ARCHIVE.sha256, digests=[s.sha256 for s in sources(model)],
-                options=OPTIONS, decode=DECODE, prompt=digest(PROMPTS[task].encode()), rows=records)
+                options=options(model), decode=DECODE, prompt=digest(PROMPTS[task].encode()), rows=records)
 
 
 def main():
@@ -133,7 +145,7 @@ def main():
     binary = prepare(directory, args.model, args.task, args.download)
     with tempfile.TemporaryDirectory() as private:
         with server.serve(binary, directory/'model.gguf', directory/'vision.gguf', 19324,
-                          private_home=Path(private), options=OPTIONS) as (client, url):
+                          private_home=Path(private), options=options(args.model)) as (client, url):
             for task in (list(PROMPTS) if args.task == 'both' else [args.task]):
                 report = collect(client, url, args.model, task, cases, directory)
                 data = json.dumps(report, separators=(',', ':'), allow_nan=False)

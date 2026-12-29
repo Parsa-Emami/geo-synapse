@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['feat/tehran-station-coverage-models']
-    paths: ['docs/open-data/tehran-cases.json']
+    paths: ['scripts/tehran_bench.py']
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        model: [2b, 4b, 8b, 12b, 20b]
+        model: ${{ fromJSON(github.event_name == 'push' && '["20b"]' || '["2b","4b","8b","12b","20b"]') }}
         task: [pavement, crack]
     env:
       PYTHON_DOTENV_DISABLED: '1'
