@@ -82,8 +82,13 @@ def check_metro(browser, base):
             panel.get_by_role('button', name='عکس بعدی').click()
         panel.get_by_role('button', name='نمایش نشانه‌های ترک').click()
         expect(mask).to_be_visible()
-        page.locator('.rail-lines a[href="#metro/3"]').click()
-        page.locator('.th-filter select').select_option('0')
+        # A hash navigation may still display the previous suburban line until
+        # React commits. Wait for the new controls before picking a station.
+        third = page.locator('.rail-lines a[href="#metro/3"]')
+        third.click()
+        expect(third).to_have_attribute('aria-current', 'page')
+        page.locator('.th-filter select').select_option(label='۱۶ · تئاتر شهر')
+        expect(page.locator('.rail-pin h2')).to_have_text('تئاتر شهر')
         page.locator('.rail-pin a').click()
         expect(page.locator('.th-card .th-online')).to_be_visible()
         page.locator('a[href="#field"]').click()
