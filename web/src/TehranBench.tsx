@@ -6,6 +6,7 @@ import { models } from '../../docs/open-data/tehran-models.json'
 import { splits as first } from '../../docs/open-data/tehran-fit.json'
 import { splits as next } from '../../docs/open-data/tehran-extra-fit.json'
 import { all as pixels } from '../../docs/open-data/crack-results.json'
+import LocalNetworks from './LocalNetworks'
 import './bench.css'
 
 const Trials = lazy(() => import('./TehranTrials'))
@@ -119,5 +120,6 @@ export default function TehranBench() {
         <Link label="وزن‌های آموزش‌دیده و نتایج" path="open-data/tehran-models.json"/></div>
     </section>
     <LocalResults/>
+    <LocalNetworks/>
   </div>
 }

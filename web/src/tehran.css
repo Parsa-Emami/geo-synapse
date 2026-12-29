@@ -99,3 +99,5 @@
 .th-links {display:flex;gap:8px;margin:14px 0}
 .th-links a {display:flex;flex:1;align-items:center;justify-content:center;gap:6px;padding:9px 3px;color:var(--mint);background:#10313b;border:1px solid #24505a;border-radius:10px;font-size:12px;font-weight:650}
 .th-links a:hover,.th-links a:focus-visible {background:#17444c}
+.th-provider {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.th-provider select {background:#0b1929;color:inherit;border:1px solid #37556b;border-radius:8px;padding:6px}

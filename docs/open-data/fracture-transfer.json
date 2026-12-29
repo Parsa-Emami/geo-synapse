@@ -1,0 +1,15 @@
+{
+  "schema": "surface-transfer-v1",
+  "source": "https://doi.org/10.17632/gsbmknrhkv.6",
+  "archive": "5aaad26cae6e13e6cdd4c2cba6093b4dcce5f8faff744b7b698a9cab4db7d914",
+  "sha256": "7959727fdc6e0c5dc91e9c6f7a461023ebe6dcf009927feb216b1ce0709384ed",
+  "threshold": 0.4,
+  "frames": 130,
+  "positive_pixels": 449269,
+  "tp": 123462,
+  "fp": 59590,
+  "fn": 325807,
+  "precision": 0.674464,
+  "recall": 0.274806,
+  "f1": 0.390504
+}

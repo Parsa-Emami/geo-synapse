@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Run after building web/. Check the static Pages app without a backend or network."""
+import hashlib
 import json
 import os
 import sys
@@ -184,6 +185,14 @@ def check_compare(page):
             expect(board.locator('.tb-focus a')).to_have_attribute(
                 'href', 'https://github.com/Parsa-Emami/geo-synapse/blob/main/docs/open-data/tehran-vlm/20b-' + task + '.json')
             check_width(page)
+    networks = board.get_by_test_id('local-networks')
+    records = json.loads((ROOT / 'docs/open-data/p6-model.json').read_bytes())
+    for split in ('train', 'tune', 'test'):
+        networks.locator(f'[data-split="{split}"]').click()
+        cards = networks.locator('article')
+        expect(cards).to_have_count(5 if split == 'test' else 3)
+        expect(cards.first).to_have_attribute('data-f1', str(records['tehran'][split]['f1']))
+        check_width(page)
     check_trials(page, configs)
     for group, count in [('rain', 3), ('stations', 4)]:
         board.locator(f'[data-key="{group}"]').click()
@@ -440,6 +449,18 @@ def check_release():
     assert visits.read_bytes() == (ROOT/'docs/open-data/tehran-visits.csv').read_bytes()
     expected.add(visits.relative_to(DIST).as_posix())
     expected.add("tehran/metro.json")
+    for file, report in [('fracture', 'fracture'), ('tehran-sidewalk', 'p6-model')]:
+        name = f'models/{file}.onnx'
+        meta = json.loads((ROOT / f'docs/open-data/{report}.json').read_bytes())
+        assert hashlib.sha256((DIST/name).read_bytes()).hexdigest() == meta['sha256']
+        expected.add(name)
+    runtime = ROOT/'web/node_modules/onnxruntime-web/dist'
+    wasm = {hashlib.sha256((runtime / f'ort-wasm-simd-threaded{kind}.wasm').read_bytes()).digest()
+            for kind in ('', '.asyncify')}
+    for file in (DIST/'assets').glob('*.wasm'):
+        wasm.remove(hashlib.sha256(file.read_bytes()).digest())
+        expected.add(file.relative_to(DIST).as_posix())
+    assert not wasm
     expected.update(f'trials/c{i}.png' for i in range(70))
     notice = (DIST/'notices.txt').read_text(encoding='utf-8')
     for manifest in ("metro-photos", "tehran-streets", "metro-extra"):
@@ -470,7 +491,7 @@ def check_release():
     assert not any(p.is_symlink() for p in DIST.rglob("*"))
     assert json.loads(REPORT.read_bytes())["technical_only"] is True
     notices = (DIST / "notices.txt").read_text(encoding="utf-8")
-    for term in ("GeoSynapse research tools", "OpenStreetMap contributors", "three ", "vazirmatn", "lucide-react"):
+    for term in ("onnxruntime-web", "CrackNJ156", "SUT-Crack", "GeoSynapse research tools", "OpenStreetMap contributors", "three ", "vazirmatn", "lucide-react"):
         assert term in notices
 
 
@@ -478,6 +499,7 @@ def main():
     from tehran_browser import check_tehran
     from field_browser import check_field
     from metro_browser import check_metro
+    from map_changes_browser import check_map_changes
 
     check_release()
     with serve() as base, sync_playwright() as playwright:
@@ -489,6 +511,7 @@ def main():
             exercise(browser, base, mobile=False)
             exercise(browser, base, mobile=True)
             check_tehran(browser, base)
+            check_map_changes(browser, base)
             check_field(browser, base)
             check_metro(browser, base)
         finally:

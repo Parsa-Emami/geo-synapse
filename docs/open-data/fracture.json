@@ -1,0 +1,164 @@
+{
+  "schema": "surface-mask-v1",
+  "source": "https://zenodo.org/records/6526409",
+  "archive": "24b272c1cb07bb3f50f463bdb9e6eadf2e8ed434c9a93a4ac4da081ddd398945",
+  "seed": 20261229,
+  "sha256": "7959727fdc6e0c5dc91e9c6f7a461023ebe6dcf009927feb216b1ce0709384ed",
+  "splits": {
+    "train": {
+      "frames": 101,
+      "positive_pixels": 130501,
+      "tp": 68942,
+      "fp": 172451,
+      "fn": 61559,
+      "precision": 0.285601,
+      "recall": 0.528287,
+      "f1": 0.370762
+    },
+    "validation": {
+      "frames": 19,
+      "positive_pixels": 19847,
+      "tp": 6407,
+      "fp": 12717,
+      "fn": 13440,
+      "precision": 0.335024,
+      "recall": 0.32282,
+      "f1": 0.328809
+    },
+    "test": {
+      "frames": 36,
+      "positive_pixels": 76831,
+      "tp": 12533,
+      "fp": 11074,
+      "fn": 64298,
+      "precision": 0.530902,
+      "recall": 0.163124,
+      "f1": 0.249567
+    }
+  },
+  "threshold": 0.4,
+  "selected_epoch": 8,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "threshold": 0.35,
+      "tp": 1881,
+      "fp": 6782,
+      "fn": 17966,
+      "precision": 0.21713,
+      "recall": 0.094775,
+      "f1": 0.131954
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.8,
+      "tp": 4391,
+      "fp": 20274,
+      "fn": 15456,
+      "precision": 0.178026,
+      "recall": 0.221243,
+      "f1": 0.197295
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.25,
+      "tp": 4450,
+      "fp": 18349,
+      "fn": 15397,
+      "precision": 0.195184,
+      "recall": 0.224215,
+      "f1": 0.208695
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.9,
+      "tp": 3754,
+      "fp": 20075,
+      "fn": 16093,
+      "precision": 0.157539,
+      "recall": 0.189147,
+      "f1": 0.171902
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.7,
+      "tp": 4946,
+      "fp": 13543,
+      "fn": 14901,
+      "precision": 0.26751,
+      "recall": 0.249206,
+      "f1": 0.258034
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.15,
+      "tp": 5294,
+      "fp": 12301,
+      "fn": 14553,
+      "precision": 0.300881,
+      "recall": 0.266741,
+      "f1": 0.282784
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.05,
+      "tp": 5007,
+      "fp": 10816,
+      "fn": 14840,
+      "precision": 0.316438,
+      "recall": 0.25228,
+      "f1": 0.28074
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.4,
+      "tp": 6407,
+      "fp": 12717,
+      "fn": 13440,
+      "precision": 0.335024,
+      "recall": 0.32282,
+      "f1": 0.328809
+    },
+    {
+      "epoch": 9,
+      "threshold": 0.05,
+      "tp": 4248,
+      "fp": 13639,
+      "fn": 15599,
+      "precision": 0.237491,
+      "recall": 0.214037,
+      "f1": 0.225155
+    },
+    {
+      "epoch": 10,
+      "threshold": 0.05,
+      "tp": 4007,
+      "fp": 8383,
+      "fn": 15840,
+      "precision": 0.323406,
+      "recall": 0.201894,
+      "f1": 0.248596
+    },
+    {
+      "epoch": 11,
+      "threshold": 0.05,
+      "tp": 5440,
+      "fp": 17242,
+      "fn": 14407,
+      "precision": 0.239838,
+      "recall": 0.274097,
+      "f1": 0.255825
+    },
+    {
+      "epoch": 12,
+      "threshold": 0.2,
+      "tp": 5259,
+      "fp": 13247,
+      "fn": 14588,
+      "precision": 0.284178,
+      "recall": 0.264977,
+      "f1": 0.274242
+    }
+  ],
+  "parameters": 20657
+}

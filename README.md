@@ -43,6 +43,10 @@ python -m app.services.network_service docs/examples/network.json --output artif
 | P2 | [آزمون شهری پوشش گیاهی روی ۳۷ عکس COCO](docs/COCO_GREEN.md)، [نظر انسان دربارهٔ ۲۰۰ عکس بمبئی](docs/MUMBAI_SOURCES.md) و [پیمایش جداگانهٔ لندن](docs/LONDON_CONTEXT.md) | ماسک دستی و [سه نظر کارشناسی و سه نظر شهروندی](docs/HUMAN_PANELS.md) برای هر عکس اعتبارسنجی مستقل تهران |
 | P3 | [فهرست بازدید ۱۷ مبدأ](docs/open-data/tehran-visits.csv)، [پنج مترو و پنج BRT](docs/STATION_PLAN.md)، [برش‌های شبکه و دو مبدأ متصل](docs/STATION_PROFILES.md) | بررسی محل‌ها، کفایت نمونه و برداشت جداگانه برای [مطالعهٔ اصلی](docs/MAIN_PHASE.md) |
 | P4 | [کنترل آمادگی و کفایت](docs/TEHRAN_READINESS.md)، [پوشش مسیر و شکاف داده](docs/WALK_REPORT.md)، [تحلیل حساسیت](docs/SPATIAL_SENSITIVITY.md) و [انتشار عمومی نتایج](https://parsa-emami.github.io/geo-synapse/#study) | پیوند امتیاز معتبر با قطعهٔ تأییدشده پیش از تفسیر کیفیت، اولویت و خوشه‌های مکانی |
+| P5 | [عکس‌های ۷ توقف دیگر](docs/P5_SOURCES.md) و [برنامهٔ برداشت CSV](docs/METRO_COVERAGE.md) برای ۱۶۵ توقف | برای ۱۳ توقف هنوز عکس و برای هر ۲۰ توقف مورد بررسی هنوز نمای تازهٔ قابل تأیید لازم است |
+| P6 | [آموزش روی ماسک‌های COCO و نقاط تهران، بازآزمایی و ابزار ترسیم ماسک](docs/TEHRAN_P6.md) | اعتبارسنجی با ماسک انسانی محلی، به‌ویژه برای تفکیک سواره‌رو و فضای داخلی |
+| P7 | [آزمون ترک در دو شهر و اجرای خصوصی ONNX در مرورگر](docs/TEHRAN_FRACTURE.md) | ارزیابی در محل با عکس‌های نزدیک از پیاده‌روهای تهران |
+| P8 | [تفاوت نقشه‌های تاریخ‌دار، تطبیق دو نوبت بازدید و ارجاع](docs/TEHRAN_P8.md) | برداشت مستقل در دو تاریخ و تأیید پژوهشگر |
 
 ### دو محاسبهٔ آفلاین با دادهٔ واقعی
 

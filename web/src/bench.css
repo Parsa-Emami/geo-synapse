@@ -65,3 +65,8 @@ button.tb-row:hover, .tb-choice button:hover { background:#23435a; }
  .tb-trials { padding:10px; }
  .tb-example-row { grid-template-columns:1.6fr .55fr .9fr 1fr; font-size:11px; }
 }
+.network-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:16px 0}
+.network-metrics article {display:grid;align-content:start;gap:6px;padding:15px;border-radius:14px;background:#0b1929;font-size:12px}
+.network-metrics h3 {font-size:14px;margin:0}
+.network-metrics small {font-size:11px;color:#a7c2d7}
+.network-metrics strong {text-align:right;font-size:22px;color:var(--mint)}

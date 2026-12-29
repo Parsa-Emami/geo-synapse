@@ -3,12 +3,15 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from
 import { Camera, ChevronDown, ImagePlus } from 'lucide-react'
 import { docs, fa } from './data'
 import { inspectSurface, MAX_SIDE, type Inspection } from './surface'
+import { splits as fractureScores } from '../../docs/open-data/fracture.json'
+import { runVision } from './runVision'
+import type { Scope } from './vision'
 import './surface.css'
 
 type Location = { lat: number; lon: number }
 type Point = { x: number; y: number }
 type Crop = Point & { w: number; h: number }
-type Review = { source: ImageData; overlay: ImageData; regions: number }
+type Review = { source: ImageData; overlay: ImageData; regions: number; model?: boolean }
 const bottom = { x: 0, y: 0.5, w: 1, h: 0.5 }
 const full = { x: 0, y: 0, w: 1, h: 1 }
 const center = { x: 0.5, y: 0.5 }
@@ -77,7 +80,10 @@ function Inspector({ lat, lon }: Location) {
   const preview = useRef<HTMLCanvasElement>(null)
   const request = useRef(0)
   const worker = useRef<Worker | null>(null)
-  const [learned, setLearned] = useState(false)
+  const [mode, setMode] = useState<'lines' | 'mlp' | 'onnx'>('lines')
+  const [scope, setScope] = useState<Scope>('scene')
+  const [cpu, setCpu] = useState(false)
+  const cancel = useRef<(() => void) | undefined>(undefined)
   const [busy, setBusy] = useState(false)
   const [photo, setPhoto] = useState<HTMLCanvasElement>()
   const [crop, setCrop] = useState<Crop>(bottom)
@@ -89,10 +95,14 @@ function Inspector({ lat, lon }: Location) {
 
   useEffect(() => () => {
     request.current++
+    cancel.current?.()
+    cancel.current = undefined
     worker.current?.terminate()
   }, [])
 
   function select(area: Crop) {
+    cancel.current?.()
+    cancel.current = undefined
     worker.current?.terminate()
     worker.current = null
     setBusy(false)
@@ -105,7 +115,7 @@ function Inspector({ lat, lon }: Location) {
   function clear() {
     request.current++
     setPhoto(undefined)
-    select(bottom)
+    select(mode === 'onnx' && scope === 'scene' ? full : bottom)
   }
   async function load(input: HTMLInputElement) {
     const file = input.files?.[0]
@@ -197,10 +207,39 @@ function Inspector({ lat, lon }: Location) {
       : 'خط باریکی پیدا نشد. ممکن است خرابی در این تصویر دیده نشود.')
   }
 
+  function analyzeModel(source: ImageData) {
+    if (Math.min(source.width, source.height) < 128) return setMessage(messages.small)
+    let min = 255, max = 0
+    for (let i = 0; i < source.data.length; i += 4) {
+      if (source.data[i+3] < 250) return setMessage(messages.exposure)
+      const level = (source.data[i] + source.data[i+1] + source.data[i+2])/3
+      min = Math.min(level, min)
+      max = Math.max(level, max)
+    }
+    if (max - min < 24) return setMessage(messages.contrast)
+    setBusy(true)
+    cancel.current = runVision(source, scope, cpu,
+      provider => setMessage(provider === 'webgpu' ? 'در حال اجرای WebGPU روی دستگاه…' : 'در حال اجرای WebAssembly روی دستگاه…'),
+      result => {
+        setBusy(false)
+        if (!result) return setMessage('بارگیری یا اجرای مدل ممکن نشد. اتصال و پشتیبانی مرورگر را بررسی کنید.')
+        const engine = result.provider === 'webgpu' ? 'WebGPU' : 'WebAssembly'
+        setReview({ source, overlay: result.overlay, regions: 0, model: true })
+        setHighlight(true)
+        const zone = scope === 'scene' ? result.pavement : result.pixels
+        if (!zone) return setMessage(engine + ' · سطح معبر تشخیص داده نشد. محدودهٔ کف را دستی انتخاب کنید.')
+        const area = scope === 'scene' ? 'سطح احتمالی معبر ' + fa(100*zone/result.pixels, 1) + '٪ قاب · ' : ''
+        setMessage(engine + ' · ' + area + (result.cracks
+          ? fa(result.cracks) + ' پیکسل مشکوک به ترک در شبکهٔ ۵۱۲ × ۵۱۲. درز و سایه را بررسی کنید.'
+          : 'نشانه‌ای بالاتر از آستانه پیدا نشد. سلامت مسیر تأیید نشده است.'))
+      })
+  }
+
   function analyze() {
     if (!photo || busy) return
     const source = readCrop(photo, crop)
-    if (!learned) return finish(source, inspectSurface(source))
+    if (mode === 'onnx') return analyzeModel(source)
+    if (mode === 'lines') return finish(source, inspectSurface(source))
     setBusy(true)
     setMessage('در حال بررسی عکس روی دستگاه…')
     const failed = () => {
@@ -239,12 +278,30 @@ function Inspector({ lat, lon }: Location) {
       </div>
       {photo && <>
         <div className="surface-row" role="group" aria-label="روش بررسی عکس">
-          <button type="button" aria-pressed={!learned}
-            onClick={() => { select(crop); setLearned(false) }}>خطوط تیره</button>
-          <button type="button" aria-pressed={learned}
-            onClick={() => { select(crop); setLearned(true) }}>مدل آموزش‌دیده</button>
+          <button type="button" aria-pressed={mode === 'lines'}
+            onClick={() => { select(crop); setMode('lines') }}>خطوط تیره</button>
+          <button type="button" aria-pressed={mode === 'mlp'}
+            onClick={() => { select(crop); setMode('mlp') }}>مدل آموزش‌دیده</button>
+          <button type="button" aria-pressed={mode === 'onnx'} data-testid="local-onnx"
+            onClick={() => { select(full); setScope('scene'); setMode('onnx') }}>مدل تهران · ONNX</button>
         </div>
-        {learned && <p>مدل با عکس‌های واقعی سطوح مختلف آموزش دیده است. دقت آن در تهران مشخص نیست.{' '}
+        {mode === 'onnx' && <>
+          <div className="surface-row" role="group" aria-label="ورودی شبکه">
+            <button type="button" aria-pressed={scope === 'scene'}
+              onClick={() => { select(full); setScope('scene') }}>نمای مسیر</button>
+            <button type="button" aria-pressed={scope === 'surface'}
+              onClick={() => { select(bottom); setScope('surface') }}>برش دستی کف</button>
+          </div>
+          <p>{scope === 'scene'
+            ? 'فیروزه‌ای محدودهٔ احتمالی معبر است و نارنجی نشانه‌های ترک داخل آن. مدل ممکن است سواره‌رو را با پیاده‌رو اشتباه بگیرد.'
+            : 'فقط کف را انتخاب کنید. مدل ترک بدون تشخیص محدودهٔ معبر اجرا می‌شود.'}
+            {' '}مدل در آزمون نانجینگ فقط {fa(fractureScores.test.recall*100, 1)}٪ پیکسل‌های ترک را پیدا کرد. اعتبارسنجی میدانی تهران انجام نشده است.</p>
+          {!review && <>
+            <label><input type="checkbox" checked={cpu} disabled={busy} onChange={e => setCpu(e.target.checked)}/> فقط پردازندهٔ مرکزی</label>
+            <p>بارگیری اولیهٔ موتور محلی حدود ۱۵ تا ۳۰ مگابایت است.</p>
+          </>}
+        </>}
+        {mode === 'mlp' && <p>مدل با عکس‌های واقعی سطوح مختلف آموزش دیده است. دقت آن در تهران مشخص نیست.{' '}
           <a href={docs + 'CRACK_MODEL.md'} target="_blank" rel="noreferrer">روش و نتایج آزمون</a>
         </p>}
         {!review && <p>دو گوشهٔ مقابل بخش کف را بزنید یا با کلیدهای جهت و Enter مشخص کنید.</p>}
@@ -266,6 +323,8 @@ function Inspector({ lat, lon }: Location) {
         {message || (anchor ? 'گوشهٔ مقابل را مشخص کنید.' : '')}
       </div>
       {review && <div className="surface-row">
+        {review.model && <button type="button" onClick={() => setHighlight(!highlight)}
+          aria-pressed={highlight}>نمایش ماسک</button>}
         {review.regions > 0 && <button type="button" onClick={() => setHighlight(!highlight)}
           aria-pressed={highlight}>نشانه‌های نارنجی</button>}
         <button type="button" onClick={() => select(crop)}>تغییر محدوده</button>

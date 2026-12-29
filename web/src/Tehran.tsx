@@ -2,7 +2,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpLeft, Clock3, Download, LocateFixed, MapPin, RefreshCw, Search, TrainFront, ClipboardCheck, X } from 'lucide-react'
 import { docs, fa, get } from './data'
-import { refresh } from './fresh'
+import { refresh, sources, type Source } from './fresh'
 import {
   coord, coordinates, distance, districtAt, exportMap, kinds, normalize,
   type CityIndex, type Fresh, type Pin, type Point, type Target
@@ -138,6 +138,7 @@ function MapPage({ data, base }: MapData) {
   const [district, setDistrict] = useState(0)
   const [filter, setFilter] = useState<Kind>()
   const [pin, setPin] = useState<Pin>()
+  const [source, setSource] = useState<Source>('Private.coffee')
   const [fresh, setFresh] = useState<Fresh>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -211,7 +212,7 @@ function MapPage({ data, base }: MapData) {
     request.current = controller
     setBusy(true)
     try {
-      const response = await refresh(pin.lat, pin.lon, controller.signal)
+      const response = await refresh(pin.lat, pin.lon, controller.signal, source)
       if (controller.signal.aborted) return
       if (Date.parse(response.timestamp) < Date.parse(fresh?.timestamp ?? data.timestamp))
         throw Error('نسخهٔ آنلاین قدیمی‌تر است. دادهٔ فعلی حفظ شد.')
@@ -219,7 +220,7 @@ function MapPage({ data, base }: MapData) {
         const n = districtAt(data.districts,p)
         return n ? [{...p,district:n}] : []
       })
-      setFresh({...response, lat:pin.lat,lon:pin.lon, candidates})
+      setFresh({...response, provider: source, lat:pin.lat,lon:pin.lon, candidates})
       setPin({...pin, target:candidates.find(p => p.id === pin.target?.id)})
       setPaths(true)
     } catch (e) {
@@ -257,7 +258,7 @@ function MapPage({ data, base }: MapData) {
       </div>
       {error && <p role="alert" className="th-error">{error}</p>}
       {fresh && <div className="th-live">
-        <span>بررسی آنلاین در شعاع ۳۰۰ متر · {fa(fresh.candidates.length)} نشان<br/>{date(fresh.timestamp)}</span>
+        <span>بررسی آنلاین در شعاع ۳۰۰ متر · {fa(fresh.candidates.length)} نشان<br/>{date(fresh.timestamp)} · <bdi>{fresh.provider}</bdi></span>
         <button onClick={() => {clear(); setFresh(undefined)}}>بازگشت به نسخهٔ شهر</button>
       </div>}
       {pin && <section className="th-card">
@@ -275,10 +276,15 @@ function MapPage({ data, base }: MapData) {
             : 'برچسب کیفیت سطح برای بازبینی انتخاب شده است.'} اولویت، درصد احتمال خرابی نیست.</p>
         </> : <p>{inRange.length ? fa(inRange.length)+' نشان در ۳۰۰ متری این نقطه وجود دارد.' :
           'در ۳۰۰ متری این نقطه نشانه‌ای پیدا نشد. وضعیت واقعی مسیر نامشخص است.'}</p>}
+        <label className="th-provider">سرویس نقشه
+          <select dir="ltr" value={source} disabled={busy} onChange={e => setSource(e.target.value as Source)}>
+            {Object.keys(sources).map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
         <button className="th-online" onClick={busy ? stop : online}><RefreshCw size={15}/>
           {busy ? 'در حال بررسی… لغو' : 'بررسی آنلاین ۳۰۰ متر اطراف'}
         </button>
-        <p className="th-privacy">با این دکمه مختصات به Overpass در Private.coffee ارسال می‌شود. فقط آخرین محدودهٔ آنلاین روی نقشه می‌ماند.</p>
+        <p className="th-privacy">با این دکمه مختصات به <bdi>{source}</bdi> ارسال می‌شود. فقط آخرین محدودهٔ آنلاین روی نقشه می‌ماند.</p>
         <Suspense fallback={null}><SurfaceCheck lat={pin.lat} lon={pin.lon}/></Suspense>
         <div className="th-refs">
           <a href={'#tehran/'+(target && data.candidates.some(t => t.id === target.id) ? target.id : coord(pin).replace(' ',''))}>پیوند نقطه</a>

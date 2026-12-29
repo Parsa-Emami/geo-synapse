@@ -126,3 +126,16 @@ test('provider outage and timeout are actionable, not zero candidates', async t 
   t.mock.method(AbortSignal, 'timeout', () => AbortSignal.abort())
   await assert.rejects(request(), /زمان دریافت/)
 })
+
+test('only a separate explicit request sends a pin to the second provider', async t => {
+  const fetch = mockFetch(t, async () => new Response('', { status: 504 }))
+  await assert.rejects(request(), /در دسترس نیست/)
+  assert.equal(fetch.mock.callCount(), 1)
+  const signal = new AbortController().signal
+  await assert.rejects(refresh(lat, lon, signal, 'Overpass-API.de'), /در دسترس نیست/)
+  assert.equal(fetch.mock.calls[1].arguments[0], 'https://overpass-api.de/api/interpreter')
+  await assert.rejects(refresh(lat, lon, signal, 'Overpass-API.de'), /ثانیه/)
+  await assert.rejects(request(), /ثانیه/)
+  await assert.rejects(refresh(lat, lon, signal, 'untrusted' as never), /نامعتبر/)
+  assert.equal(fetch.mock.callCount(), 2)
+})

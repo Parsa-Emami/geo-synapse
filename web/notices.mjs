@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { gunzipSync } from 'node:zlib'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -37,10 +38,24 @@ for (const name of ['metro-photos', 'tehran-streets', 'metro-extra']) {
   }
 }
 
+notices.push(`GeoSynapse experimental local models
+CrackNJ156 by Zhengsen Xu, https://zenodo.org/records/6526409
+SUT-Crack by Mohammadreza Sabouri and Alireza Sepidbar, https://doi.org/10.17632/gsbmknrhkv.6
+COCO panoptic annotations, https://cocodataset.org/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CrackNJ156 training and SUT-Crack external evaluation use resized, tiled masks.
+Pavement training uses COCO masks, CC BY 2.0 photos and sparse Tehran labels.
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+COCO Flickr sources (resized for research)\n` +
+  JSON.parse(read('../docs/open-data/p6-coco.json')).images.map(p => p.source).join('\n'))
+
 // Include both font families and React DOM's scheduler, without build tools or types.
 for (const name of [...Object.keys(dependencies), 'scheduler'].sort()) {
   const { version } = JSON.parse(read(`node_modules/${name}/package.json`))
-  const license = read(`node_modules/${name}/LICENSE`)
+  const license = name === 'onnxruntime-web'
+    ? read('licenses/onnxruntime.txt') + '\n' +
+      gunzipSync(readFileSync(new URL('licenses/onnxruntime-third-party.txt.gz', import.meta.url))).toString()
+    : read(`node_modules/${name}/LICENSE`)
   notices.push(`${name} ${version}\n\n${license.trim()}`)
 }
 

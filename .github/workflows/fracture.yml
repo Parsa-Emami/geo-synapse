@@ -2,17 +2,12 @@ name: Reproduce surface segmentation
 
 on:
   workflow_dispatch:
-  pull_request:
-    types: [opened]
-    paths:
-      - scripts/tehran_fracture.py
 
 permissions:
   contents: read
 
 jobs:
   train:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/tehran-p5-p8-local-inference')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

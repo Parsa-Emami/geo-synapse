@@ -47,6 +47,7 @@ export function mapChanges(archive: Archive, city: Current, fresh?: Fresh) {
   }
   return { data: { rows, from: start.timestamp, to: end.timestamp,
     from_sha256: start.sha256, to_sha256: fresh ? null : city.sha256,
+    provider: fresh?.provider,
     scope: fresh ? { center: [fresh.lon, fresh.lat], radius_m: fresh.radius } : 'Tehran',
     before_count: a.length, after_count: b.length } }
 }

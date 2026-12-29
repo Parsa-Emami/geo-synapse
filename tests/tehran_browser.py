@@ -14,6 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 
 INDEX = Path(__file__).resolve().parents[1] / "web" / "dist" / "tehran" / "index.json"
 ENDPOINT = "https://overpass.private.coffee/api/interpreter"
+ALTERNATIVE = "https://overpass-api.de/api/interpreter"
 LAT, LON = 35.701255, 51.405269
 WAY = 9_000_000_000_001
 
@@ -48,7 +49,7 @@ def check_snapshot(data, targets):
     assert not expected
 
 
-def check_photo(page):
+def check_photo(page, mobile, local):
     image = Image.new("RGB", (256, 256), "#a0a0a0")
     ImageDraw.Draw(image).line((105, 0, 105, 255), fill="#282828", width=2)
     buffer = BytesIO()
@@ -71,6 +72,38 @@ def check_photo(page):
     expect(panel.locator(".surface-status")).to_contain_text("ناحیه")
     expect(overlay).to_have_attribute("aria-pressed", "true")
     expect(panel.locator('input[type=file]').first).to_have_value("")
+    assert not any(name.endswith(('.wasm', '.onnx')) for name in local)
+    photo = INDEX.parents[1]/'evidence/203148109.webp'
+    panel.locator('input[type=file]').first.set_input_files(photo)
+    panel.get_by_test_id('local-onnx').click()
+    cpu = panel.get_by_role('checkbox')
+    if mobile:
+        cpu.check()
+    scan = panel.get_by_role("button", name="بررسی محدوده")
+    scan.click()
+    mask = panel.get_by_role('button', name='نمایش ماسک')
+    expect(mask).to_be_visible(timeout=90000)
+    expect(panel.locator('.surface-status')).to_contain_text(
+        re.compile('WebAssembly' if mobile else 'WebAssembly|WebGPU'))
+    assert {'tehran-sidewalk.onnx', 'fracture.onnx'} <= set(local)
+    assert any(name.endswith('.wasm') for name in local)
+    print('Browser inference', panel.locator('.surface-status').inner_text())
+    mask.click()
+    expect(mask).to_have_attribute('aria-pressed', 'false')
+    panel.get_by_role('button', name='برش دستی کف').click()
+    cpu.check()
+    panel.get_by_role('button', name='کل عکس').click()
+    scan.click()
+    expect(mask).to_be_visible(timeout=30000)
+    expect(panel.locator('.surface-status')).to_contain_text('WebAssembly')
+    if not mobile:
+        # A valid HTTP response with invalid model bytes must never yield an overlay.
+        page.route('**/models/fracture.onnx', lambda route: route.fulfill(body=b'corrupt'))
+        panel.get_by_role('button', name='تغییر محدوده').click()
+        scan.click()
+        expect(panel.locator('.surface-status')).to_contain_text('ممکن نشد', timeout=30000)
+        expect(mask).to_have_count(0)
+        page.unroute('**/models/fracture.onnx')
     check_width(page)
     panel.locator("summary").click()
     expect(panel.locator("canvas")).to_have_count(0)
@@ -94,11 +127,12 @@ def exercise(browser, base, index, mobile):
         if request.url.startswith(base) and request.method == "GET":
             local.append(Path(urlsplit(request.url).path).name)
             return route.continue_()
-        if request.url == ENDPOINT and request.method == "POST":
+        if request.url in (ENDPOINT, ALTERNATIVE) and request.method == "POST":
             requests.append(parse_qs(request.post_data or ""))
-            return route.fulfill(status=503 if mobile else 200,
+            unavailable = mobile and request.url == ENDPOINT
+            return route.fulfill(status=503 if unavailable else 200,
                                  headers={"Access-Control-Allow-Origin": "*"},
-                                 json={} if mobile else fixture)
+                                 json={} if unavailable else fixture)
         errors.append(f"Unexpected request {request.method} {request.url}")
         route.abort()
 
@@ -167,7 +201,7 @@ def exercise(browser, base, index, mobile):
         search.press("Enter")
         expect(card).to_contain_text(str(LAT))
         expect(canvas).to_have_attribute("data-detail", "ready")
-        check_photo(page)
+        check_photo(page, mobile, local)
         assert not requests, "Map interaction or private image analysis sent a request to Overpass"
 
         page.locator(".th-online").click()
@@ -194,7 +228,14 @@ def exercise(browser, base, index, mobile):
         expect(canvas).to_have_attribute("data-detail", "ready")
         expect(card).to_contain_text(str(LAT))
         check_width(page)
-        if not mobile:
+        if mobile:
+            page.locator(".th-provider select").select_option(label="Overpass-API.de")
+            assert len(requests) == 1
+            page.locator(".th-online").click()
+            expect(page.locator(".th-live")).to_contain_text("Overpass-API.de")
+            assert download(page, index)["refresh"]["provider"] == "Overpass-API.de"
+            assert len(requests) == 2
+        else:
             page.locator(".th-live button").click()
             expect(page.locator(".th-live")).to_have_count(0)
             if targets:
