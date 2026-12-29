@@ -1,0 +1,421 @@
+{
+  "source": "https://github.com/supervisely-ecosystem/cracks-synthetic-dataset/tree/e9779cb3ef89fa6d271e7f1abe9383855422a836",
+  "archive_sha256": "04fc2f8aa062ce9617bae7db1e3a3677da5620674021ede5ed89b94b00c86b2c",
+  "weights_sha256": "627f2f198c2042b84f8c52fcd1443970a407557ea141ed6a0fd641f88570cdda",
+  "split": {
+    "train": 40,
+    "tune": 10,
+    "test": 20
+  },
+  "cutoff": 1.75,
+  "all": {
+    "mlp": {
+      "images": 20,
+      "tp": 43131,
+      "fp": 32108,
+      "fn": 51677,
+      "abstained": 0,
+      "precision": 0.573253,
+      "recall": 0.45493,
+      "f1": 0.507283
+    },
+    "baseline": {
+      "images": 20,
+      "tp": 22053,
+      "fp": 11612,
+      "fn": 72755,
+      "abstained": 8,
+      "precision": 0.655072,
+      "recall": 0.232607,
+      "f1": 0.343309
+    }
+  },
+  "20220820": {
+    "mlp": {
+      "images": 17,
+      "tp": 30770,
+      "fp": 24772,
+      "fn": 24868,
+      "abstained": 0,
+      "precision": 0.553995,
+      "recall": 0.553039,
+      "f1": 0.553517
+    },
+    "baseline": {
+      "images": 17,
+      "tp": 16835,
+      "fp": 11333,
+      "fn": 38803,
+      "abstained": 6,
+      "precision": 0.597664,
+      "recall": 0.302581,
+      "f1": 0.401761
+    }
+  },
+  "sidewalk": {
+    "mlp": {
+      "images": 3,
+      "tp": 12361,
+      "fp": 7336,
+      "fn": 26809,
+      "abstained": 0,
+      "precision": 0.627557,
+      "recall": 0.315573,
+      "f1": 0.419964
+    },
+    "baseline": {
+      "images": 3,
+      "tp": 5218,
+      "fp": 279,
+      "fn": 33952,
+      "abstained": 2,
+      "precision": 0.949245,
+      "recall": 0.133214,
+      "f1": 0.23364
+    }
+  },
+  "paired": {
+    "mlp": {
+      "images": 12,
+      "tp": 27625,
+      "fp": 12240,
+      "fn": 37668,
+      "abstained": 0,
+      "precision": 0.692964,
+      "recall": 0.423093,
+      "f1": 0.5254
+    },
+    "baseline": {
+      "images": 12,
+      "tp": 22053,
+      "fp": 11612,
+      "fn": 43240,
+      "abstained": 0,
+      "precision": 0.655072,
+      "recall": 0.337754,
+      "f1": 0.445704
+    }
+  },
+  "test_rows": [
+    {
+      "group": "20220820",
+      "id": "6",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5281,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 1241,
+        "fp": 5656,
+        "fn": 4040,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "7",
+      "baseline": {
+        "tp": 1199,
+        "fp": 482,
+        "fn": 993,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 1462,
+        "fp": 1773,
+        "fn": 730,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "8",
+      "baseline": {
+        "tp": 680,
+        "fp": 111,
+        "fn": 1229,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 457,
+        "fp": 83,
+        "fn": 1452,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "9",
+      "baseline": {
+        "tp": 1239,
+        "fp": 161,
+        "fn": 1075,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 913,
+        "fp": 309,
+        "fn": 1401,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "10",
+      "baseline": {
+        "tp": 1775,
+        "fp": 112,
+        "fn": 1430,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 1307,
+        "fp": 176,
+        "fn": 1898,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "11",
+      "baseline": {
+        "tp": 1853,
+        "fp": 2627,
+        "fn": 829,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 2161,
+        "fp": 1554,
+        "fn": 521,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "12",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2849,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 2357,
+        "fp": 3746,
+        "fn": 492,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "13",
+      "baseline": {
+        "tp": 1044,
+        "fp": 3815,
+        "fn": 2294,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 1513,
+        "fp": 1640,
+        "fn": 1825,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "14",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3652,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 1969,
+        "fp": 1322,
+        "fn": 1683,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "15",
+      "baseline": {
+        "tp": 560,
+        "fp": 170,
+        "fn": 1824,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 574,
+        "fp": 246,
+        "fn": 1810,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "16",
+      "baseline": {
+        "tp": 1662,
+        "fp": 760,
+        "fn": 267,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 1811,
+        "fp": 1213,
+        "fn": 118,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "17",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2721,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 1744,
+        "fp": 1376,
+        "fn": 977,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "18",
+      "baseline": {
+        "tp": 3402,
+        "fp": 2437,
+        "fn": 1464,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 2499,
+        "fp": 1148,
+        "fn": 2367,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "19",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4650,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 4040,
+        "fp": 1802,
+        "fn": 610,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "20",
+      "baseline": {
+        "tp": 3192,
+        "fp": 324,
+        "fn": 915,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 3375,
+        "fp": 924,
+        "fn": 732,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "21",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6090,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 3112,
+        "fp": 1205,
+        "fn": 2978,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "20220820",
+      "id": "22",
+      "baseline": {
+        "tp": 229,
+        "fp": 334,
+        "fn": 1240,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 235,
+        "fp": 599,
+        "fn": 1234,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "sidewalk",
+      "id": "53",
+      "baseline": {
+        "tp": 5218,
+        "fp": 279,
+        "fn": 29680,
+        "abstained": 0
+      },
+      "mlp": {
+        "tp": 11318,
+        "fp": 2575,
+        "fn": 23580,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "sidewalk",
+      "id": "54",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2047,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 820,
+        "fp": 2333,
+        "fn": 1227,
+        "abstained": 0
+      }
+    },
+    {
+      "group": "sidewalk",
+      "id": "55",
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2225,
+        "abstained": 1
+      },
+      "mlp": {
+        "tp": 223,
+        "fp": 2428,
+        "fn": 2002,
+        "abstained": 0
+      }
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
+import type { railLayer } from './metro'
 import { fa } from './data'
 import { project, kinds, type CityIndex, type View, type Target, type Fresh, type Pin, type Size } from './tehran'
 
 export type Feature = [string, string, number[]]
 export type Tile = { paths: Map<string, Path2D>; labels: [string, number, number, number][] }
 export type Hit = { x: number; y: number; targets: Target[] }
-export type Selection = { pin?: Pin; district: number; fresh?: Fresh; targets: Target[]; paths: boolean }
+export type Selection = { rail?: ReturnType<typeof railLayer>; pin?: Pin; district: number; fresh?: Fresh; targets: Target[]; paths: boolean }
 
 function trace(path: Path2D, coords: number[]) {
   path.moveTo(coords[0] / 10, coords[1] / 10)
@@ -34,7 +35,7 @@ export function draw(canvas: HTMLCanvasElement, index: CityIndex, v: View, size:
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)
   }
-  const { district, pin, targets, fresh, paths } = selection
+  const { district, pin, targets, fresh, paths, rail } = selection
   const s = v.scale, tx = width / 2 - v.x * s, ty = height / 2 - v.y * s
   const screen = (p: {x:number; y:number}) => ({ x: p.x * s + tx, y: p.y * s + ty })
   const visible = (x: number, y: number, pad = 0) =>
@@ -128,6 +129,15 @@ export function draw(canvas: HTMLCanvasElement, index: CityIndex, v: View, size:
     ctx.stroke(outline)
   }
   ctx.setLineDash([])
+  if (rail) {
+    ctx.lineJoin = ctx.lineCap = 'round'
+    ctx.lineWidth = 7 / s
+    ctx.strokeStyle = '#06121f'
+    ctx.stroke(rail.path)
+    ctx.strokeStyle = rail.color
+    ctx.lineWidth = 4 / s
+    ctx.stroke(rail.path)
+  }
   reset()
   ctx.lineJoin = 'round'
   ctx.textAlign = 'center'
@@ -178,7 +188,26 @@ export function draw(canvas: HTMLCanvasElement, index: CityIndex, v: View, size:
     }
   }
   for (const {x,y} of hits.values()) occupied.push([x,y,13])
-  if (s < .1) {
+  if (rail) {
+    const stops = rail.stations.map(st => ({ ...screen(project(st)), name:st.name }))
+    for (const {x,y} of stops) {
+      if (!visible(x,y,8)) continue
+      ctx.beginPath()
+      ctx.arc(x, y, s > .04 ? 6 : 4, 0, Math.PI * 2)
+      ctx.fillStyle = '#fff'
+      ctx.fill()
+      ctx.strokeStyle = '#101b29'
+      ctx.lineWidth = 2
+      ctx.stroke()
+      occupied.push([x,y,6])
+    }
+    // Make room for termini first, then label the other visible stops.
+    for (const {x,y,name} of [stops[0], stops[stops.length-1], ...stops]) {
+      const w = name.length * 3.8 + 22
+      label(name, x + (x + 2*w < width ? w : -w), y, '#f6fbff', 12)
+    }
+  }
+  if (!rail && s < .1) {
     for (const d of index.districts) {
       const {x,y} = screen(project({lon:d.center[0],lat:d.center[1]}))
       label('منطقه ' + fa(d.number), x, y, '#d1e7f1', 12)
@@ -187,7 +216,7 @@ export function draw(canvas: HTMLCanvasElement, index: CityIndex, v: View, size:
   if (s >= .05) {
     for (const [kind, name, lon, lat] of index.labels) {
       const {x,y} = screen(project({lon,lat}))
-      if (kind === 'metro' && s < .24) continue
+      if (kind === 'metro' && (rail || s < .24)) continue
       label(kind === 'metro' ? 'Ⓜ ' + name : name, x, y, kind === 'metro' ? '#93d5ff' : '#d4e4eb', 13)
     }
     for (const tile of tiles) for (const [name, u, w, rank] of tile.labels) {

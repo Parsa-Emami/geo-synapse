@@ -16,17 +16,18 @@ type Props = Selection & {
 }
 
 export default function TehranCanvas(props: Props) {
-  const { data, base, focus, choose, home, toggle, paths } = props
+  const { data, base, focus, choose, home, toggle, paths, rail } = props
   const canvas = useRef<HTMLCanvasElement>(null)
   const hits = useRef<Hit[]>([])
   const [size, resize] = useState({ width: 0, height: 0 })
   const [v, move] = useState<View>({ x: 0, y: 0, scale: 1 })
-  const box = useMemo(() => bounds(data.ring), [data])
+  const extent = useMemo(() => rail ? data.ring.concat(rail.ring) : data.ring, [data, rail])
+  const box = useMemo(() => bounds(extent), [extent])
   const overview = useMemo(() => {
-    const view = fit(data.ring, { ...size, width: size.width - 48 })
+    const view = fit(extent, { ...size, width: size.width - 48 })
     if (view.scale > 0) view.x -= 24 / view.scale
     return view
-  }, [data, size])
+  }, [extent, size])
   const cache = useRef(new Map<string, Tile>())
   const [version, update] = useState(0)
   const [failure, failed] = useState(false)
@@ -52,13 +53,22 @@ export default function TehranCanvas(props: Props) {
   }, [])
   useLayoutEffect(() => {
     if (!size.width) return
+    function fitFocus(ring:number[]) {
+      if (!rail) return fit(ring, size)
+      // Leave the toolbar clear, even when a western terminus is near the top.
+      const view = fit(ring, {width:size.width-52, height:size.height-34})
+      view.x -= 26 / view.scale
+      view.y -= 7 / view.scale
+      return view
+    }
     if (initialized.current && focus === lastFocus.current) {
-      move(old => old.scale <= overview.scale * 1.3 ? overview : old)
+      move(old => rail && !focus.point ? fitFocus(rail.ring) :
+        old.scale <= overview.scale * 1.3 ? overview : old)
       return
     }
     initialized.current = true
     lastFocus.current = focus
-    move(focus.point ? {...project(focus.point), scale: props.pin?.target?.kind === 'gap' ? 7 : 1.4} : focus.ring ? fit(focus.ring, size) : overview)
+    move(focus.point ? {...project(focus.point), scale: props.pin?.target?.kind === 'gap' ? 7 : 1.4} : focus.ring ? fitFocus(focus.ring) : overview)
   }, [focus, overview, size])
   useEffect(() => {
     const el = canvas.current!
@@ -138,6 +148,13 @@ export default function TehranCanvas(props: Props) {
     origin.current = null
     const rect = e.currentTarget.getBoundingClientRect()
     const x = e.clientX - rect.left, y = e.clientY - rect.top
+    if (rail) {
+      const station = rail.stations.map(st => {
+        const p = project(st)
+        return { st, d: Math.hypot((p.x-v.x)*v.scale+size.width/2-x, (p.y-v.y)*v.scale+size.height/2-y) }
+      }).sort((a,b) => a.d-b.d)[0]
+      if (station.d <= 16) return choose(station.st)
+    }
     const dist = (a: Hit) => Math.hypot(a.x-x, a.y-y)
     const hit = hits.current.filter(a => dist(a) <= 16).sort((a,b) => dist(a)-dist(b))[0]
     if (hit && hit.targets.length > 1) {
@@ -163,7 +180,7 @@ export default function TehranCanvas(props: Props) {
         e.preventDefault()
       }} data-detail={ready ? 'ready' : keys ? 'loading' : 'overview'} />
     <div className="th-tools">
-      <button title="نمای کل تهران" aria-label="نمای کل تهران" onClick={home}><House/></button>
+      <button title={rail ? 'نمای کل خط' : 'نمای کل تهران'} aria-label={rail ? 'نمای کل خط' : 'نمای کل تهران'} onClick={home}><House/></button>
       <button aria-label="بزرگ‌نمایی تهران" onClick={() => scale(1.8)}><Plus/></button>
       <button aria-label="کوچک‌نمایی تهران" onClick={() => scale(1/1.8)}><Minus/></button>
       <button aria-label="بررسی مرکز نقشه" title="بررسی مرکز نقشه" onClick={() => choose(unproject(v.x,v.y))}><Crosshair/></button>

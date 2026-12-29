@@ -142,3 +142,11 @@ test('two differently named alleys are not assumed to continue through the gap',
   assert.equal(predict([a, { ...b, tags: { ...b.tags, 'name:fa': 'نيك پي' } }]).length, 1)
   assert.equal(predict([a, { ...b, tags: { highway: 'footway' } }]).length, 1)
 })
+
+test('learned compatibility uses symmetric metre and angle inputs only on proposed gaps', () => {
+  const [short] = predict([before, after])
+  const [long] = predict([before, way(2, [[17,0],[23,0]])])
+  assert.equal(short.linkScore, 94)
+  assert.ok(long.linkScore! < short.linkScore!)
+  assert.equal(predict([road({ sidewalk:'no' })])[0].linkScore, undefined)
+})

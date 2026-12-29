@@ -40,7 +40,8 @@ import Study from './Study'
 import type { Probe } from './ProbeDetails'
 type Data = { probe: Probe; atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
 const Tehran = lazy(() => import('./Tehran'))
-type Tab = 'tehran' | 'study' | 'atlas' | 'comparison' | 'research'
+const FieldReview = lazy(() => import('./FieldReview'))
+type Tab = 'field' | 'metro' | 'tehran' | 'study' | 'atlas' | 'comparison' | 'research'
 const tabs = [
   ['tehran', 'تهران', MapIcon],
   ['atlas', 'تئاتر شهر', TrainFront],
@@ -49,6 +50,8 @@ const tabs = [
   ['research', 'داده‌ها', Database],
 ] as const
 function getTab(): Tab {
+  if (location.hash === '#field') return 'field'
+  if (location.hash.split('/')[0] === '#metro') return 'metro'
   return tabs.find((t) => '#' + t[0] === location.hash.split('/')[0])?.[0] ?? 'tehran'
 }
 function External({ href, children }: { href: string; children: ReactNode }) {
@@ -447,7 +450,7 @@ function App() {
   const [error, setError] = useState(false)
   const [tab, setTab] = useState(getTab)
   useEffect(() => {
-    if (tab === 'tehran' || data) return
+    if (tab === 'tehran' || tab === 'field' || tab === 'metro' || data) return
     let active = true
     Promise.all([get('data/atlas.json'), get('city.json'), get('data/comparison.json'),
       get('data/names.json'), get('data/public-views.json')])
@@ -468,9 +471,11 @@ function App() {
   }, [])
   return (
     <>
-      <Header tab={tab} />
-      {tab === 'tehran' ? (
-        <Suspense fallback={<main className="page">در حال بارگذاری نقشه…</main>}><Tehran /></Suspense>
+      <Header tab={tab === 'metro' || tab === 'field' ? 'tehran' : tab} />
+      {tab === 'field' ? (
+        <Suspense fallback={<main className="page">در حال بارگذاری فرم…</main>}><FieldReview /></Suspense>
+      ) : tab === 'tehran' || tab === 'metro' ? (
+        <Suspense fallback={<main className="page">در حال بارگذاری نقشه…</main>}><Tehran metro={tab === 'metro'} /></Suspense>
       ) : !data ? (
         <main className="page">{error ? <button className="primary" onClick={() => location.reload()}>خطا در دریافت داده‌ها · تلاش دوباره</button> : 'در حال بارگذاری…'}</main>
       ) : tab === 'atlas' ? (

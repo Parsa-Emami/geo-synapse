@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpLeft, Clock3, Download, LocateFixed, MapPin, RefreshCw, Search, X } from 'lucide-react'
+import { ArrowUpLeft, Clock3, Download, LocateFixed, MapPin, RefreshCw, Search, TrainFront, ClipboardCheck, X } from 'lucide-react'
 import { docs, fa, get } from './data'
 import { refresh } from './fresh'
 import {
@@ -11,6 +11,7 @@ import { prepare, type Tile } from './tehranDraw'
 import TehranCanvas from './TehranCanvas'
 import './tehran.css'
 
+const Metro = lazy(() => import('./Metro'))
 const SurfaceCheck = lazy(() => import('./SurfaceCheck'))
 type Kind = Target['kind']
 type MapData = { data: CityIndex; base: Tile }
@@ -188,6 +189,10 @@ function MapPage({ data, base }: MapData) {
         <div><span>پایش مسیرهای پیاده</span><h1>نقشهٔ تهران</h1></div>
         <a href={docs+'TEHRAN_MAP.md'} target="_blank" rel="noreferrer">روش بررسی <ArrowUpLeft size={15}/></a>
       </div>
+      <div className="th-links">
+        <a href="#metro"><TrainFront size={16}/>مترو و عکس‌ها</a>
+        <a href="#field"><ClipboardCheck size={16}/>بازبینی میدانی</a>
+      </div>
       <div className="th-filter">
         <select aria-label="منطقهٔ تهران" value={district} onChange={e => area(Number(e.target.value))}>
           <option value={0}>هر ۲۲ منطقه</option>
@@ -208,6 +213,7 @@ function MapPage({ data, base }: MapData) {
         <h2>{target ? kinds[target.kind].title : pin.name || 'نقطهٔ انتخابی'}</h2>
         {target ? <>
           <p>{target.distance && 'فاصلهٔ دو انتها ' + fa(target.distance,1) + ' متر · '}اولویت بازدید {fa(target.priority)} از ۱۰۰</p>
+          {target.linkScore != null && <p>امتیاز مدل اتصال هندسی {fa(target.linkScore)} از ۱۰۰ · شباهت به قطعات متصل در نقشه</p>}
           <div className="th-evidence" dir="ltr">{target.evidence.map(e => <code key={e}>{e}</code>)}</div>
           <div className="th-refs">{target.ways.map(id => <a key={id} target="_blank" rel="noreferrer"
             href={'https://www.openstreetmap.org/way/'+id}>راه {id} <ArrowUpLeft size={13}/></a>)}</div>
@@ -253,7 +259,7 @@ function MapPage({ data, base }: MapData) {
   </main>
 }
 
-export default function Tehran() {
+export default function Tehran({ metro }: { metro: boolean }) {
   const [map,setMap] = useState<MapData>()
   const [error, failed] = useState(false)
   useEffect(() => {
@@ -263,6 +269,7 @@ export default function Tehran() {
     }).catch(() => { if (active) failed(true) })
     return () => {active = false}
   },[])
+  if (map && metro) return <Metro {...map}/>
   return map ? <MapPage {...map}/> : <main className="page">
     {error ? <><p>دریافت نقشهٔ شهر ممکن نشد.</p><button className="primary" onClick={() => location.reload()}>تلاش دوباره</button>
       <a className="out" href="#atlas">اطلس تئاتر شهر</a></> : 'در حال آماده‌سازی نقشهٔ تهران…'}

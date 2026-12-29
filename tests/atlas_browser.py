@@ -365,6 +365,10 @@ def check_release():
                 "data/atlas.json", "data/names.json", "data/comparison.json", "data/public-views.json",
                 "data/fieldwork.csv", "data/GeoSynapse-GIS.zip", "data/study.json"}
     files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
+    expected.add("tehran/metro.json")
+    for manifest in ("metro-photos", "tehran-streets"):
+        rows = json.loads((ROOT / ("docs/open-data/" + manifest + ".json")).read_bytes())["photos"]
+        expected.update(f"evidence/{int(row['id'])}.webp" for row in rows)
     expected.update({"tehran/index.json", "tehran/overview.json", "tehran/streets.json"})
     tehran = json.loads((DIST / "tehran/index.json").read_bytes())
     assert len(tehran["districts"]) == 22
@@ -394,6 +398,8 @@ def check_release():
 
 def main():
     from tehran_browser import check_tehran
+    from field_browser import check_field
+    from metro_browser import check_metro
 
     check_release()
     with serve() as base, sync_playwright() as playwright:
@@ -405,6 +411,8 @@ def main():
             exercise(browser, base, mobile=False)
             exercise(browser, base, mobile=True)
             check_tehran(browser, base)
+            check_field(browser, base)
+            check_metro(browser, base)
         finally:
             browser.close()
     print("Pages smoke passed (WebGL2 desktop, Canvas mobile, local assets only)")

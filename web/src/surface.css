@@ -52,3 +52,4 @@
 .surface-check .surface-scan { width: 100%; background: #123e41; color: var(--mint) }
 .surface-check .surface-status:not(:empty) { color: #ffcf86; margin-block: 7px; line-height: 1.9 }
 .surface-check .surface-clear { margin: 8px auto; background: none }
+.surface-check a { color: var(--mint); text-decoration: underline }
