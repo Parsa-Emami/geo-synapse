@@ -48,7 +48,7 @@ function object(o: unknown): o is Record<string, unknown> {
 function exact(o: object, fields: string[]) {
   return Object.keys(o).length === fields.length && fields.every(k => Object.hasOwn(o, k))
 }
-function blank({ review_id, district }: Base): Visit {
+export function blank({ review_id, district }: Base): Visit {
   return { review_id, district, visit_date: '', street_side: '', visibility: '', sidewalk: '',
     continuity: '', surface: '', obstacle: '', photo_code: '', notes: '' }
 }

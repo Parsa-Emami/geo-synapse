@@ -9,7 +9,10 @@ import {
 } from './tehran'
 import { prepare, type Tile } from './tehranDraw'
 import TehranCanvas from './TehranCanvas'
+import { exportChanges, mapChanges, type Archive } from './mapChanges.ts'
+import archive from '../../docs/open-data/tehran-baseline.json'
 import './tehran.css'
+import './mapChanges.css'
 
 const Metro = lazy(() => import('./Metro'))
 const SurfaceCheck = lazy(() => import('./SurfaceCheck'))
@@ -19,14 +22,63 @@ const categories = Object.keys(kinds) as Kind[]
 const date = (utc: string) => new Date(utc).toLocaleString('fa-IR', {
   timeZone:'Asia/Tehran', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'
 })
-function save(targets: Target[], data: CityIndex, fresh?: Fresh) {
-  const result = JSON.stringify(exportMap(targets, data, fresh))
+function download(name: string, geojson: object) {
+  const result = JSON.stringify(geojson)
   const url = URL.createObjectURL(new Blob([result], {type:'application/geo+json'}))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'Tehran-inspection-' + data.timestamp.slice(0,10) + '.geojson'
+  link.download = name + '.geojson'
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 30000)
+}
+
+function MapChanges({ data, fresh, choose }: {
+  data: CityIndex; fresh?: Fresh; choose: (pin: Pin) => void
+}) {
+  const result = useMemo(() => mapChanges(archive as Archive, data, fresh), [data, fresh])
+  const labels = { added: 'افزوده', revised: 'ویرایش', removed: 'حذف' }
+  type Status = keyof typeof labels
+  const [status, setStatus] = useState<Status>()
+  const [limit, more] = useState(5)
+  const diff = result.data
+  const rows = diff?.rows.filter(r => !status || r.change === status) ?? []
+  return <details className="th-changes" data-testid="map-changes">
+    <summary>تغییر نشان‌های نقشه · {fresh ? 'محدودهٔ آنلاین' : 'کل تهران'}</summary>
+    {result.error && <p role="status">{result.error}</p>}
+    {diff && <>
+      <p>از <time dateTime={diff.from}>{date(diff.from)}</time> · {fa(diff.before_count)} نشان
+        <br />تا <time dateTime={diff.to}>{date(diff.to)}</time> · {fa(diff.after_count)} نشان</p>
+      <p>{fresh ? 'فقط شعاع ۳۰۰ متر مقایسه می‌شود. خروجی شامل مرکز این محدوده است.' :
+        'نسخهٔ بایگانی و نسخهٔ شهر در هر ۲۲ منطقه، مستقل از فیلتر بالا، مقایسه می‌شوند.'}
+        {' '}تغییر شناسه، مرز یا پوشش نقشه می‌تواند نشان‌ها را تغییر دهد. حذف نشان، تعمیر پیاده‌رو را ثابت نمی‌کند.</p>
+      {diff.rows.some(r => r.position_only) && <p>
+        در {fa(diff.rows.filter(r => r.position_only).length)} نشان فقط مختصات تغییر کرده است.
+      </p>}
+      <div className="th-diff-tabs">
+        {(Object.keys(labels) as Status[]).map(k => <button key={k} aria-pressed={status === k}
+          onClick={() => { setStatus(status === k ? undefined : k); more(5) }}>
+          {labels[k]} · {fa(diff.rows.filter(r => r.change === k).length)}
+        </button>)}
+      </div>
+      {!rows.length && <p role="status">تفاوتی در این انتخاب پیدا نشد.</p>}
+      {rows.slice(0, limit).map(({ id, before, after, change, position_only, offset_m }) => {
+        const point = after ?? before!
+        return <button className="th-diff-pin" key={id} onClick={() => choose(after
+          ? { ...after, target: after }
+          : { lat: point.lat, lon: point.lon, name: 'محل نشان پیشین · ' + kinds[point.kind].title })}>
+          {labels[change]} · {kinds[point.kind].title} · منطقهٔ {fa(point.district)}
+          {change === 'revised' && <small>{position_only ? 'فقط تغییر مختصات' : 'تغییر مشخصات'} ·
+            {' '}جابجایی نشان {fa(offset_m, 2)} متر</small>}
+          <small dir="ltr">{id}</small>
+        </button>
+      })}
+      {rows.length > limit && <button className="th-more" onClick={() => more(limit + 10)}>تغییرهای بیشتر</button>}
+      <button className="th-more" data-testid="map-diff-export" onClick={() =>
+        download('Tehran-map-changes-' + diff.to.slice(0,10), exportChanges(diff))}>
+        دریافت همهٔ تغییرها · {fa(diff.rows.length)}
+      </button>
+    </>}
+  </details>
 }
 
 function SearchBox({ data, choose }: { data: CityIndex; choose: (pin:Pin)=>void }) {
@@ -198,7 +250,8 @@ function MapPage({ data, base }: MapData) {
           <option value={0}>هر ۲۲ منطقه</option>
           {data.districts.map(d => <option key={d.number} value={d.number}>منطقهٔ {fa(d.number)}</option>)}
         </select>
-        <button className="th-export" disabled={!filtered.length} onClick={() => save(filtered,data,fresh)}>
+        <button className="th-export" disabled={!filtered.length} onClick={() =>
+          download('Tehran-inspection-' + data.timestamp.slice(0,10), exportMap(filtered,data,fresh))}>
           <Download size={16}/> GeoJSON
         </button>
       </div>
@@ -240,6 +293,8 @@ function MapPage({ data, base }: MapData) {
         </button>)}
         <p>این نشان‌ها برای بازبینی‌اند. نقشه شکستگی کف را تأیید نمی‌کند. برای بررسی ترک، یک نقطه و عکس همان‌جا را انتخاب کنید.</p>
       </div>
+      <MapChanges key={fresh?.timestamp ?? 'city'} data={data} fresh={fresh}
+        choose={p => { setFilter(undefined); choose(p) }} />
       <div className="th-lists">
         <h2><LocateFixed size={16}/>{pin ? 'نزدیک‌ترین نشان‌ها' : 'اولویت بازدید'}</h2>
         <div className="th-list">
