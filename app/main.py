@@ -15,6 +15,7 @@ from app.prompts.rubrics import INDICES_METADATA
 from app.api.routes import router
 
 BASE = Path(__file__).resolve().parent
+ATLAS = BASE.parent / 'web' / 'dist'
 
 
 def create_app(config=settings):
@@ -27,6 +28,9 @@ def create_app(config=settings):
     app.state.collection = CollectionService(repo,registry,config)
     app.mount('/static',StaticFiles(directory=BASE/'static'),name='static')
     app.mount('/uploads',StaticFiles(directory=config.upload_dir),name='uploads')
+    local_atlas = (ATLAS / 'tehran/index.json').is_file() and (ATLAS / 'index.html').is_file()
+    if local_atlas:
+        app.mount('/atlas', StaticFiles(directory=ATLAS, html=True), name='atlas')
     templates = Jinja2Templates(directory=BASE/'templates')
     asset_versions = {
         name: sha256((BASE / 'static' / name).read_bytes()).hexdigest()[:12]
@@ -53,6 +57,7 @@ def create_app(config=settings):
     @app.get('/',response_class=HTMLResponse)
     def dashboard(request: Request):
         return templates.TemplateResponse(request=request, name='index.html', context={
+            'local_atlas': local_atlas,
             'asset_versions': asset_versions, 'point_text_prompts': POINT_TEXT_PROMPTS,
             'point_text_rules': POINT_TEXT_RULES,
         }, headers={'Cache-Control': 'no-cache'})

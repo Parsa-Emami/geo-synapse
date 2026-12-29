@@ -30,6 +30,8 @@ test('a pair of facing loose ends yields one stable point independent of order a
   assert.equal(p.id, 'gap-101-200')
   assert.deepEqual(p.ways, [1, 2])
   assert.equal(p.distance, 10)
+  assert.deepEqual(p.endpoints?.[0], point(0,0))
+  assert.equal(p.endpoints?.[1].lon, +point(10,0).lon.toFixed(7))
   assert.equal(p.lat, 35.7)
   assert.ok(Math.abs(p.lon - point(5, 0).lon) < 1e-7)
   assert.equal(p.priority, 79)
@@ -131,4 +133,12 @@ test('overcrowded cells do not synthesize thousands of connections', () => {
 test('ordinary untagged roads can veto apparent gaps at street crossings', () => {
   const roadAcross = way(3, [[5, 12], [5, -12]], { highway: 'residential', footway: '' })
   assert.deepEqual(predict([before, after, roadAcross]), [])
+})
+
+test('two differently named alleys are not assumed to continue through the gap', () => {
+  const a = { ...before, tags: { highway: 'footway', name: 'نیک‌پی' } }
+  const b = { ...after, tags: { highway: 'footway', name: 'چهارم' } }
+  assert.deepEqual(predict([a, b]), [])
+  assert.equal(predict([a, { ...b, tags: { ...b.tags, 'name:fa': 'نيك پي' } }]).length, 1)
+  assert.equal(predict([a, { ...b, tags: { highway: 'footway' } }]).length, 1)
 })

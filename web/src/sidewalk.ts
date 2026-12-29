@@ -13,6 +13,7 @@ export type Candidate = Point & {
   ways: number[]
   priority: number
   evidence: string[]
+  endpoints?: [Point, Point]
   distance?: number
 }
 
@@ -69,6 +70,11 @@ const streets = new Set(['residential', 'living_street', 'service', 'unclassifie
   'tertiary', 'secondary', 'primary', 'tertiary_link', 'secondary_link', 'primary_link'])
 
 function tagged({ id, tags: t, geometry }: Way): Candidate | undefined {
+  // Most city roads contribute only topology. Avoid allocating evidence
+  // sets and looking up each side for those streets.
+  const pedestrian = walking(t)
+  if (pedestrian ? !severity.has(t.smoothness) : !streets.has(t.highway) ||
+    !Object.keys(t).some(k => k === 'sidewalk' || k.startsWith('sidewalk:'))) return
   const absent = new Set<string>(), rough = new Set<string>()
   let priority = 0
   function inspect(key: string) {
@@ -79,8 +85,8 @@ function tagged({ id, tags: t, geometry }: Way): Candidate | undefined {
       priority = Math.max(priority, score)
     }
   }
-  if (walking(t)) inspect('smoothness')
-  else if (streets.has(t.highway)) {
+  if (pedestrian) inspect('smoothness')
+  else {
     // Per-side declarations take precedence. Never transfer carriageway
     // smoothness to its sidewalks, or conflate separate mapping with absence.
     let missing = 0
@@ -112,6 +118,7 @@ type End = {
   point: Point
   inside: Point
   source: string
+  name: string
 }
 
 function endpoint(w: Way, start: boolean): End | undefined {
@@ -121,7 +128,9 @@ function endpoint(w: Way, start: boolean): End | undefined {
   for (let j = i + sign; w.geometry[j]; j += sign) {
     const inside = w.geometry[j], d = length(point, inside)
     if (d >= 4 || (!w.geometry[j + sign] && d >= 2)) {
-      return { node: w.nodes[i], way: w.id, point, inside,
+      const name = (w.tags['name:fa'] || w.tags.name || '').normalize('NFKC')
+        .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c\u064b-\u065f]/g, '').toLowerCase()
+      return { node: w.nodes[i], way: w.id, point, inside, name,
         source: w.tags.footway === 'sidewalk' ? 'footway=sidewalk' :
           w.tags.path === 'sidewalk' ? 'path=sidewalk' : 'highway=footway' }
     }
@@ -139,12 +148,15 @@ function proposal(a: End, b: End): Candidate | undefined {
   if (a.way === b.way) return
   const d = length(a.point, b.point)
   const explicit = Number(a.source !== 'highway=footway') + Number(b.source !== 'highway=footway')
+  // Two differently named alleys can face each other across a property.
+  if (!explicit && a.name && b.name && a.name !== b.name) return
   if (d < 2 - 1e-6 || d > (explicit ? maxGap : 12) + 1e-6) return
   const deviation = Math.max(angle(a, b.point), angle(b, a.point))
   if (deviation > (explicit ? 25 : 15)) return
   return {
     ...rounded({ lat: (a.point.lat + b.point.lat) / 2, lon: (a.point.lon + b.point.lon) / 2 }),
     id: 'gap-' + Math.min(a.node, b.node) + '-' + Math.max(a.node, b.node),
+    endpoints: [rounded(a.point), rounded(b.point)],
     kind: 'gap', ways: [a.way, b.way].sort((x, y) => x - y), distance: +d.toFixed(1),
     priority: Math.round(60 + 12 * explicit - deviation / 2 - d / 2),
     evidence: [a.source === b.source ? a.source + ' × 2' : [a.source, b.source].sort().join(' + '),
@@ -202,9 +214,18 @@ export function predict(ways: Way[]): Candidate[] {
   for (const w of ways) {
     if (!w || !complete(w) || unique.has(w.id)) continue
     unique.set(w.id, w)
-    // Include steps, crossings, interior nodes and restricted ways when
-    // excluding apparent dead ends; they need not qualify as targets.
-    for (const n of w.nodes) visits.set(n, (visits.get(n) ?? 0) + 1)
+    if (walking(w.tags)) {
+      visits.set(w.nodes[0], 0)
+      visits.set(w.nodes.at(-1)!, 0)
+    }
+  }
+  // Count all ways touching a candidate end, including steps, crossing
+  // interiors and restricted ways. Unrelated node IDs need no storage.
+  for (const w of unique.values()) {
+    for (const n of w.nodes) {
+      const count = visits.get(n)
+      if (count !== undefined) visits.set(n, count + 1)
+    }
   }
   const result: Candidate[] = []
   // A dense cluster of loose ends within an 18 m square is not a reliable

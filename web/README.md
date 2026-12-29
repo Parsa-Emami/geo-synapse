@@ -1,10 +1,12 @@
 # GeoSynapse Atlas
 
-[اطلس تئاتر شهر](https://parsa-emami.github.io/geo-synapse/) · [نتایج پژوهش](https://parsa-emami.github.io/geo-synapse/#study) · [مقایسهٔ مدل‌ها](https://parsa-emami.github.io/geo-synapse/#comparison) · [ایستگاه‌ها و داده‌ها](https://parsa-emami.github.io/geo-synapse/#research)
+[اطلس تهران](../docs/TEHRAN_MAP.md) · [اطلس تئاتر شهر](https://parsa-emami.github.io/geo-synapse/#atlas) · [نتایج پژوهش](https://parsa-emami.github.io/geo-synapse/#study) · [مقایسهٔ مدل‌ها](https://parsa-emami.github.io/geo-synapse/#comparison) · [ایستگاه‌ها و داده‌ها](https://parsa-emami.github.io/geo-synapse/#research)
 
 این سایت ایستا برای مشاهدهٔ نقشه و تحلیل گزارش‌های عددی است. ثبت عکس، اجرای مدل و ارزیابی افراد در [برنامهٔ محلی](../README.md) انجام می‌شود. هیچ توکن، سرویس پولی، نقشهٔ راه دور یا تصویر میدانی برای اجرا لازم نیست.
 
-## استفاده از نقشه
+نقشهٔ شهر پیش‌فرض است. جست‌وجو، لایه‌ها و تحلیل موقت عکس با فایل‌های محلی کار می‌کنند. فقط با زدن دکمهٔ بررسی آنلاین، مختصات به [سرویس Overpass](../docs/FRESH_OSM.md) فرستاده می‌شود.
+
+## استفاده از نقشهٔ تئاتر شهر
 
 - یکی از فاصله‌های ۱۰۰، ۲۰۰ و ۳۰۰ متر را انتخاب کنید. مسیر فیروزه‌ای بر اساس فاصله روی شبکه از ورودی‌ها محاسبه می‌شود. دایره‌ها فاصلهٔ مستقیم از مرکز را نشان می‌دهند. اعداد طول تجمعی شبکه‌اند. بررسی میدانی دسترسی هنوز لازم است.
 - برای جابه‌جایی از کشیدن یا کلیدهای جهت، برای بزرگ‌نمایی از دو انگشت، چرخ ماوس یا کلیدهای مثبت و منفی و برای چرخش از دکمهٔ چرخش یا کشیدن همراه Shift استفاده کنید. قطب‌نما رو به شمال می‌چرخد. Home نمای آغازین را برمی‌گرداند. Escape جزئیات و حالت تمام‌صفحه را می‌بندد.
@@ -28,8 +30,11 @@
 From the repository root with Python 3.12 and Node.js 24, run the following commands in a clean checkout.
 
 ```sh
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -r requirements-map.txt
 python -m scripts.build_atlas
+mkdir -p artifacts
+curl -fL https://download.geofabrik.de/asia/iran/iran-latest.osm.pbf -o artifacts/iran.osm.pbf
+python -m scripts.tehran_map artifacts/iran.osm.pbf
 npm ci --prefix web
 npm --prefix web test
 npm --prefix web run build

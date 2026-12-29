@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { useState, useEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine,
@@ -39,15 +39,17 @@ import './styles.css'
 import Study from './Study'
 import type { Probe } from './ProbeDetails'
 type Data = { probe: Probe; atlas: AtlasData; city: City; report: Report; names: Record<Key, string> }
-type Tab = 'study' | 'atlas' | 'comparison' | 'research'
+const Tehran = lazy(() => import('./Tehran'))
+type Tab = 'tehran' | 'study' | 'atlas' | 'comparison' | 'research'
 const tabs = [
-  ['atlas', 'نقشهٔ تعاملی', MapIcon],
-  ['study', 'نتایج پژوهش', ChartColumn],
-  ['comparison', 'مقایسهٔ مدل‌ها', GitCompareArrows],
-  ['research', 'داده‌ها و روش', Database],
+  ['tehran', 'تهران', MapIcon],
+  ['atlas', 'تئاتر شهر', TrainFront],
+  ['study', 'پژوهش', ChartColumn],
+  ['comparison', 'مدل‌ها', GitCompareArrows],
+  ['research', 'داده‌ها', Database],
 ] as const
 function getTab(): Tab {
-  return tabs.find((t) => '#' + t[0] === location.hash.split('/')[0])?.[0] ?? 'atlas'
+  return tabs.find((t) => '#' + t[0] === location.hash.split('/')[0])?.[0] ?? 'tehran'
 }
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -109,7 +111,7 @@ function Header({ tab }: { tab: Tab }) {
   }, [])
   return (
     <header className="top">
-      <a href="#atlas" className="brand">
+      <a href="#tehran" className="brand">
         <img src="./brand.svg" alt="" />
         <span dir="ltr">
           Geo<b>Synapse</b>
@@ -440,8 +442,21 @@ function Research({ data }: { data: Data }) {
     </main>
   )
 }
-function App({ data }: { data: Data }) {
+function App() {
+  const [data, setData] = useState<Data>()
+  const [error, setError] = useState(false)
   const [tab, setTab] = useState(getTab)
+  useEffect(() => {
+    if (tab === 'tehran' || data) return
+    let active = true
+    Promise.all([get('data/atlas.json'), get('city.json'), get('data/comparison.json'),
+      get('data/names.json'), get('data/public-views.json')])
+      .then(([atlas, city, report, names, probe]) => {
+        if (active) setData({ atlas, city, report: parseReport(JSON.stringify(report)), names, probe })
+      })
+      .catch(() => { if (active) setError(true) })
+    return () => { active = false }
+  }, [tab, data])
   const [uploaded, upload] = useState<Report | null>(null)
   useEffect(() => {
     const change = () => {
@@ -454,7 +469,11 @@ function App({ data }: { data: Data }) {
   return (
     <>
       <Header tab={tab} />
-      {tab === 'atlas' ? (
+      {tab === 'tehran' ? (
+        <Suspense fallback={<main className="page">در حال بارگذاری نقشه…</main>}><Tehran /></Suspense>
+      ) : !data ? (
+        <main className="page">{error ? <button className="primary" onClick={() => location.reload()}>خطا در دریافت داده‌ها · تلاش دوباره</button> : 'در حال بارگذاری…'}</main>
+      ) : tab === 'atlas' ? (
         <Atlas data={data} />
       ) : tab === 'study' ? (
         <Study names={data.names} />
@@ -472,24 +491,4 @@ function App({ data }: { data: Data }) {
     </>
   )
 }
-const root = createRoot(document.getElementById('root')!)
-Promise.all([
-  get('data/atlas.json'),
-  get('city.json'),
-  get('data/comparison.json'),
-  get('data/names.json'),
-  get('data/public-views.json'),
-])
-  .then(([atlas, city, report, names, probe]) => {
-    root.render(<App data={{ atlas, city, report: parseReport(JSON.stringify(report)), names, probe }} />)
-  })
-  .catch(() =>
-    root.render(
-      <main className="page">
-        <p>دریافت داده‌های اطلس انجام نشد. اتصال را بررسی و صفحه را دوباره بارگذاری کنید.</p>
-        <button className="primary" onClick={() => location.reload()}>
-          تلاش دوباره
-        </button>
-      </main>,
-    ),
-  )
+createRoot(document.getElementById('root')!).render(<App />)

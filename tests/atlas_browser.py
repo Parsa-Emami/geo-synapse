@@ -333,7 +333,7 @@ def exercise(browser, base, mobile):
             };""")
     page.add_init_script("""window.policyErrors = [];
         document.addEventListener('securitypolicyviolation', e => window.policyErrors.push(e.violatedDirective));""")
-    page.goto(base)
+    page.goto(base + "#atlas")
     if mobile:
         terrain = page.locator('canvas[data-engine="canvas"]')
         expect(terrain).to_be_visible()
@@ -365,6 +365,22 @@ def check_release():
                 "data/atlas.json", "data/names.json", "data/comparison.json", "data/public-views.json",
                 "data/fieldwork.csv", "data/GeoSynapse-GIS.zip", "data/study.json"}
     files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
+    expected.update({"tehran/index.json", "tehran/overview.json", "tehran/streets.json"})
+    tehran = json.loads((DIST / "tehran/index.json").read_bytes())
+    assert len(tehran["districts"]) == 22
+    assert [d["number"] for d in tehran["districts"]] == list(range(1, 23))
+    assert len({d["relation"] for d in tehran["districts"]}) == 22
+    assert all(len(d["ring"]) > 6 and d["ring"][:2] == d["ring"][-2:] for d in tehran["districts"])
+    assert tehran["networkWays"] > 10000 and len(tehran["tiles"]) > 50
+    assert len(set(t["id"] for t in tehran["candidates"])) == len(tehran["candidates"])
+    assert "ODbL" in tehran["attribution"]
+    for key in tehran["tiles"]:
+        x, y = key.split("-")
+        assert x.isdecimal() and y.isdecimal()
+        name = f"tehran/{key}.json"
+        expected.add(name)
+        items = json.loads((DIST / name).read_bytes())
+        assert items and all(len(coords) >= 4 and len(coords) % 2 == 0 for _, _, coords in items)
     assert expected <= files
     for name in files - expected:
         item = Path(name)
@@ -377,6 +393,8 @@ def check_release():
 
 
 def main():
+    from tehran_browser import check_tehran
+
     check_release()
     with serve() as base, sync_playwright() as playwright:
         edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
@@ -386,6 +404,7 @@ def main():
         try:
             exercise(browser, base, mobile=False)
             exercise(browser, base, mobile=True)
+            check_tehran(browser, base)
         finally:
             browser.close()
     print("Pages smoke passed (WebGL2 desktop, Canvas mobile, local assets only)")

@@ -2,7 +2,9 @@
 
 [نقشهٔ تعاملی تهران](https://parsa-emami.github.io/geo-synapse/) · [نتایج پژوهش](https://parsa-emami.github.io/geo-synapse/#study) · [مقایسهٔ مدل‌های بینایی](https://parsa-emami.github.io/geo-synapse/#comparison) · [داده‌های باز](https://parsa-emami.github.io/geo-synapse/#research) · [ساخت سایت](web/README.md)
 
-در نسخهٔ عمومی GitHub Pages مسیرهای پیاده و ۱۱۲ هدف پیشنهادی برداشت را در اطلس دوبعدی یا سه‌بعدی ببینید. می‌توانید گزارش عددی را در مرورگر مقایسه کنید. برای داده‌های خصوصی، ثبت عکس و اجرای مدل در برنامهٔ محلی انجام می‌شود. [آزمون‌های عمومی](docs/OPEN_RESULTS.md) با ورودی‌های دارای مجوز، بدون ارسال رأی انسان به مدل اجرا شده‌اند. کد پایه از [Mahyar-Zakeri/geo-synapse](https://github.com/Mahyar-Zakeri/geo-synapse) است.
+[نقشهٔ شهر](https://parsa-emami.github.io/geo-synapse/#tehran) هر ۲۲ منطقهٔ تهران را برای یافتن گسست احتمالی مسیر پیاده، نبود پیاده‌رو و ناهمواری ثبت‌شده پوشش می‌دهد. بررسی آنلاین ۳۰۰ متر اطراف نقطه و بررسی خصوصی خطوط مشکوک در عکس اختیاری است. [روش، محدودیت‌ها و نتایج اولیه](docs/TEHRAN_MAP.md) را پیش از استفاده بخوانید.
+
+در [نمای تئاتر شهر](https://parsa-emami.github.io/geo-synapse/#atlas) مسیرهای پیاده و ۱۱۲ هدف پیشنهادی برداشت را در اطلس دوبعدی یا سه‌بعدی ببینید. می‌توانید گزارش عددی را در مرورگر مقایسه کنید. برای داده‌های خصوصی، ثبت عکس و اجرای مدل در برنامهٔ محلی انجام می‌شود. [آزمون‌های عمومی](docs/OPEN_RESULTS.md) با ورودی‌های دارای مجوز، بدون ارسال رأی انسان به مدل اجرا شده‌اند. کد پایه از [Mahyar-Zakeri/geo-synapse](https://github.com/Mahyar-Zakeri/geo-synapse) است.
 
 GeoSynapse is a Persian-language research dashboard for evaluating pedestrian conditions around Tehran transit stations using reviewed field photographs or Google Street View. It records sampling geometry, imagery provenance, image review, paired vision-model outputs, and independent human ratings.
 
