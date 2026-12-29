@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: MIT */
+.th-map {
+  display:grid; grid-template-columns:minmax(0,1fr) 364px; direction:ltr;
+  height:calc(100dvh - var(--header)); min-height:500px;
+}
+.th-stage,.th-panel {direction:rtl;min-width:0}
+.th-stage {position:relative;isolation:isolate}
+.th-canvas,.th-canvas canvas {position:absolute;inset:0;width:100%;height:100%}
+.th-canvas canvas {touch-action:none;cursor:crosshair;outline-offset:-3px}
+.th-tools,.th-search,.th-results,.th-stamp,.th-note,.th-corner a {
+  position:absolute; background:#0c1b2bef; border:1px solid #354e62;
+  border-radius:13px; box-shadow:0 6px 23px #020a1259; backdrop-filter:blur(10px)
+}
+.th-search,.th-stamp,.th-filter,.th-filter button,.th-heading,.th-pin,.th-refs,.th-live,.th-lists h2,
+.th-card .th-online,.th-summary button,.th-list button,.th-results button {display:flex;align-items:center;gap:8px}
+.th-search {top:20px;right:20px; width:min(328px,calc(100% - 98px));height:45px; padding:0 14px;color:#a4bbd0}
+.th-search:focus-within {border-color:var(--mint)}
+.th-search input {width:100%;min-width:0;background:transparent;color:#f6fbff;outline:0;border:none;font-size:13px}
+.th-search input::placeholder {color:#afc4d4}
+.th-results {top:51px;right:0;width:100%;padding:6px;z-index:4}
+.th-results button,.th-results p {width:100%;font-size:12px; padding:9px; justify-content:space-between;text-align:right}
+.th-results button:hover,.th-results button:focus {background:#172f42;border-radius:7px}
+.th-results small {color:var(--soft); white-space:nowrap}
+.th-stamp {top:20px;left:20px;height:40px;font-size:11px;color:#abbdcb;padding:0 13px}
+.th-stamp time {color:#e5edf4}
+.th-tools {top:78px;left:20px;display:grid;padding:4px;gap:3px}
+.th-tools button {width:39px;height:39px;border-radius:9px}
+.th-tools button:is([aria-pressed=true],:hover) {background:#173b41;color:var(--mint)}
+.th-tools svg {width:20px}
+.th-corner {position:absolute;bottom:14px;left:20px;font-size:11px; color:#bed3e3;display:grid;justify-items:end;gap:6px}
+.th-corner a {position:static;border-radius:7px;padding:3px 7px}
+.th-corner span {white-space:nowrap; text-align:center; color:white;text-shadow:0 1px 3px #081527;border:solid currentColor;border-width:0 1px 2px}
+.th-note {right:20px;bottom:16px; padding:6px 10px;font-size:11px;color:#ccece6;border-radius:8px}
+.th-panel {overflow:auto;background:#0d1b2a;border-left:1px solid var(--edge);padding:23px 21px;scrollbar-width:thin;scrollbar-color:#2c465d transparent}
+.th-heading,.th-filter,.th-live,.th-refs {justify-content:space-between}
+.th-heading span,.th-heading a,.th-refs a,.th-more,.th-source a,.th-live button {font-size:12px;color:var(--mint)}
+.th-heading span {font-weight:650}
+.th-heading h1 {font-size:25px}
+.th-heading a {color:#b5cbde}
+.th-filter {margin:16px 0;gap:10px}
+.th-filter select,.th-filter button,.th-online,.th-more {
+  font:inherit;font-size:13px; font-weight:550; border:1px solid #324a5d;border-radius:10px;
+  padding:8px 12px;min-height:40px;background:#14283a
+}
+.th-filter select {flex:1;min-width:0}
+.th-filter button {font-size:12px;color:#a8e6e0}
+.th-summary,.th-card {padding:14px;border:1px solid #2a4358;border-radius:16px;background:linear-gradient(132deg,#142d3b,#112333)}
+.th-count {font-weight:650;color:#c4d8e5;font-size:13px; margin-bottom:9px}
+.th-count strong {font-size:28px;line-height:1.3;color:white; margin-left:4px;vertical-align:middle}
+.th-summary button,.th-list button {width:100%;text-align:right; font-size:13px;padding:7px;border:1px solid transparent;border-radius:8px}
+.th-summary button b,.th-list button svg {margin-inline-start:auto}
+.th-summary button:is(:hover,[aria-pressed=true]),.th-list button:is(:hover,[aria-pressed=true]) {background:#1c394a;border-color:#39606c}
+.th-summary i,.th-list i {width:9px;height:9px;border-radius:50%;flex:none}
+.th-panel p {font-size:12px;line-height:1.9;color:#b6cada}
+.th-summary p {padding-top:10px;margin-top:9px;border-top:1px solid #2c4557}
+.th-lists {margin:22px 0}
+.th-lists h2,.th-card h2 {font-size:15px;margin:6px 0}
+.th-lists h2 svg {color:var(--mint)}
+.th-list button {padding:10px 7px}
+.th-list button + button {border-top-color:#23384b}
+.th-list small {display:block;color:#9cb1c4;margin-top:2px;font-size:11px}
+.th-list button svg {color:#9db8ca}
+.th-more,.th-online {width:100%;margin-top:8px}
+.th-card {position:relative;margin-bottom:14px; border-color:#366761}
+.th-close {position:absolute;left:8px;top:9px;color:#b3c8d7;width:28px;height:28px}
+.th-pin {font-size:11px;color:#aeebde;flex-wrap:wrap;padding-left:21px}
+.th-evidence {display:flex;gap:6px;flex-wrap:wrap;justify-content:end;margin:6px 0}
+.th-evidence code {font:11px/1.8 monospace;padding:3px 6px;background:#0a1b2b;border-radius:6px;overflow-wrap:anywhere}
+.th-refs {flex-wrap:wrap}
+.th-refs a {font-size:11px}
+.th-card .th-online {background:var(--mint);color:#082527;justify-content:center;font-weight:700}
+.th-card .th-privacy {font-size:11px;margin-top:6px}
+.th-live,.th-panel .th-error {font-size:12px; border-radius:10px;padding:9px 12px;margin:10px 0;background:#153c40}
+.th-panel .th-error {color:#ffcc96;background:#3c3027}
+.th-live button {max-width:90px}
+@media (max-width:1090px) {
+  .th-map {grid-template-columns:minmax(0,1fr) 326px}
+  .th-stamp {top:unset;bottom:54px;right:20px;left:unset;font-size:10px;height:29px}
+  .th-panel {padding:16px}
+}
+@media (max-width:800px) {
+  .th-map {height:auto;display:flex;flex-direction:column}
+  .th-stage {height:clamp(370px,54dvh,620px)}
+  .th-panel {border-left:0;overflow:visible;border-top:1px solid #284556}
+  .th-heading h1 {font-size:21px}
+  .th-heading span {display:none}
+  .th-stamp {bottom:10px;right:10px;font-size:10px;padding:0 8px;gap:4px}
+  .th-stamp svg,.th-note {display:none}
+  .th-corner {bottom:10px;left:10px;font-size:9px}
+  .th-search {top:12px;right:12px;width:calc(100% - 80px);height:42px}
+  .th-search input {font-size:12px}
+  .th-tools {top:12px;left:10px}
+  .th-summary,.th-card {padding:12px}
+}
+@media (max-width:365px) {
+  .th-stamp {font-size:0;gap:0}
+  .th-stamp time {font-size:10px}
+}

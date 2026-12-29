@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: MIT
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { Camera, ChevronDown, ImagePlus } from 'lucide-react'
+import { fa } from './data'
+import { inspectSurface, MAX_SIDE, type Inspection } from './surface'
+import './surface.css'
+
+type Location = { lat: number; lon: number }
+type Point = { x: number; y: number }
+type Crop = Point & { w: number; h: number }
+type Review = { source: ImageData; overlay: ImageData; regions: number }
+const bottom = { x: 0, y: 0.5, w: 1, h: 0.5 }
+const full = { x: 0, y: 0, w: 1, h: 1 }
+const center = { x: 0.5, y: 0.5 }
+const messages: Record<NonNullable<Inspection['reason']>, string> = {
+  small: 'برش کوچک است. محدودهٔ بزرگ‌تری انتخاب کنید.',
+  contrast: 'تفاوت تیرگی و روشنی کم است. عکس واضح‌تری بگیرید.',
+  exposure: 'نور یا شفافیت تصویر مناسب نیست. عکس دیگری بگیرید.',
+  texture: 'بافت کف بسیار شلوغ است. بخش کوچک‌تری را امتحان کنید.',
+  soft: 'جزئیات کافی نیست. فوکوس عکس را بررسی کنید.',
+}
+
+function resize(canvas: HTMLCanvasElement, w: number, h: number, limit: number) {
+  const scale = Math.min(1, limit / Math.max(w, h))
+  canvas.width = Math.max(1, Math.round(w * scale))
+  canvas.height = Math.max(1, Math.round(h * scale))
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw Error('Canvas unavailable')
+  return ctx
+}
+
+async function readPhoto(file: File) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 16 * 1024 * 1024)
+    throw Error('Unsupported input')
+  const bitmap = await createImageBitmap(file)
+  try {
+    if (bitmap.width * bitmap.height > 32_000_000) throw Error('Oversize photo')
+    const photo = document.createElement('canvas')
+    const ctx = resize(photo, bitmap.width, bitmap.height, 2048)
+    ctx.drawImage(bitmap, 0, 0, photo.width, photo.height)
+    return photo
+  } finally {
+    bitmap.close()
+  }
+}
+
+function scan(photo: HTMLCanvasElement, crop: Crop): Review | string {
+  const canvas = document.createElement('canvas')
+  const w = crop.w * photo.width
+  const h = crop.h * photo.height
+  const ctx = resize(canvas, w, h, MAX_SIDE)
+  ctx.drawImage(photo, crop.x * photo.width, crop.y * photo.height, w, h, 0, 0, canvas.width, canvas.height)
+  const source = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const result = inspectSurface(source)
+  if (result.reason !== null) return messages[result.reason]
+  const overlay = new ImageData(source.data.slice(), source.width, source.height)
+  for (let i = 0; i < result.mask.length; i++) {
+    if (result.mask[i]) {
+      overlay.data[4 * i] = 255
+      overlay.data[4 * i + 1] = 112
+      overlay.data[4 * i + 2] = 18
+    }
+  }
+  return { source, overlay, regions: result.regions }
+}
+
+// Remount on point change so a photo cannot follow the selection to another location.
+export default function SurfaceCheck({ lat, lon }: Location) {
+  return <Inspector key={lat + ':' + lon} lat={lat} lon={lon} />
+}
+
+function Inspector({ lat, lon }: Location) {
+  const gallery = useRef<HTMLInputElement>(null)
+  const camera = useRef<HTMLInputElement>(null)
+  const preview = useRef<HTMLCanvasElement>(null)
+  const request = useRef(0)
+  const [photo, setPhoto] = useState<HTMLCanvasElement>()
+  const [crop, setCrop] = useState<Crop>(bottom)
+  const [anchor, setAnchor] = useState<Point>()
+  const [cursor, setCursor] = useState<Point>()
+  const [review, setReview] = useState<Review>()
+  const [highlight, setHighlight] = useState(true)
+  const [message, setMessage] = useState('')
+
+  useEffect(() => () => { request.current++ }, [])
+
+  function select(area: Crop) {
+    setCrop(area)
+    setAnchor(undefined)
+    setCursor(undefined)
+    setReview(undefined)
+    setMessage('')
+  }
+  function clear() {
+    request.current++
+    setPhoto(undefined)
+    select(bottom)
+  }
+  async function load(input: HTMLInputElement) {
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file) return
+    clear()
+    const ticket = request.current
+    setMessage('در حال آماده‌سازی عکس…')
+    try {
+      const image = await readPhoto(file)
+      if (ticket !== request.current) return
+      setPhoto(image)
+      setMessage('')
+    } catch {
+      if (ticket === request.current)
+        setMessage('عکس باز نشد. از JPEG، PNG یا WebP تا ۱۶ مگابایت و ۳۲ مگاپیکسل استفاده کنید.')
+    }
+  }
+
+  useEffect(() => {
+    const canvas = preview.current
+    if (!photo || !canvas) return
+    if (review) {
+      const { width, height } = review.source
+      resize(canvas, width, height, MAX_SIDE).putImageData(highlight ? review.overlay : review.source, 0, 0)
+      return
+    }
+    const ctx = resize(canvas, photo.width, photo.height, MAX_SIDE)
+    const { width: w, height: h } = canvas
+    ctx.drawImage(photo, 0, 0, w, h)
+    ctx.fillStyle = '#061320aa'
+    ctx.rect(0, 0, w, h)
+    ctx.rect(crop.x * w, crop.y * h, crop.w * w, crop.h * h)
+    ctx.fill('evenodd')
+    ctx.lineWidth = Math.max(1, w / 170)
+    ctx.strokeStyle = '#58ebce'
+    ctx.strokeRect(crop.x * w, crop.y * h, crop.w * w, crop.h * h)
+    for (const point of [anchor, cursor]) {
+      if (!point) continue
+      ctx.fillStyle = point === anchor ? '#ffbd5a' : '#fff'
+      ctx.beginPath()
+      ctx.arc(point.x * w, point.y * h, w / 46, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }, [photo, crop, anchor, cursor, review, highlight])
+
+  function choose(e: MouseEvent<HTMLButtonElement>) {
+    const rect = preview.current!.getBoundingClientRect()
+    const next = e.detail === 0 ? (cursor ?? center) : {
+      x: (e.clientX - rect.left) / rect.width,
+      y: (e.clientY - rect.top) / rect.height,
+    }
+    if (next.x < 0 || next.y < 0 || next.x > 1 || next.y > 1) return
+    if (!anchor) {
+      setMessage('')
+      setAnchor(next)
+      setCursor(undefined)
+      return
+    }
+    const w = Math.abs(anchor.x - next.x), h = Math.abs(anchor.y - next.y)
+    if (w * photo!.width < 64 || h * photo!.height < 64) {
+      setMessage(messages.small)
+      return
+    }
+    select({ x: Math.min(anchor.x, next.x), y: Math.min(anchor.y, next.y), w, h })
+  }
+
+  function move(e: KeyboardEvent<HTMLButtonElement>) {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key)) return
+    e.preventDefault()
+    const clamp = (x: number) => Math.max(0, Math.min(1, x))
+    const { x, y } = cursor ?? anchor ?? center
+    setCursor({
+      x: clamp(x + (e.key === 'ArrowLeft' ? -0.05 : e.key === 'ArrowRight' ? 0.05 : 0)),
+      y: clamp(y + (e.key === 'ArrowUp' ? -0.05 : e.key === 'ArrowDown' ? 0.05 : 0)),
+    })
+  }
+
+  function analyze() {
+    if (!photo) return
+    const result = scan(photo, crop)
+    if (typeof result === 'string') {
+      setMessage('نتیجه نامشخص است. ' + result)
+      return
+    }
+    setReview(result)
+    setHighlight(true)
+    setMessage(result.regions
+      ? fa(result.regions) + ' ناحیه با خطوط تیره برای بازبینی پیدا شد. درز و سایه هم ممکن است شبیه ترک باشند.'
+      : 'خط باریکی پیدا نشد. ممکن است خرابی در این تصویر دیده نشود.')
+  }
+
+  return (
+    <details className="surface-check" onToggle={(e) => { if (!e.currentTarget.open) clear() }}>
+      <summary><Camera size={17} /> بررسی عکس کف پیاده‌رو <ChevronDown size={15} /></summary>
+      <p>عکس همین نقطه را انتخاب کنید. تحلیل موقت در مرورگر انجام می‌شود و عکس ارسال نمی‌شود.</p>
+      <bdi dir="ltr">{lat.toFixed(5)}, {lon.toFixed(5)}</bdi>
+      <input hidden type="file" accept="image/jpeg,image/png,image/webp" ref={gallery}
+        onChange={(e) => load(e.currentTarget)} />
+      <input hidden type="file" accept="image/jpeg,image/png,image/webp" capture="environment" ref={camera}
+        onChange={(e) => load(e.currentTarget)} />
+      <div className="surface-row">
+        <button type="button" onClick={() => gallery.current?.click()}><ImagePlus size={16} /> انتخاب عکس</button>
+        <button type="button" onClick={() => camera.current?.click()}><Camera size={16} /> دوربین</button>
+      </div>
+      {photo && <>
+        {!review && <p>دو گوشهٔ مقابل بخش کف را بزنید یا با کلیدهای جهت و Enter مشخص کنید.</p>}
+        <button type="button" className="surface-preview" onClick={choose} onKeyDown={move}
+          disabled={!!review} aria-label={review ? 'برش بررسی‌شده' : 'انتخاب محدوده روی عکس'}>
+          <canvas ref={preview} />
+        </button>
+        {!review && <>
+          <div className="surface-row">
+            <button type="button" onClick={() => select(bottom)}>نیمهٔ پایین</button>
+            <button type="button" onClick={() => select(full)}>کل عکس</button>
+          </div>
+          <button type="button" className="surface-scan" disabled={!!anchor} onClick={analyze}>
+            بررسی محدوده
+          </button>
+        </>}
+      </>}
+      <div className="surface-status" role="status">
+        {message || (anchor ? 'گوشهٔ مقابل را مشخص کنید.' : '')}
+      </div>
+      {review && <div className="surface-row">
+        {review.regions > 0 && <button type="button" onClick={() => setHighlight(!highlight)}
+          aria-pressed={highlight}>نشانه‌های نارنجی</button>}
+        <button type="button" onClick={() => select(crop)}>تغییر محدوده</button>
+      </div>}
+      {photo && <button type="button" className="surface-clear" onClick={clear}>پاک کردن عکس</button>}
+      <p>این بررسی آزمایشی است. تأیید خرابی به بازبینی انسانی نیاز دارد.</p>
+    </details>
+  )
+}

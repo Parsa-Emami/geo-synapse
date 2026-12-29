@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Geofabrik refreshes the country extract daily. Avoid peak traffic.
+    - cron: '27 3 * * *'
 
 permissions:
   contents: read
@@ -12,7 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       AI_BACKEND: disabled
       PYTHON_DOTENV_DISABLED: '1'
@@ -31,6 +34,13 @@ jobs:
         run: |
           python -m pip install -r requirements-dev.txt
           python -m scripts.build_atlas
+      - name: Extract current city geometry and screen pedestrian ways
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-map.txt
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 2 --max-time 360 --max-filesize 524288000 \
+            https://download.geofabrik.de/asia/iran/iran-latest.osm.pbf -o "$RUNNER_TEMP/iran.osm.pbf"
+          python -m scripts.tehran_map "$RUNNER_TEMP/iran.osm.pbf"
       - name: Test and build the static site
         run: |
           npm ci --prefix web

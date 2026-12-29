@@ -379,6 +379,8 @@
               <p>شبکهٔ ثبت‌شده در OpenStreetMap با هفت ورودی متصل و ۱۱۲ نقطهٔ پیشنهادی برای بازدید. این نقشه مستقل از ایستگاه انتخابی است و امتیاز میدانی ندارد.</p>
             </div>
             <div class="actions">
+              <a class="button secondary" id="open-tehran-map" target="_blank" rel="noopener noreferrer"
+                href="{{ '/atlas/#tehran' if local_atlas else 'https://parsa-emami.github.io/geo-synapse/#tehran' }}">نقشهٔ ۲۲ منطقهٔ تهران{% if not local_atlas %} (آنلاین){% endif %}</a>
               <a class="button secondary" id="open-walks-map" href="/api/open-data/teatr/map" target="_blank" rel="noopener">مشاهدهٔ نقشه</a>
               <a class="button secondary" id="open-walks-download" href="/api/open-data/teatr/layers" download>لایه‌های QGIS</a>
             </div>
