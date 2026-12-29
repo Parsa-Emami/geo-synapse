@@ -18,6 +18,16 @@ https://opendatacommons.org/licenses/odbl/1-0/`,
 const crack = JSON.parse(read('src/crack-model.json'))
 notices.push([crack.attribution, crack.source, crack.license,
   'Trained weights and evaluation results from regrouped, rescaled labeled images.'].join('\n'))
+const trials = JSON.parse(read('../docs/open-data/tehran-cases.json')).crack
+notices.push([crack.attribution, 'Supervisely Ecosystem, August 2023',
+  'https://ecosystem.supervisely.com/projects/cracks-synthetic-dataset',
+  crack.source, crack.license,
+  'The following 70 PNG crops and corresponding reference masks retain CC BY 4.0.',
+  'Photos resized where needed, cropped to 160 × 160, converted to RGB PNG and stripped of metadata.',
+  'Reference annotations aligned by nearest-neighbor resizing, cropped identically and encoded as horizontal runs.',
+  'Each image and its mask share an ID. Origins (x, y) use the resized validation image.',
+  ...trials.map(row => `trials/${row.id}.png · project/validation/img/${row.image} · (${row.xy.join(', ')})`)
+].join('\n'))
 notices.push('Sidewalk masks derived with PP-MobileSeg (ADE20K) · Apache-2.0 · https://huggingface.co/srom5/pp-mobileseg-base-ade20k-onnx')
 for (const name of ['metro-photos', 'tehran-streets', 'metro-extra']) {
   for (const p of JSON.parse(read('../docs/open-data/' + name + '.json')).photos) {

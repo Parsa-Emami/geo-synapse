@@ -1,9 +1,17 @@
 name: Tehran frozen vision benchmarks
 on:
   workflow_dispatch:
-  push:
-    branches: ['feat/tehran-station-coverage-models']
-    paths: ['scripts/tehran_bench.py']
+    inputs:
+      model:
+        description: Frozen model to measure
+        type: choice
+        options: [all, 2b, 4b, 8b, 12b, 20b]
+        default: all
+      task:
+        description: Public images to measure
+        type: choice
+        options: [both, pavement, crack]
+        default: both
 
 permissions:
   contents: read
@@ -17,8 +25,8 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        model: ${{ fromJSON(github.event_name == 'push' && '["20b"]' || '["2b","4b","8b","12b","20b"]') }}
-        task: [pavement, crack]
+        model: ${{ fromJSON(inputs.model == 'all' && '["2b","4b","8b","12b","20b"]' || format('[{0}]', toJSON(inputs.model))) }}
+        task: ${{ fromJSON(inputs.task == 'both' && '["pavement","crack"]' || format('[{0}]', toJSON(inputs.task))) }}
     env:
       PYTHON_DOTENV_DISABLED: '1'
       OPENBLAS_NUM_THREADS: '1'
