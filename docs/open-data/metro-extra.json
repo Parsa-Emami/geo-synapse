@@ -2752,6 +2752,58 @@
       "bytes": 128801,
       "width": 800,
       "height": 557
+    },
+    {
+      "id": 936001774,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 22
+      },
+      "station": "ورزشگاه تختی",
+      "title": "ایستگاه متروی ورزشگاه تختی در آستانه بهره برداری (6001774)",
+      "category": "overview",
+      "caption": "گذرگاه داخلی تختی و نوار برجسته کنار دیوار پیش از افتتاح",
+      "captured": null,
+      "published": "2026-04-26",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Mohsen Abolghasem / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6812094/%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88%DB%8C-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%AA%DB%8C",
+      "url": "https://media.mehrnews.com/d/2026/04/26/4/6001774.jpg?ts=1777214834938",
+      "sha256": "d2f5c6dc46c6fd019ef8b642522b52fa4f68544ef2dd5dd2e2b6697fdfae44e2",
+      "bytes": 188687,
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "id": 935867237,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 18
+      },
+      "station": "سرباز وطن",
+      "title": "آیین بهره برداری از ایستگاه مترو سرباز وطن (5867237)",
+      "category": "platform",
+      "caption": "تابلوی سرباز وطن و نوار برجستهٔ سکو در گزارش افتتاح ایستگاه",
+      "captured": null,
+      "published": "2026-01-13",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Foad Ashtari / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6720925/%D8%A2%DB%8C%DB%8C%D9%86-%D8%A8%D9%87%D8%B1%D9%87-%D8%A8%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%D8%A7%D8%B2-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2-%D9%88%D8%B7%D9%86",
+      "url": "https://media.mehrnews.com/d/2026/01/13/4/5867237.jpg?ts=1768309971876",
+      "sha256": "aad5d17d83e744e941f0fd770f2287f78a407b9fdd27b0ad215c8ea7d5622dda",
+      "bytes": 258519,
+      "width": 1280,
+      "height": 853
     }
   ]
 }

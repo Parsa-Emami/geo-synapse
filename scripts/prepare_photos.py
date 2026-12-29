@@ -35,6 +35,7 @@ def main():
             url = urlsplit(row['url'])
             allowed = {'Tehran Picture Agency': {'www.tehranpicture.ir'},
                        'Tasnim News Agency': {'newsmedia.tasnimmedia.com'},
+                       'Mehr News Agency': {'media.mehrnews.com'},
                        None: {'upload.wikimedia.org', 'thumb.wikimedia.org'}}[row.get('source')]
             if url.scheme != 'https' or url.hostname not in allowed:
                 raise ValueError('Review source host')

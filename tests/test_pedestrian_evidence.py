@@ -39,7 +39,11 @@ class Evidence(unittest.TestCase):
             else:
                 self.assertLessEqual(date.fromisoformat(row['captured']), date(2026, 12, 29))
                 self.assertIn(row['date_basis'], ('exif', 'source', 'event'))
-            if row.get('source') == 'Tasnim News Agency':
+            if row.get('source') == 'Mehr News Agency':
+                self.assertTrue(row['page'].startswith('https://www.mehrnews.com/photo/'))
+                self.assertTrue(row['url'].startswith('https://media.mehrnews.com/d/'))
+                self.assertEqual(row['license'], 'CC BY 4.0')
+            elif row.get('source') == 'Tasnim News Agency':
                 self.assertTrue(row['page'].startswith('https://www.tasnimnews.ir/fa/media/'))
                 self.assertTrue(row['url'].startswith('https://newsmedia.tasnimmedia.com/Tasnim/Uploaded/Image/'))
                 self.assertEqual(row['license'], 'CC BY 4.0')
