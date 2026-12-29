@@ -2,6 +2,7 @@
 """Cross-check evidence attribution, geographic separation and link features."""
 from datetime import date
 import json
+import math
 import unittest
 from unittest.mock import patch
 from urllib.parse import urlsplit
@@ -75,6 +76,25 @@ class Evidence(unittest.TestCase):
         self.assertEqual(lines, seen)
         self.assertEqual({p.name for p in (ROOT / 'web/public/evidence').iterdir()},
                          {f'{i}.webp' for i in ids})
+
+    def test_extra_photos_reference_the_reviewed_stop_and_vicinity(self):
+        lines = json.loads((DATA / 'metro.json').read_bytes())['lines']
+        stations = {line['id']: line['stations'] for line in lines}
+        for row in json.loads((DATA / 'metro-extra.json').read_bytes())['photos']:
+            with self.subTest(photo=row['id']):
+                self.assertEqual(set(row['lines']), set(row['stops']))
+                self.assertEqual('lat' in row, 'lon' in row)
+                for line, ordinal in row['stops'].items():
+                    self.assertGreaterEqual(ordinal, 1)
+                    stop = stations[line][ordinal - 1]
+                    self.assertEqual(stop['name'], row['station'])
+                    if row.get('nearby') or row['category'] == 'street':
+                        self.assertIn(row['category'], ('overview', 'street'))
+                        if 'lat' in row:
+                            # Locations are approximate camera positions, never metro entrances.
+                            dx = (row['lon'] - stop['lon']) * math.cos(math.radians(stop['lat']))
+                            dy = row['lat'] - stop['lat']
+                            self.assertLessEqual(111195 * math.hypot(dx, dy), 300)
 
     def test_raster_runs_round_trip_to_published_measurements(self):
         runs = json.loads((DATA / 'route-runs.json').read_bytes())

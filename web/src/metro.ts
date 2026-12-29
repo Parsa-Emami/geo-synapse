@@ -148,3 +148,30 @@ export function exportCoverage(network: MetroData, index: Catalogue) {
     })),
   }
 }
+
+// Prioritize missing evidence, including a publication without a capture date.
+// Even a recent entrance photo needs a human check for visibility of the ground.
+const reasons = ['missing', 'vicinity_only', 'no_entrance_view', 'undated', 'outdated', 'review_surface'] as const
+export function visits(stops: Stop[], since: string) {
+  return stops.map(stop => {
+    const direct = stop.photos.filter(p => !nearbyPhoto(p) && p.category === 'entrance')
+    const latest = direct.map(p => p.captured ?? '').sort().at(-1) || ''
+    const rank = !stop.photos.length ? 0 : nearbyOnly(stop.photos) ? 1 : !direct.length ? 2
+      : !latest ? 3 : latest < since ? 4 : 5
+    return { stop, latest, rank, reason: reasons[rank] }
+  }).sort((a, b) => a.rank - b.rank || a.latest.localeCompare(b.latest))
+}
+
+export function captureSheet(plan: ReturnType<typeof visits>, since: string, attribution: string) {
+  const quote = (value: number | string) => {
+    const s = String(value).replaceAll('"', '""')
+    return '"' + (/^\s*[=+@-]/.test(s) ? "'" : '') + s + '"'
+  }
+  const rows = [['line', 'ordinal', 'station', 'station_lat', 'station_lon', 'reason', 'since',
+    'latest_entrance_capture', 'camera_lat', 'camera_lon', 'captured_at', 'heading_deg',
+    'photo_id', 'credit', 'license', 'mask_id', 'reviewer', 'station_source']]
+  const data = plan.map(({ stop: { line, ordinal, station }, reason, latest }) =>
+    [line.id, ordinal, station.name, station.lat, station.lon, reason, since, latest,
+      '', '', '', '', '', '', '', '', '', attribution])
+  return '\ufeff' + [...rows, ...data].map(row => row.map(quote).join(',')).join('\r\n') + '\r\n'
+}
