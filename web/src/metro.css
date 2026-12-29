@@ -40,3 +40,4 @@
 .rail-dialog {max-width:min(850px,96vw);width:100%;border:1px solid #496372;border-radius:16px;padding:12px;background:#0d1b2a}
 .rail-dialog::backdrop {background:#030c17da}
 .rail-dialog img {height:min(62dvh,610px)}
+.rail-check .rail-warning {color:#ffd39c;margin:0 0 8px}

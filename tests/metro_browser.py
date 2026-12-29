@@ -65,7 +65,10 @@ def check_metro(browser, base):
         panel.get_by_role('button', name='معابر تهران').click()
         gallery(streets)
         expect(panel.locator('.rail-camera')).to_have_count(0)
-        panel.get_by_role('button', name='نمایش نشانه‌های ترک').click()
+        expect(panel.locator('.rail-credit')).to_contain_text('شایان محرابی')
+        expect(panel.locator('.rail-check')).to_contain_text('برای تشخیص ترک مناسب نیست')
+        expect(panel.get_by_role('button', name='نمایش نشانه‌های ترک')).to_have_count(0)
+        panel.get_by_role('button', name='بررسی خطای مدل').click()
         mask = panel.locator('canvas[data-ready=true]')
         expect(mask).to_be_visible()
         assert mask.evaluate("""c => c.getContext('2d').getImageData(0,0,c.width,c.height).data
@@ -75,6 +78,10 @@ def check_metro(browser, base):
         page.keyboard.press('Escape')
         panel.get_by_role('button', name='عکس بعدی').click()
         expect(panel.locator('canvas')).to_have_count(0)
+        for _ in range(2):
+            panel.get_by_role('button', name='عکس بعدی').click()
+        panel.get_by_role('button', name='نمایش نشانه‌های ترک').click()
+        expect(mask).to_be_visible()
         page.locator('.rail-lines a[href="#metro/3"]').click()
         page.locator('.th-filter select').select_option('0')
         page.locator('.rail-pin a').click()
