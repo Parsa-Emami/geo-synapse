@@ -12,6 +12,8 @@ from pathlib import Path
 import osmium as osm
 import shapely as geo
 
+from scripts.metro_network import refresh
+
 ROOT = Path(__file__).resolve().parents[1]
 CITY = 6663864
 DISTRICTS = (6728830, 6728896, 6728897, 6728863, 6729507, 6729037, 6729036,
@@ -214,6 +216,8 @@ def build(pbf, destination):
         folder.mkdir()
         info = extract(pbf, city, districts, folder, work)
         finalize(pbf, districts, folder, work, info)
+        reviewed = json.loads((ROOT / 'docs/open-data/metro.json').read_bytes())
+        write(folder / 'metro.json', refresh(pbf, reviewed))
         folder.rename(destination)
 
 

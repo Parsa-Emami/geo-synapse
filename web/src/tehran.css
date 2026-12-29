@@ -96,3 +96,6 @@
   .th-stamp {font-size:0;gap:0}
   .th-stamp time {font-size:10px}
 }
+.th-links {display:flex;gap:8px;margin:14px 0}
+.th-links a {display:flex;flex:1;align-items:center;justify-content:center;gap:6px;padding:9px 3px;color:var(--mint);background:#10313b;border:1px solid #24505a;border-radius:10px;font-size:12px;font-weight:650}
+.th-links a:hover,.th-links a:focus-visible {background:#17444c}

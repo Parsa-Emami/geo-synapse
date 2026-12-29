@@ -19,7 +19,7 @@ The ONNX requirements are optional for the dashboard. Omitting them skips the ti
 
 ## Keep research records separate
 
-- Use `data/runtime/` or `artifacts/` for working files. Review staged changes and keep participant identifiers, signed documents, actual photographs, credentials, exported studies and model weights out of public contributions.
+- Use `data/runtime/` or `artifacts/` for working files. Review staged changes and keep participant identifiers, signed documents, private photos, credentials, exported studies, raw training sets and external model binaries out of public contributions. The [reviewed Tehran release](docs/TEHRAN_P0_P2.md) includes individually licensed public WebP previews and the two fitted parameter sets. Preserve the asset manifests, provenance, notices and tests when updating them.
 - Describe data access and attribution in the analysis. Confirm each provider allows the proposed storage, processing and redistribution before sharing any data. Retain attribution for [OpenStreetMap](https://www.openstreetmap.org/copyright) extracts.
 - The browser form hides review answers from the survey view. Run it in a controlled study setting. The dashboard, uploads and API share a server and do not provide separate access roles.
 - Flag a change to a prompt, model digest, sample list or evaluation rule in the pull request. Keep old outputs separate from new runs.
