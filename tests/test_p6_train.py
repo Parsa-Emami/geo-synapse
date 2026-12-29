@@ -34,7 +34,10 @@ class TrainerTest(unittest.TestCase):
                 for split in ("train", "tune")}
         with TemporaryDirectory() as work, patch.object(train, "PRETRAIN", 0), patch.object(train, "ADAPT", 1):
             folder = Path(work)
-            train.fit(rows, folder, reviewed_sha="a"*64)
+            import onnxruntime as ort
+            with patch.object(ort, "disable_telemetry_events", wraps=ort.disable_telemetry_events) as disable:
+                train.fit(rows, folder, reviewed_sha="a"*64)
+                disable.assert_called_once_with()
             report = json.loads((folder/"training.json").read_bytes())
             self.assertEqual(report["reviewedManifestSha256"], "a"*64)
             self.assertEqual(report["selected"]["phase"], "adapt")

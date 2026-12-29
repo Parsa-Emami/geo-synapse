@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -52,7 +53,10 @@ class TestCrack(unittest.TestCase):
         x = np.zeros((2,1,256,256), dtype=np.float32)
         x[1,0,:,:] = .55
         x[1,0,:,120:123] = .06
-        y = crack.runner(MODEL)(x)
+        import onnxruntime as ort
+        with patch.object(ort, 'disable_telemetry_events', wraps=ort.disable_telemetry_events) as disable:
+            y = crack.runner(MODEL)(x)
+            disable.assert_called_once_with()
         self.assertEqual(y.shape, x.shape)
         self.assertTrue(((y>=0) & (y<=1)).all())
         self.assertFalse(np.array_equal(y[0], y[1]))

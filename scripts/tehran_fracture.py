@@ -188,6 +188,7 @@ def train(data, output, epochs):
 
 def runner(path):
     import onnxruntime as ort
+    ort.disable_telemetry_events()
     cfg = ort.SessionOptions()
     cfg.intra_op_num_threads = 2
     session = ort.InferenceSession(str(path),cfg,providers=['CPUExecutionProvider'])

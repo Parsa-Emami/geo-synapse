@@ -153,6 +153,7 @@ def fit(groups, out, *, reviewed_sha=None):
                       output_names=["walk"], opset_version=17, dynamo=False)
     # Compare deployment scores with the PyTorch reference on independent validation photos.
     import onnxruntime as ort
+    ort.disable_telemetry_events()
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
     runtime = ort.InferenceSession(onnx.read_bytes(), sess_options=options, providers=["CPUExecutionProvider"])
