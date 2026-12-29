@@ -1,0 +1,3 @@
+# Tehran OSM extract generation only. The published map needs no Python server.
+osmium==4.4.0
+shapely==2.2.0
