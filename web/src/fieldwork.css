@@ -65,3 +65,14 @@
 .fr-findings > small { grid-column: 1 / -1; }
 .fr-findings strong { color: var(--mint); display: block; font-size: 19px; margin-block: 8px; }
 .fr-third .fr-picker { margin: 16px 0; }
+.fr-rounds .fr-confirm { background: #123539; padding: 12px; border-radius: 10px; margin-top: 10px; }
+.fr-rounds .fr-actions + small { margin-top: 12px; }
+@media (min-width: 781px) {
+  .fr-round-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fr-round-inputs > :first-child { grid-column: 1 / -1; }
+}
+.fr-mask canvas { display:block; max-width:100%; height:auto; margin:auto; cursor:crosshair; touch-action:none }
+.fr-mask canvas:focus-visible { outline:2px solid var(--mint) }
+.fr-mask label { font-size:13px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; max-width:100% }
+.fr-mask input:not([type=checkbox]), .fr-mask select { background:#0a1a2b; color:inherit; border:1px solid var(--edge); padding:8px; border-radius:8px; max-width:100% }
+.fr-mask .fr-confirm { flex-wrap:nowrap; margin-bottom:15px }

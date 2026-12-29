@@ -1,0 +1,352 @@
+{
+  "checked_utc": "2026-12-29",
+  "endpoints": {
+    "kartaview": "https://api.kartaview.org/2.0/photo/",
+    "panoramax": "https://api.panoramax.xyz/api/search"
+  },
+  "limit": 100,
+  "radius_m": 300,
+  "credit": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright",
+  "rows": [
+    {
+      "line": "1",
+      "ordinal": 5,
+      "name": "دکتر شریعتی",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "1",
+      "ordinal": 6,
+      "name": "میرداماد",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "1",
+      "ordinal": 9,
+      "name": "مصلی امام خمینی(ره)",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "1",
+      "ordinal": 22,
+      "name": "شهید بخارایی",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "1",
+      "ordinal": 24,
+      "name": "جوانمرد قصاب",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "1",
+      "ordinal": 26,
+      "name": "پالایشگاه",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "2",
+      "ordinal": 3,
+      "name": "دانشگاه شریف",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "2",
+      "ordinal": 15,
+      "name": "سبلان",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "3",
+      "ordinal": 7,
+      "name": "شهید زین الدین",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "3",
+      "ordinal": 20,
+      "name": "جوادیه",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "3",
+      "ordinal": 21,
+      "name": "زمزم",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "4",
+      "ordinal": 2,
+      "name": "نیرو هوایی",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "5",
+      "ordinal": 5,
+      "name": "ایران خودرو",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "5",
+      "ordinal": 6,
+      "name": "وردآورد",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "5",
+      "ordinal": 7,
+      "name": "گرمدره",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "5",
+      "ordinal": 8,
+      "name": "اتمسفر",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "6",
+      "ordinal": 6,
+      "name": "شهید ستاری",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "6",
+      "ordinal": 25,
+      "name": "کیان‌شهر",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "7",
+      "ordinal": 13,
+      "name": "هلال احمر",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    },
+    {
+      "line": "5H",
+      "ordinal": 2,
+      "name": "شهید فخری زاده",
+      "results": {
+        "kartaview": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        },
+        "panoramax": {
+          "status": "empty",
+          "ids": [],
+          "more": false
+        }
+      }
+    }
+  ]
+}

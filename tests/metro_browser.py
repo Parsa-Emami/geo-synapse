@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Check all exported stops, archival previews, station galleries and local masks."""
+import csv
 import json
 from pathlib import Path
 
@@ -176,6 +177,14 @@ def check_metro(browser, base):
         page.locator('.rail-lookup').get_by_role('button', name='همه', exact=True).click()
         lookup = page.locator('.rail-lookup')
         summary = lookup.get_by_role('status')
+        with page.expect_download() as pending:
+            lookup.locator('.rail-plan button').click()
+        with pending.value.path().open(encoding='utf-8-sig', newline='') as file:
+            plan = list(csv.DictReader(file))
+        assert len(plan) == len(slots)
+        assert {(r['line'], int(r['ordinal'])) for r in plan} == set(slots)
+        assert all(not r['camera_lat'] and not r['camera_lon'] and not r['captured_at'] for r in plan)
+        assert sum(r['reason'] == 'missing' for r in plan) == sum(not v for v in slots.values())
         picker = lookup.locator('input[type=date]')
         lookup.get_by_role('button', name='از ۲۰۲۶', exact=True).click()
         expect(picker).to_have_value('2026-01-01')

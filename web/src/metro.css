@@ -69,3 +69,6 @@
 .rail-empty svg {color:#91b7cc}
 .rail-camera {padding-block:5px}
 @media(max-width:390px){.rail-tabs button{font-size:11px;gap:4px}.rail-tabs svg{display:none}.rail-directory > button{padding:8px 5px}}
+.rail-plan { margin-block:10px; padding:9px; border-radius:8px; background:#0b1927 }
+.rail-plan button { display:flex; align-items:center; gap:6px; color:var(--mint); padding:5px }
+.rail-plan p { margin-bottom:0 }

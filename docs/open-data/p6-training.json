@@ -1,0 +1,321 @@
+{
+  "seed": 72026,
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "ort": "1.23.2",
+  "parameters": 23993,
+  "selected": {
+    "epoch": 12,
+    "phase": "adapt",
+    "trainLoss": 0.89236,
+    "lr": 0.0015,
+    "threshold": 0.3,
+    "tuneCOCO": 0.592224,
+    "tuneTehran": 0.554217,
+    "criterion": 0.57322
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "phase": "pretrain",
+      "trainLoss": 0.704132,
+      "lr": 0.003,
+      "threshold": 0.5,
+      "tuneCOCO": 0.278238,
+      "tuneTehran": 0.463415,
+      "criterion": 0.370826
+    },
+    {
+      "epoch": 2,
+      "phase": "pretrain",
+      "trainLoss": 0.595681,
+      "lr": 0.003,
+      "threshold": 0.6,
+      "tuneCOCO": 0.355029,
+      "tuneTehran": 0.5,
+      "criterion": 0.427514
+    },
+    {
+      "epoch": 3,
+      "phase": "pretrain",
+      "trainLoss": 0.531365,
+      "lr": 0.003,
+      "threshold": 0.55,
+      "tuneCOCO": 0.542403,
+      "tuneTehran": 0.468085,
+      "criterion": 0.505244
+    },
+    {
+      "epoch": 4,
+      "phase": "pretrain",
+      "trainLoss": 0.496561,
+      "lr": 0.003,
+      "threshold": 0.45,
+      "tuneCOCO": 0.556271,
+      "tuneTehran": 0.506329,
+      "criterion": 0.5313
+    },
+    {
+      "epoch": 5,
+      "phase": "pretrain",
+      "trainLoss": 0.475519,
+      "lr": 0.003,
+      "threshold": 0.45,
+      "tuneCOCO": 0.583603,
+      "tuneTehran": 0.518519,
+      "criterion": 0.551061
+    },
+    {
+      "epoch": 6,
+      "phase": "pretrain",
+      "trainLoss": 0.43444,
+      "lr": 0.003,
+      "threshold": 0.35,
+      "tuneCOCO": 0.564468,
+      "tuneTehran": 0.534884,
+      "criterion": 0.549676
+    },
+    {
+      "epoch": 7,
+      "phase": "pretrain",
+      "trainLoss": 0.440001,
+      "lr": 0.003,
+      "threshold": 0.5,
+      "tuneCOCO": 0.598872,
+      "tuneTehran": 0.525,
+      "criterion": 0.561936
+    },
+    {
+      "epoch": 8,
+      "phase": "pretrain",
+      "trainLoss": 0.445055,
+      "lr": 0.003,
+      "threshold": 0.3,
+      "tuneCOCO": 0.555313,
+      "tuneTehran": 0.505747,
+      "criterion": 0.53053
+    },
+    {
+      "epoch": 9,
+      "phase": "pretrain",
+      "trainLoss": 0.4139,
+      "lr": 0.003,
+      "threshold": 0.45,
+      "tuneCOCO": 0.495551,
+      "tuneTehran": 0.519481,
+      "criterion": 0.507516
+    },
+    {
+      "epoch": 10,
+      "phase": "pretrain",
+      "trainLoss": 0.408745,
+      "lr": 0.003,
+      "threshold": 0.4,
+      "tuneCOCO": 0.580636,
+      "tuneTehran": 0.516854,
+      "criterion": 0.548745
+    },
+    {
+      "epoch": 11,
+      "phase": "adapt",
+      "trainLoss": 1.005069,
+      "lr": 0.0015,
+      "threshold": 0.4,
+      "tuneCOCO": 0.544208,
+      "tuneTehran": 0.540541,
+      "criterion": 0.542374
+    },
+    {
+      "epoch": 12,
+      "phase": "adapt",
+      "trainLoss": 0.89236,
+      "lr": 0.0015,
+      "threshold": 0.3,
+      "tuneCOCO": 0.592224,
+      "tuneTehran": 0.554217,
+      "criterion": 0.57322
+    },
+    {
+      "epoch": 13,
+      "phase": "adapt",
+      "trainLoss": 0.84445,
+      "lr": 0.0015,
+      "threshold": 0.2,
+      "tuneCOCO": 0.505373,
+      "tuneTehran": 0.511111,
+      "criterion": 0.508242
+    },
+    {
+      "epoch": 14,
+      "phase": "adapt",
+      "trainLoss": 0.751184,
+      "lr": 0.0015,
+      "threshold": 0.4,
+      "tuneCOCO": 0.493355,
+      "tuneTehran": 0.540541,
+      "criterion": 0.516948
+    },
+    {
+      "epoch": 15,
+      "phase": "adapt",
+      "trainLoss": 0.644202,
+      "lr": 0.0015,
+      "threshold": 0.35,
+      "tuneCOCO": 0.450919,
+      "tuneTehran": 0.589744,
+      "criterion": 0.520331
+    },
+    {
+      "epoch": 16,
+      "phase": "adapt",
+      "trainLoss": 0.677627,
+      "lr": 0.0015,
+      "threshold": 0.4,
+      "tuneCOCO": 0.47251,
+      "tuneTehran": 0.567901,
+      "criterion": 0.520205
+    },
+    {
+      "epoch": 17,
+      "phase": "adapt",
+      "trainLoss": 0.629656,
+      "lr": 0.0015,
+      "threshold": 0.55,
+      "tuneCOCO": 0.470742,
+      "tuneTehran": 0.578947,
+      "criterion": 0.524845
+    },
+    {
+      "epoch": 18,
+      "phase": "adapt",
+      "trainLoss": 0.586477,
+      "lr": 0.0015,
+      "threshold": 0.2,
+      "tuneCOCO": 0.469346,
+      "tuneTehran": 0.555556,
+      "criterion": 0.512451
+    },
+    {
+      "epoch": 19,
+      "phase": "adapt",
+      "trainLoss": 0.595736,
+      "lr": 0.0015,
+      "threshold": 0.4,
+      "tuneCOCO": 0.50648,
+      "tuneTehran": 0.576271,
+      "criterion": 0.541375
+    },
+    {
+      "epoch": 20,
+      "phase": "adapt",
+      "trainLoss": 0.558122,
+      "lr": 0.0015,
+      "threshold": 0.6,
+      "tuneCOCO": 0.451317,
+      "tuneTehran": 0.634921,
+      "criterion": 0.543119
+    },
+    {
+      "epoch": 21,
+      "phase": "adapt",
+      "trainLoss": 0.523272,
+      "lr": 0.0015,
+      "threshold": 0.25,
+      "tuneCOCO": 0.467608,
+      "tuneTehran": 0.545455,
+      "criterion": 0.506531
+    },
+    {
+      "epoch": 22,
+      "phase": "adapt",
+      "trainLoss": 0.487845,
+      "lr": 0.0015,
+      "threshold": 0.55,
+      "tuneCOCO": 0.402816,
+      "tuneTehran": 0.705882,
+      "criterion": 0.554349
+    },
+    {
+      "epoch": 23,
+      "phase": "adapt",
+      "trainLoss": 0.467473,
+      "lr": 0.0005,
+      "threshold": 0.65,
+      "tuneCOCO": 0.369774,
+      "tuneTehran": 0.740741,
+      "criterion": 0.555257
+    },
+    {
+      "epoch": 24,
+      "phase": "adapt",
+      "trainLoss": 0.468553,
+      "lr": 0.0005,
+      "threshold": 0.5,
+      "tuneCOCO": 0.420987,
+      "tuneTehran": 0.7,
+      "criterion": 0.560494
+    },
+    {
+      "epoch": 25,
+      "phase": "adapt",
+      "trainLoss": 0.439852,
+      "lr": 0.0005,
+      "threshold": 0.7,
+      "tuneCOCO": 0.351039,
+      "tuneTehran": 0.740741,
+      "criterion": 0.54589
+    },
+    {
+      "epoch": 26,
+      "phase": "adapt",
+      "trainLoss": 0.429446,
+      "lr": 0.0005,
+      "threshold": 0.55,
+      "tuneCOCO": 0.405319,
+      "tuneTehran": 0.646154,
+      "criterion": 0.525736
+    },
+    {
+      "epoch": 27,
+      "phase": "adapt",
+      "trainLoss": 0.417683,
+      "lr": 0.0005,
+      "threshold": 0.3,
+      "tuneCOCO": 0.452173,
+      "tuneTehran": 0.621622,
+      "criterion": 0.536897
+    },
+    {
+      "epoch": 28,
+      "phase": "adapt",
+      "trainLoss": 0.45604,
+      "lr": 0.0005,
+      "threshold": 0.5,
+      "tuneCOCO": 0.427375,
+      "tuneTehran": 0.676923,
+      "criterion": 0.552149
+    },
+    {
+      "epoch": 29,
+      "phase": "adapt",
+      "trainLoss": 0.408358,
+      "lr": 0.0005,
+      "threshold": 0.6,
+      "tuneCOCO": 0.419301,
+      "tuneTehran": 0.71875,
+      "criterion": 0.569025
+    },
+    {
+      "epoch": 30,
+      "phase": "adapt",
+      "trainLoss": 0.406118,
+      "lr": 0.0005,
+      "threshold": 0.45,
+      "tuneCOCO": 0.436854,
+      "tuneTehran": 0.69697,
+      "criterion": 0.566912
+    }
+  ],
+  "sha256": "12daceb54cd55f985ab5829dffe18e37268da3e3cf3c674c968efa422bdef7d2",
+  "maxValidationDrift": 2.8014183044433594e-06
+}

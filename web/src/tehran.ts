@@ -11,7 +11,7 @@ export type CityIndex = {
   tiles: string[]; tileSize: number; layers: Record<string, number>
   districts: District[]; candidates: Target[]; ring: number[]
 }
-export type Fresh = Point & { timestamp: string; ways: Way[]; candidates: Target[]; radius: number }
+export type Fresh = Point & { provider?: string; timestamp: string; ways: Way[]; candidates: Target[]; radius: number }
 export type View = { x: number; y: number; scale: number }
 export type Size = { width: number; height: number }
 export const kinds = {
@@ -77,7 +77,7 @@ export function exportMap(targets: Target[], data: CityIndex, fresh?: Fresh) {
     type: 'FeatureCollection', attribution: data.attribution, license: 'ODbL-1.0',
     screening: 'Inspection leads only. Not verified damage or calibrated probabilities.',
     snapshot_sha256: data.sha256, snapshot_utc: data.timestamp,
-    refresh: fresh && { lat: fresh.lat, lon: fresh.lon, radius_m: fresh.radius, timestamp: fresh.timestamp },
+    refresh: fresh && { lat: fresh.lat, lon: fresh.lon, radius_m: fresh.radius, timestamp: fresh.timestamp, provider: fresh.provider },
     features: targets.map(({ lat, lon, ...p }) => {
       const updated = fresh?.candidates.some(t => t.id === p.id)
       return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [lon, lat] },

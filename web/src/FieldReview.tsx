@@ -1,52 +1,16 @@
 // SPDX-License-Identifier: MIT
-import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Download, FileUp, LockKeyhole, MapPin, ShieldCheck } from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { ArrowLeft, ArrowRight, Download, LockKeyhole, MapPin, ShieldCheck } from 'lucide-react'
 import { fa } from './data'
 import {
-  MAX_FIELD_BYTES, choices, compareReviews, complete, labels, na, parseKey, parseSheet, saveSheet,
+  choices, compareReviews, complete, labels, na, parseKey, parseSheet, saveSheet,
   selectKeys, statusLabels, thirdOpinions, today, type ResearchKey, type Role, type Sheet, type Status, type Visit,
 } from './fieldwork.ts'
+import { download, Picker } from './FieldFiles'
+import FieldChanges from './FieldChanges'
 import './fieldwork.css'
 
-function download(name: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'application/geo+json' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 30000)
-}
-
-function Picker({ id, title, read, clear, ready }: {
-  id: string; title: string; read: (text: string) => void; clear?: () => void; ready?: boolean
-}) {
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  return <div className="fr-picker">
-    <label data-ready={ready}>
-      <FileUp size={20} /><b>{title}</b>
-      <span>{busy ? 'در حال بررسی…' : ready ? 'بارگذاری شد · تغییر' : 'انتخاب فایل'}</span>
-      <input type="file" aria-label={title} data-testid={id} accept=".geojson,.json" disabled={busy}
-        onChange={async e => {
-          const file = e.target.files?.[0]
-          if (!file) return
-          e.target.value = ''
-          setError('')
-          setBusy(true)
-          clear?.()
-          try {
-            if (file.size > MAX_FIELD_BYTES) throw Error('حداکثر حجم فایل ۶ مگابایت است.')
-            const role = /^Review-([ABC])(?:\.|-)/i.exec(file.name)?.[1].toUpperCase()
-            if (role && !id.endsWith('-' + role)) throw Error('فایل با جایگاه انتخاب‌شده هماهنگ نیست.')
-            read(await file.text())
-          } catch (err) {
-            setError((err as Error).message)
-          } finally { setBusy(false) }
-        }} />
-    </label>
-    {error && <p role="alert">{error}</p>}
-  </div>
-}
+const FieldMasks = lazy(() => import('./FieldMasks'))
 
 function Reviewer({ dirty, mark }: { dirty: boolean; mark: (value: boolean) => void }) {
   const [sheet, set] = useState<Sheet>()
@@ -262,7 +226,7 @@ function Analyst() {
 }
 
 export default function FieldReview() {
-  const [analyst, mode] = useState(false)
+  const [tab, mode] = useState<'review' | 'analyst' | 'changes' | 'masks'>('review')
   const [dirty, mark] = useState(false)
   useEffect(() => {
     if (!dirty) return
@@ -282,11 +246,16 @@ export default function FieldReview() {
     <div className="fr-head">
       <div><h1>بازبینی میدانی تهران</h1><p>پردازش روی همین دستگاه است. برگه‌ها به سرور ارسال نمی‌شوند.</p></div>
       <div className="fr-actions">
-        <button aria-pressed={!analyst} data-testid="field-review" onClick={() => mode(false)}>ثبت مشاهده</button>
-        <button aria-pressed={analyst} data-testid="field-analyst" disabled={dirty}
-          onClick={() => mode(true)}>تحلیل پژوهشگر</button>
+        <button aria-pressed={tab === 'review'} data-testid="field-review" disabled={dirty && tab !== 'review'} onClick={() => mode('review')}>ثبت مشاهده</button>
+        <button aria-pressed={tab === 'analyst'} data-testid="field-analyst" disabled={dirty}
+          onClick={() => mode('analyst')}>تحلیل پژوهشگر</button>
+        <button aria-pressed={tab === 'changes'} data-testid="field-changes" disabled={dirty}
+          onClick={() => mode('changes')}>مقایسهٔ دو بازدید</button>
+        <button aria-pressed={tab === 'masks'} data-testid="field-masks" disabled={dirty}
+          onClick={() => mode('masks')}>ماسک انسانی</button>
       </div>
     </div>
-    {analyst ? <Analyst /> : <Reviewer dirty={dirty} mark={mark} />}
+    {tab === 'masks' ? <Suspense fallback={<p>در حال بارگذاری…</p>}><FieldMasks dirty={dirty} mark={mark}/></Suspense>
+      : tab === 'changes' ? <FieldChanges /> : tab === 'analyst' ? <Analyst /> : <Reviewer dirty={dirty} mark={mark} />}
   </main>
 }

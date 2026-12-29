@@ -1,0 +1,143 @@
+{
+  "schema": "tehran-sidewalk-p6-v1",
+  "sha256": "12daceb54cd55f985ab5829dffe18e37268da3e3cf3c674c968efa422bdef7d2",
+  "bytes": 109578,
+  "threshold": 0.3,
+  "opset": 17,
+  "input": {
+    "name": "rgb",
+    "shape": [
+      1,
+      3,
+      192,
+      192
+    ],
+    "dtype": "float32",
+    "transform": "RGB/255 bilinear stretch, upright"
+  },
+  "output": {
+    "name": "walk",
+    "shape": [
+      1,
+      1,
+      192,
+      192
+    ],
+    "dtype": "float32",
+    "transform": "sigmoid, positive >= threshold"
+  },
+  "fieldVerified": false,
+  "tehranSupervision": "AI visual weak points",
+  "cocoSupervision": "COCO panoptic category 191 pavement-merged; human-derived",
+  "cocoManifestSha256": "ab83ecb21038b4efd4ad0751d8368745a39ff56abe46844816d33f85d3b5da87",
+  "trainPointsSha256": "8849c0fa8d9ccafa092e8272b1add05a4619715434a9fc4e76d5ff96e8cf8e1c",
+  "testPointsSha256": "b796baaf56ebd330e4477d478821722a761f11d95814896be5c2d22a75c17c67",
+  "baseline": {
+    "tp": 74,
+    "fp": 13,
+    "fn": 37,
+    "tn": 281,
+    "valid": 405,
+    "positives": 111,
+    "precision": 0.850575,
+    "recall": 0.666667,
+    "iou": 0.596774,
+    "f1": 0.747475
+  },
+  "baselineSha256": "7ce5e6dd5ca4496bab5b995dc14b6c5218d48f75c0abbb5c90093473614c033f",
+  "pairedTestF1": {
+    "method": "paired station bootstrap, P6 minus PP-MobileSeg",
+    "stations": 29,
+    "seed": 72026,
+    "draws": 5000,
+    "valid": 5000,
+    "percentile95": [
+      -0.319722,
+      -0.024008
+    ]
+  },
+  "parameters": 23993,
+  "selectedEpoch": 12,
+  "coco": {
+    "train": {
+      "images": 123,
+      "tp": 515616,
+      "fp": 468903,
+      "fn": 155938,
+      "tn": 3117300,
+      "valid": 4257757,
+      "positives": 671554,
+      "precision": 0.523724,
+      "recall": 0.767795,
+      "iou": 0.452113,
+      "f1": 0.622697
+    },
+    "tune": {
+      "images": 16,
+      "tp": 67388,
+      "fp": 68493,
+      "fn": 24307,
+      "tn": 408010,
+      "valid": 568198,
+      "positives": 91695,
+      "precision": 0.495934,
+      "recall": 0.734915,
+      "iou": 0.420681,
+      "f1": 0.592224
+    },
+    "test": {
+      "images": 20,
+      "tp": 68958,
+      "fp": 98075,
+      "fn": 46740,
+      "tn": 458711,
+      "valid": 672484,
+      "positives": 115698,
+      "precision": 0.412841,
+      "recall": 0.596017,
+      "iou": 0.322576,
+      "f1": 0.487799
+    }
+  },
+  "tehran": {
+    "train": {
+      "images": 23,
+      "tp": 127,
+      "fp": 69,
+      "fn": 10,
+      "tn": 169,
+      "valid": 375,
+      "positives": 137,
+      "precision": 0.647959,
+      "recall": 0.927007,
+      "iou": 0.616505,
+      "f1": 0.762763
+    },
+    "tune": {
+      "images": 7,
+      "tp": 23,
+      "fp": 36,
+      "fn": 1,
+      "tn": 38,
+      "valid": 98,
+      "positives": 24,
+      "precision": 0.389831,
+      "recall": 0.958333,
+      "iou": 0.383333,
+      "f1": 0.554217
+    },
+    "test": {
+      "images": 29,
+      "tp": 98,
+      "fp": 129,
+      "fn": 13,
+      "tn": 165,
+      "valid": 405,
+      "positives": 111,
+      "precision": 0.431718,
+      "recall": 0.882883,
+      "iou": 0.408333,
+      "f1": 0.579882
+    }
+  }
+}

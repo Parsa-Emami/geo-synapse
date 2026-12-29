@@ -7,7 +7,7 @@ import extra from '../../docs/open-data/metro-extra.json'
 import streets from '../../docs/open-data/tehran-streets.json'
 import { docs, fa, get } from './data'
 import {
-  catalogue, directory, exportCoverage, linePhotos, nearbyOnly, nearbyPhoto, railLayer, type Catalogue, type CoverageFilter,
+  captureSheet, catalogue, directory, exportCoverage, visits, linePhotos, nearbyOnly, nearbyPhoto, railLayer, type Catalogue, type CoverageFilter,
   type Line, type MetroData, type Photo, type Stop,
 } from './metro'
 import { coord, distance, districtAt, type CityIndex, type Pin } from './tehran'
@@ -94,15 +94,17 @@ function Directory({ archive, network, navigate }: Archive & { navigate: (row: S
   const mode = choice ?? (since ? 'covered' : 'all')
   const result = useMemo(() => open ? directory(archive.rows, query, mode, since) : undefined,
     [archive, query, mode, since, open])
+  const cutoff = since || '2026-01-01'
+  const plan = visits(result?.entries.map(row => row.stop) ?? [], cutoff)
   function period(day: string) {
     dateFrom(day)
     if (choice === 'all') filter(undefined)
   }
-  function save() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(exportCoverage(network, archive))],
-      { type: 'application/geo+json' }))
+  function save(sheet: boolean) {
+    const content = sheet ? captureSheet(plan, cutoff, network.attribution) : JSON.stringify(exportCoverage(network, archive))
+    const url = URL.createObjectURL(new Blob([content], { type: sheet ? 'text/csv;charset=utf-8' : 'application/geo+json' }))
     const a = document.createElement('a')
-    a.download = 'Tehran-Metro-Coverage.geojson'
+    a.download = sheet ? 'Tehran-Visits.csv' : 'Tehran-Metro-Coverage.geojson'
     a.href = url
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 30000)
@@ -111,7 +113,7 @@ function Directory({ archive, network, navigate }: Archive & { navigate: (row: S
     <button aria-expanded={open} className="rail-find" onClick={() => toggle(!open)}>
       <Search size={15}/>جست‌وجو در {fa(archive.rows.length)} توقف
     </button>
-    <button className="rail-save" aria-label="دریافت پوشش کامل مترو GeoJSON" onClick={save}>
+    <button className="rail-save" aria-label="دریافت پوشش کامل مترو GeoJSON" onClick={() => save(false)}>
       <Download size={15}/>GeoJSON
     </button>
     {result && <div className="rail-lookup">
@@ -132,6 +134,13 @@ function Directory({ archive, network, navigate }: Archive & { navigate: (row: S
         <br/>{fa(result.unique)} عکس یکتا · نمایش {fa(result.entries.length)} توقف
       </small>
       {since && <p>فقط تاریخ عکاسی معلوم از روز انتخابی به بعد شمرده می‌شود. نمای ایستگاه و فایل GeoJSON تمام آرشیو را نشان می‌دهند.</p>}
+      <div className="rail-plan">
+        <button type="button" disabled={!plan.length} onClick={() => save(true)}>
+          <Download size={14}/> برنامهٔ بازدید · CSV
+        </button>
+        <p>از میان نتایج، {fa(plan.filter(r => r.reason !== 'review_surface').length)} توقف از <bdi>{cutoff}</bdi> عکس مستقیم و تاریخ‌دار ورودی ندارند.
+          {' '}ابتدا توقف‌های بدون عکس را بررسی کنید. مختصات ایستگاه تنها راهنمای بازدید است. محل دوربین و زمان ثبت را جداگانه بنویسید.</p>
+      </div>
       <div className="rail-results" key={query + mode + since}>
         {result.entries.map(({ stop: r, photos }) => <button key={r.line.id + '/' + r.ordinal}
           onClick={() => { toggle(false); navigate(r) }}>

@@ -2830,6 +2830,227 @@
       "bytes": 207176,
       "width": 1280,
       "height": 853
+    },
+    {
+      "id": 60977104,
+      "lines": [
+        "2"
+      ],
+      "stops": {
+        "2": 3
+      },
+      "station": "دانشگاه شریف",
+      "category": "overview",
+      "caption": "برج ساعت در محوطهٔ دانشگاه صنعتی شریف، حدود ۲۹۴ متر از نقطهٔ مترو. ورودی و مسیر پیادهٔ ایستگاه دیده نمی‌شوند.",
+      "nearby": true,
+      "title": "Sharif University of Technology July, 19,2016 -Tehran,Iran - panoramio.jpg",
+      "captured": "2016-07-19",
+      "date_basis": "source",
+      "credit": "Behrooz Rezvani",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Sharif_University_of_Technology_July,_19,2016_-Tehran,Iran_-_panoramio.jpg",
+      "revision": 1304203886,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Sharif_University_of_Technology_July%2C_19%2C2016_-Tehran%2CIran_-_panoramio.jpg/960px-Sharif_University_of_Technology_July%2C_19%2C2016_-Tehran%2CIran_-_panoramio.jpg",
+      "lat": 35.703697,
+      "lon": 51.352156,
+      "sha256": "5d5108c21898e0b65c846f42954e50df2a640b0e8ebbbc5b7e0aaf1f9239372e",
+      "bytes": 168864,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "id": 89041215,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 2
+      },
+      "station": "نیرو هوایی",
+      "category": "street",
+      "caption": "گذر عابر در ابتدای بلوار ابوذر، حدود ۲۷۹ متر شرق نقطهٔ نیرو هوایی. ورودی مترو در قاب نیست.",
+      "nearby": true,
+      "title": "1396092910395523412836674 پیروزی.jpg",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "Naser Jafari / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:1396092910395523412836674_%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C.jpg",
+      "revision": 1261975481,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/1396092910395523412836674_%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C.jpg",
+      "lat": 35.692649,
+      "lon": 51.491159,
+      "published": "2018-01-07",
+      "sha256": "a249a54b95467d889f3a3cbc43d8a0c8bd8a0a799faf9fd135395c7fe1ff19dc",
+      "bytes": 174274,
+      "width": 800,
+      "height": 484
+    },
+    {
+      "id": 54455253,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 6
+      },
+      "station": "شهید ستاری",
+      "category": "overview",
+      "caption": "نمای مرکز خرید نور از حدود ۵۴ متری نقطهٔ شهید ستاری، پیش از افتتاح ایستگاه. کف پیاده‌رو دیده نمی‌شود.",
+      "nearby": true,
+      "title": "Bagh-e-Feyz, Tehran, Iran - panoramio.jpg",
+      "captured": "2011-12-05",
+      "date_basis": "source",
+      "credit": "ak ba",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Bagh-e-Feyz,_Tehran,_Iran_-_panoramio.jpg",
+      "revision": 1261968528,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Bagh-e-Feyz%2C_Tehran%2C_Iran_-_panoramio.jpg/960px-Bagh-e-Feyz%2C_Tehran%2C_Iran_-_panoramio.jpg",
+      "lat": 35.737524,
+      "lon": 51.319426,
+      "sha256": "bfb18e138284224387e1e696b985435d05ad7a1531be4b72c78c42b658386cb5",
+      "bytes": 187600,
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": 910025706,
+      "lines": [
+        "6"
+      ],
+      "stops": {
+        "6": 25
+      },
+      "station": "کیان‌شهر",
+      "category": "overview",
+      "caption": "محوطهٔ کارگاه ساخت ایستگاه کیان‌شهر در گزارش عملیات امداد. وضعیت ورودی امروز از این عکس مشخص نیست.",
+      "title": "حادثه ایستگاه متروی کیانشهر 8",
+      "captured": null,
+      "published": "2016-09-08",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/998",
+      "url": "https://www.tehranpicture.ir/MediaServer/AyxyNzQczteUkPyRoyHj3c2/25706_0_2016_9_1000_667_0_jpg_0_0/%d8%ad%d8%a7%d8%af%d8%ab%d9%87-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%da%a9%db%8c%d8%a7%d9%86%d8%b4%d9%87%d8%b1-8.jpg",
+      "sha256": "8b59033b19226cd38e672b2ffb2ebf12345b91a4fd0c9a9e01c633e255eaded9",
+      "bytes": 175788,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 88419374,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 13
+      },
+      "station": "هلال احمر",
+      "category": "street",
+      "caption": "نمای شب خیابان هلال احمر و پیاده‌روهای دو طرف از حدود ۲۴۴ متری نقطهٔ مترو. ورودی ایستگاه در قاب نیست.",
+      "nearby": true,
+      "title": "1398110616244674619497604 گمرک(رازی).jpg",
+      "captured": null,
+      "date_basis": "publication",
+      "credit": "Mohammad Maleki / Tasnim News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:1398110616244674619497604_%DA%AF%D9%85%D8%B1%DA%A9(%D8%B1%D8%A7%D8%B2%DB%8C).jpg",
+      "revision": 1272055188,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/1398110616244674619497604_%DA%AF%D9%85%D8%B1%DA%A9%28%D8%B1%D8%A7%D8%B2%DB%8C%29.jpg",
+      "lat": 35.667693,
+      "lon": 51.389792,
+      "published": "2020-02-18",
+      "sha256": "0acbc15f2adc05f89004a0471758684d858ca5b1dcf62aa30b787797d56d86b4",
+      "bytes": 158395,
+      "width": 800,
+      "height": 487
+    },
+    {
+      "id": 910188257,
+      "lines": [
+        "1"
+      ],
+      "stops": {
+        "1": 6
+      },
+      "station": "میرداماد",
+      "category": "street",
+      "caption": "خیابان شمس تبریزی جنوبی کنار آتش‌نشانی ۱۱۶. این ساختمان حدود ۲۴۰ متر از نقطهٔ میرداماد فاصله دارد. ورودی مترو دیده نمی‌شود.",
+      "nearby": true,
+      "title": "ایستگاه 116 آتش نشانی 1",
+      "captured": null,
+      "published": "2021-02-14",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/7055",
+      "url": "https://www.tehranpicture.ir/MediaServer/mlyvXzTZoOKiQHEEqa9204/188257_0_2021_2_1200_676_0_jpg_0_0/%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-116-%d8%a2%d8%aa%d8%b4-%d9%86%d8%b4%d8%a7%d9%86%db%8c-1.jpg",
+      "sha256": "f89e7271b434f1a29981304b0ca62c71775a24c893cf35f4c92c475fed0cd495",
+      "bytes": 182038,
+      "width": 1200,
+      "height": 676
+    },
+    {
+      "id": 910335155,
+      "lines": [
+        "4"
+      ],
+      "stops": {
+        "4": 2
+      },
+      "station": "نیرو هوایی",
+      "category": "street",
+      "caption": "تجمع خیابانی در محدودهٔ فلکهٔ اول نیروی هوایی. مرکز فلکه حدود ۲۸۰ متر از نقطهٔ مترو فاصله دارد. مسیر دسترسی به ایستگاه دیده نمی‌شود.",
+      "nearby": true,
+      "title": "اجتماع بزرگداشت امام صادق 41",
+      "captured": null,
+      "published": "2025-04-24",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "سید جواد میرحسینی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/11570",
+      "url": "https://www.tehranpicture.ir/MediaServer/rztmDGW1vGLBoRmg1ttu44/335155_0_2025_4_1440_879_0_jpg_0_0/%d8%a7%d8%ac%d8%aa%d9%85%d8%a7%d8%b9-%d8%a8%d8%b2%d8%b1%da%af%d8%af%d8%a7%d8%b4%d8%aa-%d8%a7%d9%85%d8%a7%d9%85-%d8%b5%d8%a7%d8%af%d9%82-41.jpg",
+      "sha256": "670f5db8bd9305196f71fff50a48727a70780e1bfdc845c97fffebc829b12050",
+      "bytes": 240042,
+      "width": 1440,
+      "height": 879
+    },
+    {
+      "id": 910320600,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 20
+      },
+      "station": "جوادیه",
+      "category": "street",
+      "caption": "گذر آموزشی و ساختمان پارک آموزش ترافیک منطقهٔ ۱۱، در محدودهٔ بوستان حججی نزدیک جوادیه. مسیر آموزشی داخل پارک است و ورودی مترو در قاب نیست.",
+      "nearby": true,
+      "title": "بازدید کمیسیون برنامه و بودجه شورای شهر از پروژه‌های منطقه 11 40",
+      "captured": null,
+      "published": "2024-11-23",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "شایان محرابی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/11190",
+      "url": "https://www.tehranpicture.ir/MediaServer/zz19VgRLXS30syEwRdQ1VT/320600_0_2024_11_1440_879_0_jpg_0_0/%d8%a8%d8%a7%d8%b2%d8%af%db%8c%d8%af-%da%a9%d9%85%db%8c%d8%b3%db%8c%d9%88%d9%86-%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d9%87-%d9%88-%d8%a8%d9%88%d8%af%d8%ac%d9%87-%d8%b4%d9%88%d8%b1%d8%a7%db%8c-%d8%b4%d9%87%d8%b1-%d8%a7%d8%b2-%d9%be%d8%b1%d9%88%da%98%d9%87-%d9%87%d8%a7%db%8c-%d9%85%d9%86%d8%b7%d9%82%d9%87-11-40.jpg",
+      "sha256": "520bdfd10fecf1df293d4f6ba55282fdd7180c162c8640a169537623fd00a85d",
+      "bytes": 187191,
+      "width": 1440,
+      "height": 879
     }
   ]
 }

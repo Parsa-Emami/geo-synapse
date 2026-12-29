@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT */
+.th-changes { border: 1px solid #304c60; border-radius: 13px; padding: 12px 14px; margin-block: 14px; }
+.th-changes summary { color: var(--mint); cursor: pointer; font-size: 13px; font-weight: 650; }
+.th-changes p { margin: 10px 0; }
+.th-diff-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.th-diff-tabs button {
+  flex-grow: 1; color: #d3e7f7; border: 1px solid #314f66; background: #14283a;
+  font-size: 12px; border-radius: 8px; min-height: 38px; padding: 5px 8px;
+}
+.th-diff-tabs button[aria-pressed=true] { color: var(--mint); background: #123539; border-color: #397f77; }
+.th-diff-pin { width: 100%; border-top: 1px solid #284155; text-align: start; padding: 9px 4px; font-size: 12px; }
+.th-diff-pin:hover { color: var(--mint); }
+.th-diff-pin small { display: block; text-align: right; color: #9cb1c4; overflow-wrap: anywhere; }

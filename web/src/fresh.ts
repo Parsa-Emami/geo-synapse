@@ -4,7 +4,12 @@ import { distance } from './tehran.ts'
 
 const radius = 300
 const maxBytes = 4 * 1024 * 1024
-let nextAllowed = 0
+export const sources = {
+  'Private.coffee': 'https://overpass.private.coffee/api/interpreter',
+  'Overpass-API.de': 'https://overpass-api.de/api/interpreter',
+} as const
+export type Source = keyof typeof sources
+const nextAllowed: Record<Source, number> = { 'Private.coffee': 0, 'Overpass-API.de': 0 }
 
 class CheckError extends Error {}
 const invalid = 'پاسخ نقشه ناقص یا نامعتبر بود. کمی بعد دوباره بررسی کنید.'
@@ -89,7 +94,8 @@ function parse(payload: unknown) {
   return { ways, timestamp }
 }
 
-export async function refresh(lat: number, lon: number, signal: AbortSignal): Promise<{
+export async function refresh(lat: number, lon: number, signal: AbortSignal,
+                              source: Source = 'Private.coffee'): Promise<{
   timestamp: string
   ways: Way[]
   candidates: Candidate[]
@@ -100,12 +106,13 @@ export async function refresh(lat: number, lon: number, signal: AbortSignal): Pr
       !Number.isFinite(lat) || !Number.isFinite(lon)) {
     throw new CheckError('نقطه‌ای در محدودهٔ تهران انتخاب کنید.')
   }
-  const wait = Math.ceil((nextAllowed - Date.now()) / 1000)
+  if (!Object.hasOwn(sources, source)) throw new CheckError('سرویس نامعتبر است.')
+  const wait = Math.ceil((nextAllowed[source] - Date.now()) / 1000)
   if (wait > 0) throw new CheckError(`برای بررسی دوباره ${wait.toLocaleString('fa-IR')} ثانیه صبر کنید.`)
-  nextAllowed = Date.now() + 30_000
+  nextAllowed[source] = Date.now() + 30_000
   const timeout = AbortSignal.timeout(22_000)
   try {
-    const response = await fetch('https://overpass.private.coffee/api/interpreter', {
+    const response = await fetch(sources[source], {
       method: 'POST',
       body: new URLSearchParams({ data: query(lat, lon) }),
       credentials: 'omit',
@@ -118,10 +125,10 @@ export async function refresh(lat: number, lon: number, signal: AbortSignal): Pr
       void response.body?.cancel().catch(() => {})
       if (response.status === 429) {
         const delay = Number(response.headers.get('retry-after'))
-        if (Number.isSafeInteger(delay) && delay > 30) nextAllowed = Date.now() + delay * 1000
+        if (Number.isSafeInteger(delay) && delay > 30) nextAllowed[source] = Date.now() + delay * 1000
         throw new CheckError('ظرفیت درخواست‌ها پر شده است. کمی بعد دوباره بررسی کنید.')
       }
-      throw new CheckError('سرویس نقشه در دسترس نیست. کمی بعد دوباره بررسی کنید.')
+      throw new CheckError('سرویس نقشه در دسترس نیست. می‌توانید سرویس دیگری را انتخاب کنید.')
     }
     const { ways, timestamp } = parse(await readBody(response))
     signal.throwIfAborted()
