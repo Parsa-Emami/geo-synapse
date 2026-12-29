@@ -1650,6 +1650,7 @@
     },
     {
       "id": 195045080,
+      "nearby": true,
       "lines": [
         "7"
       ],
@@ -2591,6 +2592,58 @@
       "url": "https://www.tehranpicture.ir/MediaServer/j6TfJUILacpMLkeKymdmK5/74756_0_2017_12_1000_667_0_jpg_0_0/%d8%a8%d8%a7%d8%b2%d8%af%db%8c%d8%af-%d8%b4%d9%87%d8%b1%d8%af%d8%a7%d8%b1-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d8%a7%d8%b2-%d8%ae%d8%b7%d9%88%d8%b7-6-%d9%88-7-%d9%85%d8%aa%d8%b1%d9%88-%d9%88-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d8%af%d9%88%d9%84%d8%aa-%d8%a2%d8%a8%d8%a7%d8%af-1.jpg",
       "sha256": "d4693c850141d539dc10a6953788a1869ed75f9e36a5464898be009d93353ff2",
       "bytes": 163736,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910033843,
+      "lines": [
+        "3"
+      ],
+      "stops": {
+        "3": 9
+      },
+      "station": "شهید صیاد شیرازی",
+      "title": "آیین افتتاح و بهره برداری از ایستگاه مترو شهید صیاد شیرازی 7",
+      "category": "platform",
+      "caption": "تابلو و لبهٔ سکوی شهید صیاد شیرازی هنگام افتتاح",
+      "captured": null,
+      "published": "2016-11-07",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "امیر حدیدی / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/1308",
+      "url": "https://www.tehranpicture.ir/MediaServer/uETarS27V5f6tBeiSyIf43/33843_0_2016_11_1000_667_0_jpg_0_0/%d8%a2%db%8c%db%8c%d9%86-%d8%a7%d9%81%d8%aa%d8%aa%d8%a7%d8%ad-%d9%88-%d8%a8%d9%87%d8%b1%d9%87-%d8%a8%d8%b1%d8%af%d8%a7%d8%b1%db%8c-%d8%a7%d8%b2-%d8%a7%db%8c%d8%b3%d8%aa%da%af%d8%a7%d9%87-%d9%85%d8%aa%d8%b1%d9%88-%d8%b4%d9%87%db%8c%d8%af-%d8%b5%db%8c%d8%a7%d8%af-%d8%b4%db%8c%d8%b1%d8%a7%d8%b2%db%8c-7.jpg",
+      "sha256": "3633712c4a546c3968b88184aee8f0a80c4027a52c0347a712f57fa5a19fadc3",
+      "bytes": 157671,
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "id": 910184822,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 11
+      },
+      "station": "کمیل",
+      "title": "توسعه متروی تهران؛ ورودی شرقی مترو کمیل 1",
+      "category": "entrance",
+      "caption": "سایبان و فضای جلوی ورودی شرقی کمیل",
+      "captured": null,
+      "published": "2021-01-16",
+      "date_basis": "publication",
+      "source": "Tehran Picture Agency",
+      "credit": "علی عارفی فرد / Tehran Picture Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.tehranpicture.ir/fa/album/6942",
+      "url": "https://www.tehranpicture.ir/MediaServer/rcKuC1kplaHXnYrBof4T83/184822_0_2021_1_1000_667_0_jpg_0_0/%d8%aa%d9%88%d8%b3%d8%b9%d9%87-%d9%85%d8%aa%d8%b1%d9%88%db%8c-%d8%aa%d9%87%d8%b1%d8%a7%d9%86-%d9%88%d8%b1%d9%88%d8%af%db%8c-%d8%b4%d8%b1%d9%82%db%8c-%d9%85%d8%aa%d8%b1%d9%88-%da%a9%d9%85%db%8c%d9%84-1.jpg",
+      "sha256": "3434fea04d74c4ce65c10aeee5f2401531432714b0590b5cbec3166142f9b8ae",
+      "bytes": 142342,
       "width": 1000,
       "height": 667
     },
