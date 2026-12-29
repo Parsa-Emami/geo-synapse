@@ -2804,6 +2804,32 @@
       "bytes": 258519,
       "width": 1280,
       "height": 853
+    },
+    {
+      "id": 936020804,
+      "lines": [
+        "7"
+      ],
+      "stops": {
+        "7": 22
+      },
+      "station": "ورزشگاه تختی",
+      "title": "افتتاح ایستگاه مترو ورزشگاه تختی (6020804)",
+      "category": "entrance",
+      "caption": "ورودی خیابانی ورزشگاه تختی و نوار برجستهٔ روی پیاده‌رو در گزارش افتتاح ایستگاه",
+      "captured": null,
+      "published": "2026-05-12",
+      "date_basis": "publication",
+      "source": "Mehr News Agency",
+      "credit": "Soheil Sahranavard / Mehr News Agency",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://www.mehrnews.com/photo/6828088/%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%85%D8%AA%D8%B1%D9%88-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87-%D8%AA%D8%AE%D8%AA%DB%8C",
+      "url": "https://media.mehrnews.com/d/2026/05/12/4/6020804.jpg?ts=1778598307685",
+      "sha256": "aeb512c417238b6f1b3885a3a9537da85a41d0874cb623767c0288f114fb6955",
+      "bytes": 207176,
+      "width": 1280,
+      "height": 853
     }
   ]
 }

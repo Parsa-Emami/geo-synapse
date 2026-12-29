@@ -24,6 +24,7 @@ import {
   type Indicator,
 } from './report'
 
+import TehranBench from './TehranBench'
 import ProbeDetails, { type Probe } from './ProbeDetails'
 type Choice = [string, Level]
 type Props = {
@@ -130,13 +131,12 @@ export default function Compare({ names, demo, uploaded, upload, probe }: Props)
         <div>
           <span className="kicker">
             <GitCompareArrows size={17} />
-            {uploaded ? 'گزارش محلی شما' : 'آزمایش عمومی ویکی‌مدیا'}
+            {uploaded ? 'گزارش محلی شما' : 'آزمایش بینایی ماشین · تهران'}
           </span>
           <h1>مقایسهٔ مدل‌های بینایی</h1>
-          <p>
-            {fa(r.image_count)} تصویر از {fa(r.cluster_count)} {r.technical_only ? 'نقطه' : 'خوشهٔ مکانی'} ·{' '}
-            {fa(r.models.length)} مدل · ۳ سطح پرامپت
-          </p>
+          {uploaded ? (
+            <p>{fa(r.image_count)} تصویر از {fa(r.cluster_count)} خوشه · {fa(r.models.length)} مدل · ۳ سطح پرامپت</p>
+          ) : <p>نتایج آموزش و آزمون روی تصاویر عمومی، همراه با خطاهای هر مدل</p>}
         </div>
         <div className="file-tools">
           <input
@@ -168,6 +168,11 @@ export default function Compare({ names, demo, uploaded, upload, probe }: Props)
           {error}
         </p>
       )}
+      {!uploaded && <>
+        <TehranBench/>
+        <h2>مقایسهٔ پرامپت‌ها روی نمونهٔ ویکی‌مدیا</h2>
+        <p>{fa(r.image_count)} تصویر از {fa(r.cluster_count)} نقطه · {fa(r.models.length)} مدل · ۳ سطح پرامپت</p>
+      </>}
       <div className="configs">
         {config('A', a, (x) => choose([x, b]))}
         <button className="swap glass" aria-label="جابه‌جایی دو حالت" onClick={() => choose([b, a])}>

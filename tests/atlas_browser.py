@@ -126,8 +126,68 @@ def check_download(page, atlas):
             assert json.loads(archive.read(f"walk-{scenario['radius_m']}m.geojson"))["features"]
 
 
+def check_trials(page, configs):
+    bench = page.locator('.tehran-bench')
+    cases = json.loads((ROOT / 'docs/open-data/tehran-cases.json').read_bytes())
+    bench.locator('.tb-expand').click()
+    expect(bench.locator('.tb-trials')).to_be_visible()
+    for task in ('crack', 'pavement'):
+        bench.locator(f'[data-key="{task}"]').click()
+        samples = [r for r in cases[task] if r['split']=='test']
+        image = bench.locator('.tb-photo img')
+        if task == 'crack':
+            bench.locator('.tb-photo button').click()
+        for i, case in enumerate(samples):
+            if i:
+                bench.locator('[aria-label="نمونهٔ بعدی"]').click()
+            key = case['id']
+            if task == 'crack':
+                expect(image).to_have_attribute('src', './trials/'+key+'.png')
+                canvas = bench.locator('.tb-photo canvas')
+                assert canvas.evaluate("""c => c.getContext('2d').getImageData(0,0,160,160).data
+                    .filter((v,i)=>i%4===3 && v>0).length""") == case['annotated']
+            else:
+                expect(image).to_have_attribute('src', './evidence/'+case['image'])
+            image.evaluate('e=>e.decode()')
+            expected = [m[task]['predictions'][key]['positive']==bool(case['label']) for m in configs]
+            actual = bench.locator('[data-match]').evaluate_all("els=>els.map(x=>x.dataset.match==='true')")
+            assert actual == expected
+        check_width(page)
+        bench.locator('.tb-trials input').check()
+        chosen = configs[-1][task]['splits']['test']['head']
+        if chosen['fp']+chosen['fn']:
+            expect(bench.locator('[data-match]').last).to_have_attribute('data-match', 'false')
+        else:
+            expect(bench.locator('.tb-example')).to_have_count(0)
+        bench.locator('.tb-trials input').uncheck()
+    bench.locator('.tb-expand').click()
+    expect(bench.locator('.tb-trials')).to_have_count(0)
+
+
 def check_compare(page):
     page.locator('nav a[href="#comparison"]').click()
+    board = page.locator('.tehran-bench')
+    expect(board).to_be_visible()
+    configs = json.loads((ROOT / 'docs/open-data/tehran-models.json').read_bytes())['models']
+    buttons = board.locator('button.tb-row')
+    expect(buttons).to_have_count(5)
+    for task in ('pavement', 'crack'):
+        board.locator(f'[data-key="{task}"]').click()
+        for part in ('train', 'tune', 'test'):
+            board.locator(f'[data-key="{part}"]').click()
+            scores = [m[task]['splits'][part]['head']['f1'] for m in configs]
+            rendered = page.evaluate("""xs => xs.map(x => x == null ? '—' :
+                x.toLocaleString('fa-IR', {maximumFractionDigits:3}))""", scores)
+            expect(buttons.locator('strong')).to_have_text(rendered)
+            buttons.last.click()
+            expect(board.locator('.tb-focus h3')).to_have_text(configs[-1]['name'])
+            expect(board.locator('.tb-focus a')).to_have_attribute(
+                'href', 'https://github.com/Parsa-Emami/geo-synapse/blob/main/docs/open-data/tehran-vlm/20b-' + task + '.json')
+            check_width(page)
+    check_trials(page, configs)
+    for group, count in [('rain', 3), ('stations', 4)]:
+        board.locator(f'[data-key="{group}"]').click()
+        expect(board.locator('.tb-points > div')).to_have_count(count)
     rows = page.locator(".indicator")
     expect(rows).to_have_count(11)
     check_width(page)
@@ -164,6 +224,7 @@ def check_compare(page):
     expect(page.locator(".panels .panel")).to_have_count(0)
     upload = page.locator("input[type=file]")
     upload.set_input_files(REPORT)
+    expect(page.locator(".tehran-bench")).to_have_count(0)
     expect(page.locator(".clear-report")).to_be_visible()
     check_width(page)
     upload.set_input_files({"name": "invalid.json", "mimeType": "application/json", "buffer": b'{"schema":"bad"}'})
@@ -284,6 +345,16 @@ def check_study(page):
     assert page.url.endswith('#study/stops')
     expect(page.locator('.study tbody tr')).to_have_count(10)
     expect(page.locator('.study td.unknown')).to_have_count(8)
+    ready = json.loads((ROOT/'docs/open-data/tehran-readiness.json').read_bytes())
+    select = page.get_by_test_id('stop-selector')
+    expect(select.locator('option')).to_have_count(len(ready['stations']))
+    for stop in ready['stations']:
+        select.select_option(stop['station'])
+        expect(page.get_by_test_id('stop-readiness').locator('[data-origin]')).to_have_count(len(stop['origins']))
+    with page.expect_download() as visit:
+        page.get_by_test_id('stop-visits').click()
+    assert visit.value.path().read_bytes().decode('utf-8-sig').splitlines() == (
+        ROOT/'docs/open-data/tehran-visits.csv').read_bytes().decode('utf-8-sig').splitlines()
     before = page.locator('.study tbody').inner_text()
     page.locator('.study-levels button').first.click()
     assert before != page.locator('.study tbody').inner_text()
@@ -365,9 +436,16 @@ def check_release():
                 "data/atlas.json", "data/names.json", "data/comparison.json", "data/public-views.json",
                 "data/fieldwork.csv", "data/GeoSynapse-GIS.zip", "data/study.json"}
     files = {f.relative_to(DIST).as_posix() for f in DIST.rglob("*") if f.is_file()}
+    visits, = (DIST/'assets').glob('tehran-visits-*.csv')
+    assert visits.read_bytes() == (ROOT/'docs/open-data/tehran-visits.csv').read_bytes()
+    expected.add(visits.relative_to(DIST).as_posix())
     expected.add("tehran/metro.json")
-    for manifest in ("metro-photos", "tehran-streets"):
+    expected.update(f'trials/c{i}.png' for i in range(70))
+    notice = (DIST/'notices.txt').read_text(encoding='utf-8')
+    for manifest in ("metro-photos", "tehran-streets", "metro-extra"):
         rows = json.loads((ROOT / ("docs/open-data/" + manifest + ".json")).read_bytes())["photos"]
+        for row in rows:
+            assert all(row[k] in notice for k in ['credit', 'title', 'page', 'license_url'])
         expected.update(f"evidence/{int(row['id'])}.webp" for row in rows)
     expected.update({"tehran/index.json", "tehran/overview.json", "tehran/streets.json"})
     tehran = json.loads((DIST / "tehran/index.json").read_bytes())
