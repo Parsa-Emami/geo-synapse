@@ -19,9 +19,9 @@ const crack = JSON.parse(read('src/crack-model.json'))
 notices.push([crack.attribution, crack.source, crack.license,
   'Trained weights and evaluation results from regrouped, rescaled labeled images.'].join('\n'))
 notices.push('Sidewalk masks derived with PP-MobileSeg (ADE20K) · Apache-2.0 · https://huggingface.co/srom5/pp-mobileseg-base-ade20k-onnx')
-for (const name of ['metro-photos', 'tehran-streets']) {
+for (const name of ['metro-photos', 'tehran-streets', 'metro-extra']) {
   for (const p of JSON.parse(read('../docs/open-data/' + name + '.json')).photos) {
-    notices.push([p.title, p.credit, p.page, p.license + ' ' + p.license_url,
+    notices.push([p.title, p.credit, p.source ?? 'Wikimedia Commons', p.page, p.license + ' ' + p.license_url,
       'evidence/' + p.id + '.webp · resized, metadata removed, converted to WebP.',
       'Optional model annotations are overlaid separately. Derivatives retain the stated image license.'].join('\n'))
   }
