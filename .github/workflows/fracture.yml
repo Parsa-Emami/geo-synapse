@@ -1,0 +1,59 @@
+name: Reproduce surface segmentation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened]
+    paths:
+      - scripts/tehran_fracture.py
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/tehran-p5-p8-local-inference')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --only-binary=:all: --no-cache-dir libarchive-c==5.3 numpy==2.3.5 pillow==13.0.0 onnx==1.19.1 onnxruntime==1.23.2
+          python -m pip install --only-binary=:all: --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip check
+      - name: Train and select only on the validation split
+        run: |
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-filesize 801775072 --max-time 360 --retry 2 \
+            https://zenodo.org/api/records/6526409/files/CrackNJ156_dataset.rar/content -o "$RUNNER_TEMP/nj.rar"
+          python -u -m scripts.tehran_fracture "$RUNNER_TEMP/nj.rar" artifacts/fit
+      - name: Store ONNX and selection history
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fracture-model
+          path: |
+            artifacts/fit/fracture.onnx
+            artifacts/fit/fracture.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Evaluate frozen weights on all SUT-Crack masks
+        run: |
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-filesize 1100000000 --max-time 360 --retry 2 \
+            https://data.mendeley.com/public-api/zip/gsbmknrhkv/download/6 -o "$RUNNER_TEMP/mendeley.zip"
+          unzip -p "$RUNNER_TEMP/mendeley.zip" SUT-Crack/SUT-Crack.zip > "$RUNNER_TEMP/sut.zip"
+          python -m scripts.tehran_transfer "$RUNNER_TEMP/sut.zip" artifacts/fit/fracture.onnx artifacts/fit/fracture.json artifacts/transfer.json
+      - name: Store external evaluation
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fracture-transfer
+          path: artifacts/transfer.json
+          if-no-files-found: error
+          retention-days: 7
