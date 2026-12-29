@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { linkModel } from './linkModel.ts'
+
 // Inspection targets only. No generated link changes the routing graph.
 type Point = { lat: number; lon: number }
 export type Way = {
@@ -12,6 +14,7 @@ export type Candidate = Point & {
   kind: 'gap' | 'rough' | 'absent'
   ways: number[]
   priority: number
+  linkScore?: number
   evidence: string[]
   endpoints?: [Point, Point]
   distance?: number
@@ -151,12 +154,20 @@ function proposal(a: End, b: End): Candidate | undefined {
   // Two differently named alleys can face each other across a property.
   if (!explicit && a.name && b.name && a.name !== b.name) return
   if (d < 2 - 1e-6 || d > (explicit ? maxGap : 12) + 1e-6) return
-  const deviation = Math.max(angle(a, b.point), angle(b, a.point))
+  const first = angle(a, b.point), second = angle(b, a.point)
+  const deviation = Math.max(first, second)
   if (deviation > (explicit ? 25 : 15)) return
+  // Match the units and inward-facing tangents in scripts/train_gap.py.
+  const dot = dx(a.inside, a.point)*dx(b.point, b.inside) + dy(a.inside, a.point)*dy(b.point, b.inside)
+  const cosine = dot / (length(a.inside, a.point) * length(b.point, b.inside))
+  const turn = Math.acos(Math.min(1, Math.max(-1, cosine))) * 180 / Math.PI
+  const [bias, dist, lo, hi, bend] = linkModel.weights
+  const logit = bias + dist*d/18 + lo*Math.min(first, second)/60 + hi*deviation/60 + bend*turn/120
   return {
     ...rounded({ lat: (a.point.lat + b.point.lat) / 2, lon: (a.point.lon + b.point.lon) / 2 }),
     id: 'gap-' + Math.min(a.node, b.node) + '-' + Math.max(a.node, b.node),
     endpoints: [rounded(a.point), rounded(b.point)],
+    linkScore: Math.round(100 / (1 + Math.exp(-logit))),
     kind: 'gap', ways: [a.way, b.way].sort((x, y) => x - y), distance: +d.toFixed(1),
     priority: Math.round(60 + 12 * explicit - deviation / 2 - d / 2),
     evidence: [a.source === b.source ? a.source + ' × 2' : [a.source, b.source].sort().join(' + '),

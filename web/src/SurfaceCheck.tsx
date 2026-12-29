@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { Camera, ChevronDown, ImagePlus } from 'lucide-react'
-import { fa } from './data'
+import { docs, fa } from './data'
 import { inspectSurface, MAX_SIDE, type Inspection } from './surface'
 import './surface.css'
 
@@ -44,14 +44,16 @@ async function readPhoto(file: File) {
   }
 }
 
-function scan(photo: HTMLCanvasElement, crop: Crop): Review | string {
+function readCrop(photo: HTMLCanvasElement, crop: Crop) {
   const canvas = document.createElement('canvas')
   const w = crop.w * photo.width
   const h = crop.h * photo.height
   const ctx = resize(canvas, w, h, MAX_SIDE)
   ctx.drawImage(photo, crop.x * photo.width, crop.y * photo.height, w, h, 0, 0, canvas.width, canvas.height)
-  const source = ctx.getImageData(0, 0, canvas.width, canvas.height)
-  const result = inspectSurface(source)
+  return ctx.getImageData(0, 0, canvas.width, canvas.height)
+}
+
+function renderMask(source: ImageData, result: Inspection): Review | string {
   if (result.reason !== null) return messages[result.reason]
   const overlay = new ImageData(source.data.slice(), source.width, source.height)
   for (let i = 0; i < result.mask.length; i++) {
@@ -74,6 +76,9 @@ function Inspector({ lat, lon }: Location) {
   const camera = useRef<HTMLInputElement>(null)
   const preview = useRef<HTMLCanvasElement>(null)
   const request = useRef(0)
+  const worker = useRef<Worker | null>(null)
+  const [learned, setLearned] = useState(false)
+  const [busy, setBusy] = useState(false)
   const [photo, setPhoto] = useState<HTMLCanvasElement>()
   const [crop, setCrop] = useState<Crop>(bottom)
   const [anchor, setAnchor] = useState<Point>()
@@ -82,9 +87,15 @@ function Inspector({ lat, lon }: Location) {
   const [highlight, setHighlight] = useState(true)
   const [message, setMessage] = useState('')
 
-  useEffect(() => () => { request.current++ }, [])
+  useEffect(() => () => {
+    request.current++
+    worker.current?.terminate()
+  }, [])
 
   function select(area: Crop) {
+    worker.current?.terminate()
+    worker.current = null
+    setBusy(false)
     setCrop(area)
     setAnchor(undefined)
     setCursor(undefined)
@@ -173,9 +184,8 @@ function Inspector({ lat, lon }: Location) {
     })
   }
 
-  function analyze() {
-    if (!photo) return
-    const result = scan(photo, crop)
+  function finish(source: ImageData, inspection: Inspection) {
+    const result = renderMask(source, inspection)
     if (typeof result === 'string') {
       setMessage('نتیجه نامشخص است. ' + result)
       return
@@ -185,6 +195,33 @@ function Inspector({ lat, lon }: Location) {
     setMessage(result.regions
       ? fa(result.regions) + ' ناحیه با خطوط تیره برای بازبینی پیدا شد. درز و سایه هم ممکن است شبیه ترک باشند.'
       : 'خط باریکی پیدا نشد. ممکن است خرابی در این تصویر دیده نشود.')
+  }
+
+  function analyze() {
+    if (!photo || busy) return
+    const source = readCrop(photo, crop)
+    if (!learned) return finish(source, inspectSurface(source))
+    setBusy(true)
+    setMessage('در حال بررسی عکس روی دستگاه…')
+    const failed = () => {
+      select(crop)
+      setMessage('اجرای مدل ممکن نشد. روش خطوط تیره را امتحان کنید.')
+    }
+    try {
+      const job = new Worker(new URL('./crack.worker.ts', import.meta.url), { type: 'module' })
+      worker.current = job
+      job.onmessage = (e: MessageEvent<Inspection>) => {
+        if (worker.current !== job) return
+        job.terminate()
+        worker.current = null
+        setBusy(false)
+        finish(source, e.data)
+      }
+      job.onerror = job.onmessageerror = () => { if (worker.current === job) failed() }
+      job.postMessage(source)
+    } catch {
+      failed()
+    }
   }
 
   return (
@@ -201,9 +238,18 @@ function Inspector({ lat, lon }: Location) {
         <button type="button" onClick={() => camera.current?.click()}><Camera size={16} /> دوربین</button>
       </div>
       {photo && <>
+        <div className="surface-row" role="group" aria-label="روش بررسی عکس">
+          <button type="button" aria-pressed={!learned}
+            onClick={() => { select(crop); setLearned(false) }}>خطوط تیره</button>
+          <button type="button" aria-pressed={learned}
+            onClick={() => { select(crop); setLearned(true) }}>مدل آموزش‌دیده</button>
+        </div>
+        {learned && <p>مدل با عکس‌های واقعی سطوح مختلف آموزش دیده است. دقت آن در تهران مشخص نیست.{' '}
+          <a href={docs + 'CRACK_MODEL.md'} target="_blank" rel="noreferrer">روش و نتایج آزمون</a>
+        </p>}
         {!review && <p>دو گوشهٔ مقابل بخش کف را بزنید یا با کلیدهای جهت و Enter مشخص کنید.</p>}
         <button type="button" className="surface-preview" onClick={choose} onKeyDown={move}
-          disabled={!!review} aria-label={review ? 'برش بررسی‌شده' : 'انتخاب محدوده روی عکس'}>
+          disabled={!!review || busy} aria-label={review ? 'برش بررسی‌شده' : 'انتخاب محدوده روی عکس'}>
           <canvas ref={preview} />
         </button>
         {!review && <>
@@ -211,7 +257,7 @@ function Inspector({ lat, lon }: Location) {
             <button type="button" onClick={() => select(bottom)}>نیمهٔ پایین</button>
             <button type="button" onClick={() => select(full)}>کل عکس</button>
           </div>
-          <button type="button" className="surface-scan" disabled={!!anchor} onClick={analyze}>
+          <button type="button" className="surface-scan" disabled={!!anchor || busy} onClick={analyze}>
             بررسی محدوده
           </button>
         </>}
